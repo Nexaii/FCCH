@@ -6,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FCCH.Models;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Diagnostics;
 
 namespace FCCH.Managers
@@ -18,7 +19,7 @@ namespace FCCH.Managers
         private readonly HashSet<(InventoryType, uint, InventoryType, uint, uint)> _queuedOps = new();
 
         public long LastActionMs { get; private set; }
-        public bool IsProcessing => MoveQueue.Count > 0;
+        public bool IsProcessing => MoveQueue.Count > 0 || _inFlight.HasValue;
         public bool ProcessedThisFrame { get; private set; } = false;
         public bool SuppressCompletionSound { get; set; } = false;
         public bool SuppressBatchSummary { get; set; } = false;
@@ -27,24 +28,34 @@ namespace FCCH.Managers
         public int RefusedCount { get; private set; } = 0;
         public int SkippedByBlockCount { get; private set; } = 0;
 
-        private (int Succeeded, int Total, int Refused, int Blocked, bool Suppressed)? _lastBatch;
+        private (int Succeeded, int Total, int Refused, int Blocked, bool Suppressed, IReadOnlyList<uint> NotMoved)? _lastBatch;
 
         private const int RefusalThreshold = 5;
         private readonly Dictionary<InventoryType, int> _consecutiveRefusalsByTab = new();
         private readonly HashSet<InventoryType> _blockedTabs = new();
 
         public Common.RefusalWatch? RefusalWatcher { get; set; }
-        private DateTime _lastDispatchUtc = DateTime.MinValue;
-        
+        private (MoveOperation Op, uint ItemId, int Quantity, DateTime SentUtc)? _inFlight;
+        private readonly HashSet<(InventoryType, uint, InventoryType, uint, uint)> _retriedOps = new();
+        private readonly List<uint> _notMoved = new();
+#if DEBUG
+        public int DropNextSends { get; set; }
+#endif
+
         private delegate int InventoryManagerMoveItemDelegate(InventoryManager* manager, InventoryType srcInv, ushort srcSlot, InventoryType dstInv, ushort dstSlot, int quantity);
         private InventoryManagerMoveItemDelegate? _invManagerMoveItem;
         private const string InvManagerMoveItemSig = "48 89 5C 24 10 48 89 6C 24 18 56 57 41 55 41 56 41 57 48 83 EC 30 8D BA 60 F0 FF FF 45 0F BF E8 8D 82 FC EF FF FF 41 8B E9 44 8B FA 4C 8B F1";
+        private const string ChestBusyCheckSig = "41 38 86 ?? ?? ?? ?? 74 ?? 48 8B 0D ?? ?? ?? ?? E8 ?? ?? ?? ?? 48 8B C8 48 8B 10 FF 52 ?? 48 8B C8 BA 45 07 00 00";
+        private const int BusyTimeoutMs = 10000;
+        private int _chestBusyOffset;
+        private long _busySinceMs;
 
         public MoveManager(Configuration config, ChestManager chestManager)
         {
             _configuration = config;
             _chestManager = chestManager;
             ResolveInvManagerMoveItem();
+            ResolveChestBusyOffset();
         }
 
         private void ResolveInvManagerMoveItem()
@@ -67,6 +78,25 @@ namespace FCCH.Managers
             }
         }
 
+        private void ResolveChestBusyOffset()
+        {
+            if (!Plugin.SigScanner.TryScanText(ChestBusyCheckSig, out var hit))
+            {
+                Log.Warning("[MoveManager] Chest busy flag signature mismatch; chest moves can be refused (LogMessage 1861).");
+                return;
+            }
+
+            var offset = *(int*)(hit + 3);
+            if (offset <= 0 || offset >= sizeof(InventoryManager))
+            {
+                Log.Warning($"[MoveManager] Chest busy flag offset 0x{offset:X} is outside InventoryManager; chest moves can be refused (LogMessage 1861).");
+                return;
+            }
+
+            _chestBusyOffset = offset;
+            Log.Info($"[MoveManager] Chest busy flag at +0x{offset:X}");
+        }
+
         public void Enqueue(MoveOperation op)
         {
             var key = (op.SrcInv, op.SrcSlot, op.DstInv, op.DstSlot, op.ItemId);
@@ -79,13 +109,111 @@ namespace FCCH.Managers
         public void Update()
         {
             ProcessedThisFrame = false;
-            if (MoveQueue.Count == 0) return;
+            if (MoveQueue.Count == 0 && !_inFlight.HasValue) return;
+
+            if (IsGameInventoryBusy())
+            {
+                if (_busySinceMs == 0) _busySinceMs = Environment.TickCount64;
+                else if (Environment.TickCount64 - _busySinceMs > BusyTimeoutMs) StopStuckBatch();
+                return;
+            }
+
+            _busySinceMs = 0;
+
+            if (_inFlight is { } inFlight)
+            {
+                _inFlight = null;
+                SettleInFlightMove(inFlight);
+                return;
+            }
 
             if (Environment.TickCount64 - LastActionMs < _configuration.MoveDelayInMs) return;
-
-            if (Common.InventoryOpGate.HasPendingOperation()) return;
-
             ProcessNextMove();
+        }
+
+        private void SettleInFlightMove((MoveOperation Op, uint ItemId, int Quantity, DateTime SentUtc) inFlight)
+        {
+            var (op, itemId, quantity, sentUtc) = inFlight;
+            var guardTab = GuardTabFor(op);
+
+            var container = _chestManager.GetContainer(op.SrcInv);
+            var slot = container == null ? null : container->GetInventorySlot((int)op.SrcSlot);
+
+            if (slot == null)
+            {
+                DebugLog($"[Move/Check] Source {op.SrcInv}:{op.SrcSlot} unreadable; counted as moved.");
+                CompletedCount++;
+                NoteSuccess(guardTab);
+            }
+            else if (slot->ItemId != itemId || slot->Quantity != quantity)
+            {
+                CompletedCount++;
+                NoteSuccess(guardTab);
+            }
+            else
+            {
+                var logId = RefusalWatcher != null && RefusalWatcher.ConsumeRefusalSince(sentUtc) ? RefusalWatcher.LastRefusalLogId : 0;
+                var (cause, retry) = ClassifyMiss(logId);
+
+                if (!retry)
+                {
+                    DebugLog($"[Move/Refused] LogMessage#{logId} on {guardTab} ({cause})");
+                    CompletedCount++;
+                    NoteRefusal(guardTab);
+                }
+                else if (_retriedOps.Add((op.SrcInv, op.SrcSlot, op.DstInv, op.DstSlot, op.ItemId)))
+                {
+                    DebugLog($"[Move/Retry] {op.Amount}x Item#{op.ItemId} ({cause})");
+                    PushFront(op);
+                }
+                else
+                {
+                    DebugLog($"[Move/NotMoved] {op.Amount}x Item#{op.ItemId} ({cause})");
+                    if (!_notMoved.Contains(op.ItemId)) _notMoved.Add(op.ItemId);
+                }
+            }
+
+            EmitBatchSummaryIfDrained();
+        }
+
+        private static (string Cause, bool Retry) ClassifyMiss(uint logId) => logId switch
+        {
+            0 or 1860 => ("silent miss", true),
+            1861 => ("busy", true),
+            1873 or 1874 => ("another player", true),
+            1869 or 1870 or 1871 or 3490 => ("known full", false),
+            1862 or 1863 or 1865 or 1866 or 3145 or 4315 => ("not allowed", false),
+            _ => ("no reason", true),
+        };
+
+        private void PushFront(MoveOperation op)
+        {
+            var rebuilt = new Queue<MoveOperation>(MoveQueue.Count + 1);
+            rebuilt.Enqueue(op);
+            while (MoveQueue.Count > 0)
+                rebuilt.Enqueue(MoveQueue.Dequeue());
+            MoveQueue = rebuilt;
+        }
+
+        private bool IsGameInventoryBusy()
+        {
+            var manager = InventoryManager.Instance();
+            if (manager == null) return true;
+
+            var ops = manager->PendingOperations;
+            for (var i = 0; i < ops.Length; i++)
+            {
+                if (!ops[i].IsEmpty) return true;
+            }
+
+            return _chestBusyOffset > 0 && *((byte*)manager + _chestBusyOffset) != 0;
+        }
+
+        private void StopStuckBatch()
+        {
+            Clear();
+            Chat.Warn(Loc.GameText(nameof(Strings.Chat_StoppedStuck)));
+            Log.Warning("[MoveManager] Chest stayed busy for 10 s; batch stopped.");
         }
 
         private void ProcessNextMove()
@@ -139,13 +267,7 @@ namespace FCCH.Managers
                     {
                         AgentInventoryContext.Instance()->LowerItemQuality(item, op.SrcInv, (int)op.SrcSlot, 0);
                         DebugLog($"[LowerQuality] Item#{op.ItemId} lowered, re-queuing for next tick");
-                        
-                        var newQueue = new Queue<MoveOperation>();
-                        newQueue.Enqueue(op);
-                        while (MoveQueue.Count > 0)
-                            newQueue.Enqueue(MoveQueue.Dequeue());
-                        MoveQueue = newQueue;
-                        
+                        PushFront(op);
                         LastActionMs = Environment.TickCount64;
                         return;
                     }
@@ -154,6 +276,8 @@ namespace FCCH.Managers
 
             try
             {
+                uint srcItemId = 0;
+                var srcQuantity = 0;
                 if (op.ItemId != 1)
                 {
                     var srcSlotPtr = srcContainer->GetInventorySlot((int)op.SrcSlot);
@@ -163,19 +287,40 @@ namespace FCCH.Managers
                         EmitBatchSummaryIfDrained();
                         return;
                     }
+                    srcItemId = srcSlotPtr->ItemId;
+                    srcQuantity = srcSlotPtr->Quantity;
                 }
 
-                _lastDispatchUtc = DateTime.UtcNow;
+                var checkedMove = _chestBusyOffset > 0 && !op.SortSwap && op.ItemId != 1;
+                var sentUtc = DateTime.UtcNow;
 
+#if DEBUG
+                if (checkedMove && DropNextSends > 0)
+                {
+                    DropNextSends--;
+                    DebugLog($"[Move/Dropped] {op.Amount}x Item#{op.ItemId} (dropnext)");
+                }
+                else if (!DispatchMove(invManager, op))
+#else
                 if (!DispatchMove(invManager, op))
+#endif
                 {
                     EmitBatchSummaryIfDrained();
                     return;
                 }
 
+                LastActionMs = Environment.TickCount64;
+                ProcessedThisFrame = true;
+
+                if (checkedMove)
+                {
+                    _inFlight = (op, srcItemId, srcQuantity, sentUtc);
+                    return;
+                }
+
                 CompletedCount++;
 
-                if (RefusalWatcher != null && RefusalWatcher.ConsumeRefusalSince(_lastDispatchUtc))
+                if (RefusalWatcher != null && RefusalWatcher.ConsumeRefusalSince(sentUtc))
                 {
                     DebugLog($"[Move/Refused] LogMessage#{RefusalWatcher.LastRefusalLogId} on {guardTab}");
                     NoteRefusal(guardTab);
@@ -184,8 +329,6 @@ namespace FCCH.Managers
                 {
                     NoteSuccess(guardTab);
                 }
-                LastActionMs = Environment.TickCount64;
-                ProcessedThisFrame = true;
                 EmitBatchSummaryIfDrained();
             }
             catch (Exception ex)
@@ -246,6 +389,10 @@ namespace FCCH.Managers
             SkippedByBlockCount = 0;
             _consecutiveRefusalsByTab.Clear();
             _blockedTabs.Clear();
+            _busySinceMs = 0;
+            _inFlight = null;
+            _retriedOps.Clear();
+            _notMoved.Clear();
         }
 
         private static InventoryType GuardTabFor(in MoveOperation op)
@@ -267,7 +414,7 @@ namespace FCCH.Managers
         private void BlockTabAndPrune(InventoryType tab)
         {
             if (!_blockedTabs.Add(tab)) return;
-            Chat.Warn($"Stopped {TabLabel(tab)} after {RefusalThreshold} refusals (permission / full / stack cap).");
+            Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_StoppedRefusals), TabLabel(tab), RefusalThreshold));
 
             int dropped = 0;
             var kept = new Queue<MoveOperation>();
@@ -283,13 +430,10 @@ namespace FCCH.Managers
 
         private static string TabLabel(InventoryType t) => t switch
         {
-            InventoryType.FreeCompanyPage1 => "Tab 1",
-            InventoryType.FreeCompanyPage2 => "Tab 2",
-            InventoryType.FreeCompanyPage3 => "Tab 3",
-            InventoryType.FreeCompanyPage4 => "Tab 4",
-            InventoryType.FreeCompanyPage5 => "Tab 5",
-            InventoryType.FreeCompanyCrystals => "Crystals",
-            InventoryType.FreeCompanyGil => "Gil",
+            >= InventoryType.FreeCompanyPage1 and <= InventoryType.FreeCompanyPage5
+                => Loc.GameFormat(nameof(Strings.Org_Tab), (int)(t - InventoryType.FreeCompanyPage1) + 1),
+            InventoryType.FreeCompanyCrystals => Loc.GameText(nameof(Strings.Settings_TabCrystals)),
+            InventoryType.FreeCompanyGil => Loc.GameText(nameof(Strings.General_Gil)),
             _ => t.ToString(),
         };
 
@@ -306,7 +450,7 @@ namespace FCCH.Managers
             if (n >= RefusalThreshold) BlockTabAndPrune(tab);
         }
 
-        public (int Succeeded, int Total, int Refused, int Blocked, bool Suppressed)? TakeLastBatch()
+        public (int Succeeded, int Total, int Refused, int Blocked, bool Suppressed, IReadOnlyList<uint> NotMoved)? TakeLastBatch()
         {
             var batch = _lastBatch;
             _lastBatch = null;
@@ -315,15 +459,17 @@ namespace FCCH.Managers
 
         private void EmitBatchSummaryIfDrained()
         {
-            if (MoveQueue.Count != 0) return;
+            if (MoveQueue.Count != 0 || _inFlight.HasValue) return;
             if (TotalQueued == 0) return;
             int succeeded = CompletedCount - RefusedCount;
             if (succeeded < 0) succeeded = 0;
-            _lastBatch = (succeeded, TotalQueued, RefusedCount, SkippedByBlockCount, SuppressBatchSummary);
+            _lastBatch = (succeeded, TotalQueued, RefusedCount, SkippedByBlockCount, SuppressBatchSummary, _notMoved.ToArray());
             TotalQueued = 0;
             CompletedCount = 0;
             RefusedCount = 0;
             SkippedByBlockCount = 0;
+            _retriedOps.Clear();
+            _notMoved.Clear();
         }
 
         public void Dispose()

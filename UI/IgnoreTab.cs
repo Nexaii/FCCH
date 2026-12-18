@@ -10,6 +10,7 @@ using Lumina.Excel.Sheets;
 using FCCH;
 using FCCH.Managers;
 using FCCH.Common;
+using FCCH.Localization;
 
 namespace FCCH.UI
 {
@@ -33,7 +34,12 @@ namespace FCCH.UI
         private List<Configuration.IgnoredItem> _viewSource = new();
         private string _viewFilter = string.Empty;
         private int _viewCount = -1;
-        private string _countText = string.Empty;
+        private readonly Loc.Cached<int, int> _countText = new();
+        private readonly Loc.Cached<string> _noMatchText = new();
+        private readonly Loc.Cached<int, string> _confirmBody = new();
+        private readonly Loc.Cached<int> _confirmButton = new();
+        private readonly List<string> _categoryLabels = new();
+        private int _searchVersion = -1;
 
         private string _presetNameInput = "";
         private string _selectedPresetName = "";
@@ -74,16 +80,16 @@ namespace FCCH.UI
             {
                 if (itemCount == 0)
                 {
-                    ImGui.TextDisabled("No items in ignore list. Use the search box above to add items.");
+                    ImGui.TextDisabled(Strings.Ignore_Empty);
                 }
                 else if (_visible.Count == 0)
                 {
-                    ImGui.TextDisabled($"No item in your list matches \"{_listFilter}\". Use the search box above to add it.");
+                    ImGui.TextDisabled(_noMatchText.Get(nameof(Strings.List_NoMatch), _listFilter));
                 }
                 else if (ImGui.BeginTable("IgnoreListTable", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollY))
                 {
                     ImGui.TableSetupColumn("Item", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed, CellActionButton.ColumnWidth);
+                    ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.List_HeaderMode, CellActionButton.ColumnWidth));
                     ImGui.TableSetupColumn("##del", ImGuiTableColumnFlags.WidthFixed, CellActionButton.ColumnWidth);
                     DrawTableHeaders();
 
@@ -114,9 +120,10 @@ namespace FCCH.UI
                             DrawModeButton(row.Item, i);
 
                             ImGui.TableNextColumn();
-                            CellActionButton.DrawIcon(FontAwesomeIcon.Minus, "delete", "Remove", () =>
+                            CellActionButton.DrawIcon(FontAwesomeIcon.Minus, "delete", Strings.List_Remove, () =>
                             {
-                                _undo.Capture(_configuration.IgnoreList, $"Remove {row.Name}");
+                                var name = row.Name;
+                                _undo.Capture(_configuration.IgnoreList, () => Loc.Format(nameof(Strings.List_UndoRemove), name));
                                 _helper.Configuration.IgnoreList.Remove(row.Item);
                                 _helper.Configuration.Save();
                             }, true);
@@ -138,22 +145,26 @@ namespace FCCH.UI
 
             if (_showCategoryConfirm)
             {
-                var body = $"Ignore all {_pendingCategory.Count:N0} items in {_pendingCategory.Name}?\n\nDeposit and withdraw will skip every one of them until you remove them from this list.";
-                if (ListChrome.DrawConfirm("Ignore category", body, $"Ignore {_pendingCategory.Count:N0}", ref _showCategoryConfirm))
+                var body = _confirmBody.Get(nameof(Strings.Ignore_ConfirmCategory), _pendingCategory.Count, _pendingCategory.Name);
+                var button = _confirmButton.Get(nameof(Strings.Ignore_ConfirmCategoryButton), _pendingCategory.Count);
+                if (ListChrome.DrawConfirm(Strings.Ignore_ConfirmCategoryTitle, nameof(Strings.Ignore_ConfirmCategoryTitle), body, button, ref _showCategoryConfirm))
                     AddCategory(_pendingCategory);
             }
 
             if (_showHeaderModeConfirm)
             {
                 var next = NextHeaderMode();
-                var body = $"Set all {_visible.Count:N0} shown items to {GetModeLabel(next.Entrust, next.Withdraw)}?" + Environment.NewLine + Environment.NewLine + IgnoreEffect(next.Entrust, next.Withdraw);
-                if (ListChrome.DrawConfirm("Set ignore mode", body, $"Set {_visible.Count:N0}", ref _showHeaderModeConfirm))
+                var body = _confirmBody.Get(ConfirmModeKey(next.Entrust, next.Withdraw), _visible.Count, "");
+                var button = _confirmButton.Get(nameof(Strings.List_ConfirmSetButton), _visible.Count);
+                if (ListChrome.DrawConfirm(Strings.Ignore_ConfirmModeTitle, nameof(Strings.Ignore_ConfirmModeTitle), body, button, ref _showHeaderModeConfirm))
                     ApplyHeaderMode();
             }
 
-            if (ListChrome.DrawConfirm("Clear Ignore List", $"Remove all {itemCount} items from the ignore list?", "Clear List", ref _showClearConfirm))
+            if (_showClearConfirm
+                && ListChrome.DrawConfirm(Strings.Ignore_ConfirmClearTitle, nameof(Strings.Ignore_ConfirmClearTitle),
+                    _confirmBody.Get(nameof(Strings.Ignore_ConfirmClear), itemCount, ""), Strings.List_ClearList, ref _showClearConfirm))
             {
-                _undo.Capture(_helper.Configuration.IgnoreList, $"Clear list ({itemCount:N0} items)");
+                _undo.Capture(_helper.Configuration.IgnoreList, ListChrome.CountLabel(nameof(Strings.List_UndoClear), itemCount));
                 _helper.Configuration.IgnoreList.Clear();
                 _listFilter = string.Empty;
                 _helper.Configuration.Save();
@@ -189,7 +200,6 @@ namespace FCCH.UI
             }
 
             _visible.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
-            _countText = ListChrome.CountText(_visible.Count, _viewCount);
             RefreshHeaderState();
         }
 
@@ -218,10 +228,10 @@ namespace FCCH.UI
             ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
 
             ImGui.TableSetColumnIndex(0);
-            ImGui.TableHeader("Item");
+            ImGui.TableHeader(Strings.List_HeaderItem);
 
             ImGui.TableSetColumnIndex(1);
-            ImGui.TableHeader("Mode");
+            ImGui.TableHeader(Strings.List_HeaderMode);
             if (ImGui.IsItemClicked())
                 RequestHeaderMode();
             if (ImGui.IsItemHovered())
@@ -234,12 +244,11 @@ namespace FCCH.UI
             ImGui.TableHeader("");
         }
 
-        private static string IgnoreEffect(bool deposit, bool withdraw)
+        private static string ConfirmModeKey(bool deposit, bool withdraw)
         {
-            if (deposit && withdraw) return "Deposit and withdraw will skip every one of them.";
-            if (deposit) return "Deposit will skip every one of them.";
-            if (withdraw) return "Withdraw will skip every one of them.";
-            return "Deposit and withdraw will move them normally.";
+            if (deposit && withdraw) return nameof(Strings.Ignore_ConfirmModeBoth);
+            if (deposit) return nameof(Strings.Ignore_ConfirmModeDeposit);
+            return nameof(Strings.Ignore_ConfirmModeWithdraw);
         }
 
         private (bool Entrust, bool Withdraw) NextHeaderMode()
@@ -258,7 +267,7 @@ namespace FCCH.UI
         private void ApplyHeaderMode()
         {
             var target = NextHeaderMode();
-            _undo.Capture(_configuration.IgnoreList, "");
+            _undo.Capture(_configuration.IgnoreList);
 
             var changed = 0;
             for (var i = 0; i < _visible.Count; i++)
@@ -277,7 +286,7 @@ namespace FCCH.UI
                 return;
             }
 
-            _undo.Relabel($"Set {changed:N0} items to {GetModeLabel(target.Entrust, target.Withdraw)}");
+            _undo.Relabel(() => Loc.Format(nameof(Strings.List_UndoSetMany), changed, GetModeLabel(target.Entrust, target.Withdraw)));
             _modeRevision++;
             _configuration.Save();
         }
@@ -289,16 +298,17 @@ namespace FCCH.UI
 
             ImGui.TableSetupColumn("##count", ImGuiTableColumnFlags.WidthFixed, ListChrome.CountColumnWidth());
             ImGui.TableSetupColumn("##filter", ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn("##undo", ImGuiTableColumnFlags.WidthFixed, ListChrome.ClearButtonWidth);
-            ImGui.TableSetupColumn("##clear", ImGuiTableColumnFlags.WidthFixed, ListChrome.ClearButtonWidth);
+            var buttonColumnWidth = ListChrome.ButtonColumnWidth();
+            ImGui.TableSetupColumn("##undo", ImGuiTableColumnFlags.WidthFixed, buttonColumnWidth);
+            ImGui.TableSetupColumn("##clear", ImGuiTableColumnFlags.WidthFixed, buttonColumnWidth);
             ImGui.TableNextRow();
 
             ImGui.TableNextColumn();
-            ListChrome.DrawCount(_countText);
+            ListChrome.DrawCount(ListChrome.CountText(_countText, _visible.Count, _viewCount));
 
             ImGui.TableNextColumn();
             ImGui.SetNextItemWidth(-1);
-            ImGui.InputTextWithHint("##ignoreListFilter", "Filter your list...", ref _listFilter, 64);
+            ImGui.InputTextWithHint("##ignoreListFilter", Strings.List_FilterHint, ref _listFilter, 64);
 
             ImGui.TableNextColumn();
             if (ListChrome.DrawUndoButton(_undo))
@@ -308,7 +318,7 @@ namespace FCCH.UI
             if (total > 0)
             {
                 ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-                if (ImGui.Button("Clear List", new Vector2(-1, 0)))
+                if (ImGui.Button($"{Strings.List_ClearList}##clearList", new Vector2(-1, 0)))
                     _showClearConfirm = true;
                 ImGui.PopStyleColor();
             }
@@ -318,14 +328,13 @@ namespace FCCH.UI
 
         private void DrawModeButton(Configuration.IgnoredItem item, int visibleRow)
         {
-            var tooltip = _paint.IsOrigin(visibleRow)
-                ? ""
-                : $"{GetModeLabel(item)}\nClick to cycle mode\nDrag up or down to apply to more rows";
+            var tooltip = _paint.IsOrigin(visibleRow) ? "" : GetModeTooltip(item);
 
             CellActionButton.DrawIcon(GetModeIcon(item), "mode", tooltip, () =>
             {
                 var next = NextMode(item.IgnoreEntrust, item.IgnoreWithdraw);
-                _undo.Capture(_configuration.IgnoreList, $"Set {_helper.GetItemName(item.ItemId)} to {GetModeLabel(next.Entrust, next.Withdraw)}");
+                var name = _helper.GetItemName(item.ItemId);
+                _undo.Capture(_configuration.IgnoreList, () => Loc.Format(nameof(Strings.List_UndoSetOne), name, GetModeLabel(next.Entrust, next.Withdraw)));
                 CycleMode(item);
                 _modeRevision++;
                 _helper.Configuration.Save();
@@ -341,7 +350,7 @@ namespace FCCH.UI
                 return;
 
             if (_paintCount == 0)
-                _undo.Capture(_configuration.IgnoreList, "");
+                _undo.Capture(_configuration.IgnoreList);
 
             item.IgnoreEntrust = _paintEntrust;
             item.IgnoreWithdraw = _paintWithdraw;
@@ -362,7 +371,7 @@ namespace FCCH.UI
             if (!_paint.EndedThisFrame() || _paintCount == 0)
                 return;
 
-            _undo.Relabel($"Paint {_paintCount:N0} items");
+            _undo.Relabel(ListChrome.CountLabel(nameof(Strings.List_UndoPaint), _paintCount));
             _configuration.Save();
         }
 
@@ -386,10 +395,10 @@ namespace FCCH.UI
 
         private static string GetModeLabel(bool deposit, bool withdraw)
         {
-            if (deposit && withdraw) return "Skip Deposit and Withdraw";
-            if (deposit) return "Skip Deposit";
-            if (withdraw) return "Skip Withdraw";
-            return "Not Ignored";
+            if (deposit && withdraw) return Strings.Ignore_ModeBoth;
+            if (deposit) return Strings.Ignore_ModeDeposit;
+            if (withdraw) return Strings.Ignore_ModeWithdraw;
+            return Strings.Ignore_ModeNone;
         }
 
         private static bool IsIgnored(Configuration.IgnoredItem item)
@@ -397,9 +406,12 @@ namespace FCCH.UI
             return item.IgnoreEntrust || item.IgnoreWithdraw;
         }
 
-        private static string GetModeLabel(Configuration.IgnoredItem item)
+        private static string GetModeTooltip(Configuration.IgnoredItem item)
         {
-            return GetModeLabel(item.IgnoreEntrust, item.IgnoreWithdraw);
+            if (item.IgnoreEntrust && item.IgnoreWithdraw) return Strings.Ignore_ModeTooltipBoth;
+            if (item.IgnoreEntrust) return Strings.Ignore_ModeTooltipDeposit;
+            if (item.IgnoreWithdraw) return Strings.Ignore_ModeTooltipWithdraw;
+            return Strings.Ignore_ModeTooltipNone;
         }
 
         private static FontAwesomeIcon GetModeIcon(Configuration.IgnoredItem item)
@@ -415,7 +427,7 @@ namespace FCCH.UI
             ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, new Vector4(0.2f, 0.2f, 0.2f, 1f));
 
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-            if (ImGui.BeginCombo("##ignoreSearch", "Search items or categories to ignore...", ImGuiComboFlags.HeightLarge))
+            if (ImGui.BeginCombo("##ignoreSearch", Strings.Ignore_SearchHint, ImGuiComboFlags.HeightLarge))
             {
                 ImGui.PopStyleColor(2);
                 ImGui.SetNextItemWidth(-1);
@@ -424,8 +436,9 @@ namespace FCCH.UI
 
                 if (_categoryResults.Count > 0)
                 {
-                    foreach (var category in _categoryResults)
+                    for (var i = 0; i < _categoryResults.Count; i++)
                     {
+                        var category = _categoryResults[i];
                         if (ImGui.Selectable($"{category.Name}##cat{category.Id}", false))
                         {
                             _pendingCategory = category;
@@ -433,7 +446,7 @@ namespace FCCH.UI
                             ImGui.CloseCurrentPopup();
                         }
 
-                        ListChrome.DrawTrailingLabel($"add all {category.Count:N0}");
+                        ListChrome.DrawTrailingLabel(_categoryLabels[i]);
                     }
 
                     ImGui.Separator();
@@ -457,7 +470,7 @@ namespace FCCH.UI
                 }
                 else if (_categoryResults.Count == 0)
                 {
-                    ImGui.TextDisabled("No results found");
+                    ImGui.TextDisabled(Strings.List_NoResults);
                 }
                 ImGui.EndCombo();
             }
@@ -469,10 +482,14 @@ namespace FCCH.UI
 
         private void UpdateSearchCache()
         {
-            if (_ignoreSearchFilter == _lastSearch) return;
+            if (_ignoreSearchFilter == _lastSearch && _searchVersion == Loc.Version) return;
 
             _lastSearch = _ignoreSearchFilter;
+            _searchVersion = Loc.Version;
             CategoryResolver.Match(_ignoreSearchFilter, _categoryResults);
+            _categoryLabels.Clear();
+            foreach (var category in _categoryResults)
+                _categoryLabels.Add(Loc.Format(nameof(Strings.List_AddAll), category.Count));
             var sheet = Plugin.Data.GetExcelSheet<Item>();
             if (sheet != null && !string.IsNullOrEmpty(_ignoreSearchFilter))
             {
@@ -537,21 +554,21 @@ namespace FCCH.UI
         private void AddCategory(CategoryResolver.CategoryMatch category)
         {
             var ids = CategoryResolver.GetItemIds(category.Id);
-            _undo.Capture(_configuration.IgnoreList, "");
+            _undo.Capture(_configuration.IgnoreList);
             var added = AddItems(ids);
             var skipped = ids.Count - added;
 
             if (added == 0)
                 _undo.Discard();
             else
-                _undo.Relabel($"Ignore {added:N0} items from {category.Name}");
+                _undo.Relabel(() => Loc.Format(nameof(Strings.Ignore_UndoAddCategory), added, category.Name));
 
             if (added == 0)
-                Chat.Result($"All {ids.Count:N0} from {category.Name} already ignored.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryAlreadyIgnored), ids.Count, category.Name));
             else if (skipped > 0)
-                Chat.Result($"Ignoring +{added:N0} from {category.Name} ({skipped:N0} dupes).");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryIgnoringDupes), added, category.Name, skipped));
             else
-                Chat.Result($"Ignoring +{added:N0} from {category.Name}.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryIgnoring), added, category.Name));
 
             ClearSearch();
         }
@@ -561,7 +578,7 @@ namespace FCCH.UI
             float avail = ImGui.GetContentRegionAvail().X;
             ImGui.SetNextItemWidth(avail * 0.45f);
 
-            if (ImGui.BeginCombo("##ignorePresetSel", string.IsNullOrEmpty(_selectedPresetName) ? "Load Preset..." : _selectedPresetName))
+            if (ImGui.BeginCombo("##ignorePresetSel", string.IsNullOrEmpty(_selectedPresetName) ? Strings.List_LoadPreset : _selectedPresetName))
             {
                 foreach (var presetName in _helper.Configuration.IgnorePresets.Keys)
                 {
@@ -584,7 +601,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Save Current Ignore List as Preset");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Ignore_SavePresetHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -601,29 +618,29 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Delete Preset");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_DeletePreset);
 
             ImGui.SameLine(0, 15);
 
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-            if (ImGui.Button("Export"))
+            if (ImGui.Button($"{Strings.List_Export}##export"))
             {
                 if (Common.ExportHelper.Export(Common.ExportHelper.IgnoreListPrefix, _helper.Configuration.IgnoreList))
                 {
-                    Chat.Result("Copied Ignore list to clipboard.");
+                    Chat.Result(Loc.GameText(nameof(Strings.Chat_IgnoreCopied)));
                 }
                 else
                 {
-                    Chat.Warn("Failed to export Ignore list.");
+                    Chat.Warn(Loc.GameText(nameof(Strings.Chat_IgnoreExportFailed)));
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Export to clipboard");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ExportHelp);
 
             ImGui.SameLine(0, 5);
 
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-            if (ImGui.Button("Import"))
+            if (ImGui.Button($"{Strings.List_Import}##import"))
             {
                 var (result, data) = Common.ExportHelper.Import<List<Configuration.IgnoredItem>>(Common.ExportHelper.IgnoreListPrefix);
                 if (result == Common.ExportHelper.ImportResult.Success && data != null)
@@ -631,17 +648,17 @@ namespace FCCH.UI
                     var skipped = data.RemoveAll(x => Common.ItemListEligibility.IsIneligible(x.ItemId));
                     _helper.Configuration.IgnoreList = data;
                     _helper.Configuration.Save();
-                    Chat.Result($"Imported {data.Count} items to Ignore list.");
+                    Chat.Result(Loc.GameFormat(nameof(Strings.Chat_IgnoreImported), data.Count));
                     if (skipped > 0)
-                        Chat.Result($"Skipped {skipped} that cannot be stored in an FC chest.");
+                        Chat.Result(Loc.GameFormat(nameof(Strings.Chat_IgnoreImportSkipped), skipped));
                 }
                 else
                 {
-                    Chat.Warn(Common.ExportHelper.GetErrorMessage(result, "Ignore"));
+                    Chat.Warn(Common.ExportHelper.GetErrorMessage(result, Loc.GameText(nameof(Strings.Settings_TabIgnore))));
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Import from clipboard");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ImportHelp);
         }
 
         private void LoadPreset(string name)
@@ -658,16 +675,17 @@ namespace FCCH.UI
 
         private void DrawSavePresetModal()
         {
-            if (_showSavePresetModal) ImGui.OpenPopup("Save Ignore Preset");
+            if (_showSavePresetModal) ImGui.OpenPopup($"{Strings.Ignore_SavePresetTitle}###{nameof(Strings.Ignore_SavePresetTitle)}");
 
-            if (ImGui.BeginPopupModal("Save Ignore Preset", ref _showSavePresetModal, ImGuiWindowFlags.AlwaysAutoResize))
+            if (ImGui.BeginPopupModal($"{Strings.Ignore_SavePresetTitle}###{nameof(Strings.Ignore_SavePresetTitle)}", ref _showSavePresetModal, ImGuiWindowFlags.AlwaysAutoResize))
             {
-                ImGui.Text("Enter Preset Name:");
+                ImGui.TextUnformatted(Strings.List_EnterPresetName);
                 ImGui.InputText("##igPresetName", ref _presetNameInput, 64);
 
                 ImGui.Spacing();
 
-                if (ImGui.Button("Save", new Vector2(120, 0)))
+                var buttonWidth = TextFit.Button(Strings.Common_Cancel, TextFit.Button(Strings.Common_Save, 120));
+                if (ImGui.Button($"{Strings.Common_Save}##save", new Vector2(buttonWidth, 0)))
                 {
                     if (!string.IsNullOrWhiteSpace(_presetNameInput))
                     {
@@ -681,7 +699,7 @@ namespace FCCH.UI
                     }
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Cancel", new Vector2(120, 0)))
+                if (ImGui.Button($"{Strings.Common_Cancel}##cancel", new Vector2(buttonWidth, 0)))
                 {
                     _showSavePresetModal = false;
                     ImGui.CloseCurrentPopup();

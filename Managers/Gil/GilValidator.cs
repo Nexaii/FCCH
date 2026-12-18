@@ -2,6 +2,7 @@ using System;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FCCH.Common;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers.Gil
 {
@@ -9,7 +10,9 @@ namespace FCCH.Managers.Gil
     {
         public bool IsValid;
         public uint AdjustedAmount;
-        public string ErrorMessage;
+        public string ErrorKey;
+        public uint ErrorArg0;
+        public uint ErrorArg1;
     }
 
     public unsafe static class GilValidator
@@ -19,43 +22,43 @@ namespace FCCH.Managers.Gil
         public static GilValidationResult ValidateDeposit(uint requestedAmount, uint playerGil, uint fcGil, uint alwaysKeep)
         {
             if (requestedAmount == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "Amount must be greater than 0." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_AmountZero) };
 
             if (playerGil < alwaysKeep)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = $"Your Gil ({playerGil:N0}) is below the 'Always Keep' threshold ({alwaysKeep:N0}). Deposit blocked." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_BelowAlwaysKeep), ErrorArg0 = playerGil, ErrorArg1 = alwaysKeep };
 
             uint maxDepositable = playerGil - alwaysKeep;
             if (maxDepositable == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "No Gil available to deposit after 'Always Keep' threshold." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_NothingAboveAlwaysKeep) };
 
             uint fcRoomLeft = MaxGil - fcGil;
             if (fcRoomLeft == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "FC chest is at maximum Gil capacity." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_ChestFull) };
 
             uint finalAmount = (uint)Math.Min((long)requestedAmount, (long)maxDepositable);
             finalAmount = (uint)Math.Min((long)finalAmount, (long)fcRoomLeft);
 
-            return new GilValidationResult { IsValid = true, AdjustedAmount = finalAmount, ErrorMessage = "" };
+            return new GilValidationResult { IsValid = true, AdjustedAmount = finalAmount, ErrorKey = "" };
         }
 
         public static GilValidationResult ValidateWithdraw(uint requestedAmount, uint playerGil, uint fcGilHeader, Func<uint> getContainerQuantity)
         {
             if (requestedAmount == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "Amount must be greater than 0." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_AmountZero) };
 
             uint actualContainerGil = getContainerQuantity();
             
             if (actualContainerGil == 0 && fcGilHeader > 0)
             {
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "FC Gil inventory is not fully loaded yet. Please try again." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_ChestNotLoaded) };
             }
 
             if (actualContainerGil == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "FC chest has no Gil to withdraw." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_ChestEmpty) };
 
             uint playerRoomLeft = MaxGil - playerGil;
             if (playerRoomLeft == 0)
-                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorMessage = "Your inventory is at maximum Gil capacity." };
+                return new GilValidationResult { IsValid = false, AdjustedAmount = 0, ErrorKey = nameof(Strings.Gil_InventoryFull) };
 
             uint finalAmount = (uint)Math.Min((long)requestedAmount, (long)actualContainerGil);
             finalAmount = (uint)Math.Min((long)finalAmount, (long)playerRoomLeft);
@@ -65,7 +68,7 @@ namespace FCCH.Managers.Gil
                 Log.Verbose($"Amount clamped from {requestedAmount:N0} to {finalAmount:N0} due to constraints.");
             }
 
-            return new GilValidationResult { IsValid = true, AdjustedAmount = finalAmount, ErrorMessage = "" };
+            return new GilValidationResult { IsValid = true, AdjustedAmount = finalAmount, ErrorKey = "" };
         }
 
         public static bool IsChestOpen()

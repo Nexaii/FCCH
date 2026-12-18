@@ -16,19 +16,21 @@ using FFXIVClientStructs.FFXIV.Client.UI.Info;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers
 {
     public readonly struct ActionGateResult
     {
-        public ActionGateResult(bool canRun, string reason)
+        public ActionGateResult(bool canRun, string reasonKey)
         {
             CanRun = canRun;
-            Reason = reason;
+            ReasonKey = reasonKey;
         }
 
         public bool CanRun { get; }
-        public string Reason { get; }
+        public string ReasonKey { get; }
+        public string Reason => Loc.Text(ReasonKey);
     }
 
     public unsafe class ChestHelper : IDisposable
@@ -64,6 +66,8 @@ namespace FCCH.Managers
         private const int ExecutionDelayMs = 2000;
         private const int GilSweepQuietMs = 2000;
         private static readonly TimeSpan PendingCommandTimeout = TimeSpan.FromSeconds(15);
+
+        private static readonly HashSet<uint> CompanyChestBaseIds = [0x1E8656, 0x30013];
 
         public ChestHelper(Configuration configuration)
         {
@@ -141,7 +145,7 @@ namespace FCCH.Managers
             {
                 if ((DateTime.UtcNow - _pendingCommandQueuedAtUtc) > PendingCommandTimeout)
                 {
-                    CancelPendingCommand("FCCH: chest did not open in time, command cancelled.");
+                    CancelPendingCommand(Loc.GameText(nameof(Strings.Chat_ChestTimeout)));
                 }
                 else if (!_isWaitingForIndex && _indexer.IsIdle)
                 {
@@ -227,7 +231,7 @@ namespace FCCH.Managers
             _indexingCompleteMs = 0;
             _wasMoving = false;
             CompanyChestClosedDuringOperation?.Invoke();
-            Chat.Warn("Stopped · FC chest closed.");
+            Chat.Warn(Loc.GameText(nameof(Strings.Chat_StoppedChestClosed)));
             DebugLog("[Safety] Aborted active FCCH work because the company chest closed.");
         }
 
@@ -236,7 +240,7 @@ namespace FCCH.Managers
             var gate = CanAcceptCommand();
             if (!gate.CanRun)
             {
-                Chat.Warn(gate.Reason);
+                Chat.Warn(Loc.GameText(gate.ReasonKey));
                 return;
             }
 
@@ -267,11 +271,11 @@ namespace FCCH.Managers
 
         public ActionGateResult CanStartUserAction()
         {
-            if (IsUnavailable()) return Blocked("FCCH cannot operate: not logged in or no Free Company.");
-            if (_pendingCommand != null) return Blocked("FCCH is waiting for the company chest to finish opening.");
-            if (ExternalOperationActive?.Invoke() == true) return Blocked("FCCH is running an organizer job.");
-            if (MoveManager.IsProcessing) return Blocked("FCCH is moving items.");
-            if (_isWaitingForIndex || !_indexer.IsIdle) return Blocked("FCCH is scanning the company chest.");
+            if (IsUnavailable()) return Blocked(nameof(Strings.Gate_Unavailable));
+            if (_pendingCommand != null) return Blocked(nameof(Strings.Gate_WaitingForChest));
+            if (ExternalOperationActive?.Invoke() == true) return Blocked(nameof(Strings.Gate_OrganizerRunning));
+            if (MoveManager.IsProcessing) return Blocked(nameof(Strings.Gate_Moving));
+            if (_isWaitingForIndex || !_indexer.IsIdle) return Blocked(nameof(Strings.Gate_Scanning));
             return new ActionGateResult(true, "");
         }
 
@@ -315,7 +319,7 @@ namespace FCCH.Managers
             var gate = CanStartUserAction();
             if (!gate.CanRun)
             {
-                Chat.Warn(gate.Reason);
+                Chat.Warn(Loc.GameText(gate.ReasonKey));
                 return false;
             }
 
@@ -323,7 +327,7 @@ namespace FCCH.Managers
             return true;
         }
 
-        private static ActionGateResult Blocked(string reason) => new(false, reason);
+        private static ActionGateResult Blocked(string reasonKey) => new(false, reasonKey);
 
         private void CancelPendingCommand(string userMessage)
         {
@@ -338,7 +342,7 @@ namespace FCCH.Managers
         {
             try
             {
-                var chest = Plugin.ObjectTable.FirstOrDefault(x => x.Name.ToString().Equals("Company Chest", StringComparison.OrdinalIgnoreCase));
+                var chest = Plugin.ObjectTable.FirstOrDefault(x => CompanyChestBaseIds.Contains(x.BaseId));
                 if (chest != null)
                 {
                     Log.Info($"[FCCH] Interacting with Company Chest (Oid: {chest.BaseId:X}).");
@@ -351,7 +355,16 @@ namespace FCCH.Managers
                 }
                 else
                 {
-                    Chat.Error("Could not find 'Company Chest' nearby.");
+                    if (Plugin.ObjectTable.LocalPlayer is { } player)
+                    {
+                        var nearbyObjects = Plugin.ObjectTable
+                            .Where(x => x is not Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter)
+                            .Select(x => (Object: x, Distance: System.Numerics.Vector3.Distance(x.Position, player.Position)))
+                            .Where(x => x.Distance <= 15);
+                        foreach (var (nearby, distance) in nearbyObjects)
+                            Log.Info($"[FCCH] Nearby object: {nearby.ObjectKind} BaseId 0x{nearby.BaseId:X} ({nearby.BaseId}) \"{nearby.Name}\" at {distance:F1}y.");
+                    }
+                    Chat.Error(Loc.GameText(nameof(Strings.Chat_NoChestNearby)));
                     _pendingCommand = null;
                     _isWaitingForIndex = false;
                     _pendingCommandQueuedAtUtc = DateTime.MinValue;
@@ -376,7 +389,7 @@ namespace FCCH.Managers
             var list = BuildWorkshopMaterialList();
             if (list.Count == 0)
             {
-                Chat.Result("Workshop list is empty.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_WorkshopEmpty)));
                 return;
             }
 

@@ -9,6 +9,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Game;
 using Lumina.Excel.Sheets;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Common
 {
@@ -133,14 +134,14 @@ namespace FCCH.Common
         {
             return result switch
             {
-                ImportResult.EmptyClipboard => "Clipboard is empty.",
-                ImportResult.WrongTabType => $"Clipboard contains data for a different tab (not {tabName}).",
-                ImportResult.InvalidFormat => "Clipboard does not contain valid FCCH export data.",
-                ImportResult.ParseError => "Failed to parse export data. It may be corrupted.",
-                ImportResult.MalformedTeamcraft => "Clipboard looks like a Teamcraft list but could not be read.",
-                ImportResult.TeamcraftUrl => "Paste the Teamcraft text list, not the URL.",
-                ImportResult.EmptyArtisanList => "Clipboard is an Artisan list but holds no craftable item.",
-                _ => "Unknown error."
+                ImportResult.EmptyClipboard => Loc.GameText(nameof(Strings.Import_EmptyClipboard)),
+                ImportResult.WrongTabType => Loc.GameFormat(nameof(Strings.Import_WrongTab), tabName),
+                ImportResult.InvalidFormat => Loc.GameText(nameof(Strings.Import_InvalidFormat)),
+                ImportResult.ParseError => Loc.GameText(nameof(Strings.Import_ParseError)),
+                ImportResult.MalformedTeamcraft => Loc.GameText(nameof(Strings.Import_MalformedTeamcraft)),
+                ImportResult.TeamcraftUrl => Loc.GameText(nameof(Strings.Import_TeamcraftUrl)),
+                ImportResult.EmptyArtisanList => Loc.GameText(nameof(Strings.Import_EmptyArtisan)),
+                _ => Loc.GameText(nameof(Strings.Import_Unknown))
             };
         }
 

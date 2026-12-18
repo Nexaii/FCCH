@@ -306,12 +306,12 @@ namespace FCCH.Managers
 
                 if (overrideRank.HasValue)
                 {
-                    if (overrideRank.Value >= 14) { Log.Warning($"[FCPerms] Override rank {overrideRank.Value} out of range."); return; }
+                    if (overrideRank.Value >= RankCount) { Log.Warning($"[FCPerms] Override rank {overrideRank.Value} out of range."); return; }
                     DumpRankRow(fcProxy, overrideRank.Value, playerRank);
                     return;
                 }
 
-                for (byte i = 0; i < 14; i++) DumpRankRow(fcProxy, i, playerRank);
+                for (byte i = 0; i < RankCount; i++) DumpRankRow(fcProxy, i, playerRank);
             }
             catch (Exception ex)
             {
@@ -352,9 +352,13 @@ namespace FCCH.Managers
             return message;
         }
 
+        private const int RankArrayOffset = 0x140;
+        private const byte RankCount = 16;
+
         private void DumpRankRow(InfoProxyFreeCompany* fcProxy, byte rankIndex, byte playerRank)
         {
-            var rd = fcProxy->Ranks[rankIndex];
+            var ranks = (InfoProxyFreeCompany.RankData*)((byte*)fcProxy + RankArrayOffset);
+            var rd = ranks[rankIndex];
             var p = rd.Permissions;
 
             var hex = new System.Text.StringBuilder();

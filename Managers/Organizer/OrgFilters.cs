@@ -4,6 +4,7 @@ using System.Linq;
 using FCCH.Common;
 using Lumina.Excel.Sheets;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers.Organizer
 {
@@ -172,17 +173,17 @@ namespace FCCH.Managers.Organizer
             Initialize();
             var categoryId = GetItemUICategory(itemId);
 
-            if (EquipmentCategoryIds.Contains(categoryId)) return "Equipment";
-            if (MedicinesMealsCategoryIds.Contains(categoryId)) return "Medicine/Meals";
-            if (MaterialsCategoryIds.Contains(categoryId)) return "Materials";
-            if (MateriaCategoryIds.Contains(categoryId)) return "Materia";
-            if (RegistrableCategoryIds.Contains(categoryId)) return "Registrable";
-            if (DyeCategoryIds.Contains(categoryId)) return "Dye";
-            if (HousingCategoryIds.Contains(categoryId)) return "Housing";
-            if (GardeningCategoryIds.Contains(categoryId)) return "Gardening";
-            if (MiscCategoryIds.Contains(categoryId)) return "Misc";
+            if (EquipmentCategoryIds.Contains(categoryId)) return Strings.Org_CategoryEquipment;
+            if (MedicinesMealsCategoryIds.Contains(categoryId)) return Strings.Org_CategoryMedicineMeals;
+            if (MaterialsCategoryIds.Contains(categoryId)) return Strings.Org_CategoryMaterials;
+            if (MateriaCategoryIds.Contains(categoryId)) return Strings.Org_CategoryMateria;
+            if (RegistrableCategoryIds.Contains(categoryId)) return Strings.Org_CategoryRegistrable;
+            if (DyeCategoryIds.Contains(categoryId)) return Strings.Org_CategoryDye;
+            if (HousingCategoryIds.Contains(categoryId)) return Strings.Org_CategoryHousing;
+            if (GardeningCategoryIds.Contains(categoryId)) return Strings.Org_CategoryGardening;
+            if (MiscCategoryIds.Contains(categoryId)) return Strings.Org_CategoryMisc;
 
-            return "Unknown";
+            return Strings.Org_CategoryUnknown;
         }
     }
 }

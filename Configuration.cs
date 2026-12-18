@@ -50,6 +50,7 @@ namespace FCCH
         public int LastSeenWhatsNewRevision { get; set; } = 0;
 
         public bool QuietMode { get; set; } = false;
+        public string Language { get; set; } = "";
         public bool CompactItemNames { get; set; } = true;
         public bool EnableItemContextMenuEntries { get; set; } = false;
         public bool FastMoveEnabled { get; set; } = false;
@@ -84,7 +85,6 @@ namespace FCCH
         public uint GilFixedAmount { get; set; } = 0;
         public uint GilAlwaysKeep { get; set; } = 0;
         public uint GilMinimumDeposit { get; set; } = 0;
-        public bool GilPercentAboveKeep { get; set; } = false;
         public bool GilDepositOnChestOpen { get; set; } = false;
         
         public CrystalConfig CrystalConfig { get; set; } = new();

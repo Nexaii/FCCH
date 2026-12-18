@@ -6,6 +6,7 @@ using FFXIVClientStructs.FFXIV.Component.GUI;
 using FCCH.Common;
 using FCCH.Models;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 using static FCCH.Common.ItemHelper;
 
 namespace FCCH.Managers.Organizer
@@ -74,14 +75,14 @@ namespace FCCH.Managers.Organizer
             DebugLog($"StartJob called. CurrentState={_state}");
             if (_state != ExecutorState.Idle && _state != ExecutorState.Completed && _state != ExecutorState.Failed)
             {
-                StatusMessage = "A job is already running.";
+                StatusMessage = Strings.Org_JobRunning;
                 DebugLog($"StartJob rejected: {StatusMessage}");
                 return false;
             }
 
             if (!checkResult.IsValid)
             {
-                StatusMessage = "Check invalid: " + checkResult.StatusMessage;
+                StatusMessage = Loc.Format(nameof(Strings.Org_CheckInvalid), checkResult.StatusMessage);
                 return false;
             }
 
@@ -127,7 +128,7 @@ namespace FCCH.Managers.Organizer
             if (addon == null)
             {
                 _state = ExecutorState.Failed;
-                StatusMessage = "FC Chest closed unexpectedly.";
+                StatusMessage = Strings.Org_ChestClosed;
                 DebugLog("FAILED: FC Chest closed unexpectedly.");
                 return;
             }
@@ -364,21 +365,22 @@ namespace FCCH.Managers.Organizer
                     actualCounts[slot.ItemId] = slot.Quantity;
             }
 
-            var mismatches = new List<string>();
+            var mismatches = new List<(uint ItemId, uint Expected, uint Actual)>();
             foreach (var expected in _currentJob.ExpectedCounts)
             {
                 uint actual = actualCounts.TryGetValue(expected.Key, out var val) ? val : 0;
                 if (actual < expected.Value - 1)
                 {
-                    mismatches.Add($"Item#{expected.Key}: expected {expected.Value}, found {actual}");
+                    mismatches.Add((expected.Key, expected.Value, actual));
                 }
             }
 
             if (mismatches.Count > 0)
             {
                 _state = ExecutorState.Failed;
-                StatusMessage = $"Verification failed: {mismatches.First()}";
-                DebugLog($"Verification FAILED. Mismatches: {string.Join(", ", mismatches)}");
+                var first = mismatches[0];
+                StatusMessage = Loc.Format(nameof(Strings.Org_VerifyFailed), first.ItemId, first.Expected, first.Actual);
+                DebugLog($"Verification FAILED. Mismatches: {string.Join(", ", mismatches.Select(m => $"Item#{m.ItemId}: expected {m.Expected}, found {m.Actual}"))}");
                 _moveManager.SuppressCompletionSound = false;
                 _moveManager.SuppressBatchSummary = false;
             }

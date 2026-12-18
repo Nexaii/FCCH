@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Models;
 using FCCH.Diagnostics;
 
@@ -49,39 +50,39 @@ namespace FCCH.Managers
         {
             if (!AllIds.Contains(itemId))
             {
-                Chat.Warn("Tab 6: crystals only.");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_CrystalsOnly)));
                 return;
             }
 
             var access = _chestManager.GetChestAccess(InventoryType.FreeCompanyCrystals);
             if (access != Constants.FCPermissions.FullAccess && access != Constants.FCPermissions.DepositOnly)
             {
-                Chat.Warn("No deposit access on the crystal tab.");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_NoCrystalDeposit)));
                 return;
             }
 
             InvalidateCache();
             if (!ProcessDeposit(itemId))
-                Chat.Result("Nothing to deposit (at keep / none / full).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_CrystalNothingToDeposit)));
         }
 
         public void WithdrawSingle(uint itemId)
         {
             if (!AllIds.Contains(itemId))
             {
-                Chat.Warn("Not a crystal.");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_NotCrystal)));
                 return;
             }
 
             if (_chestManager.GetChestAccess(InventoryType.FreeCompanyCrystals) != Constants.FCPermissions.FullAccess)
             {
-                Chat.Warn("No withdraw access on the crystal tab.");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_NoCrystalWithdraw)));
                 return;
             }
 
             InvalidateCache();
             if (!ProcessWithdraw(itemId))
-                Chat.Result("Nothing to withdraw (at 9999 / empty).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_CrystalNothingToWithdraw)));
         }
 
         public void Deposit(bool force = false)
@@ -90,7 +91,7 @@ namespace FCCH.Managers
             var access = _chestManager.GetChestAccess(InventoryType.FreeCompanyCrystals);
             if (access != Constants.FCPermissions.FullAccess && access != Constants.FCPermissions.DepositOnly)
             {
-                if (force) Chat.Result("Skipped dc (crystals).");
+                if (force) Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedDc)));
                 else Log.Verbose("Skipping da for crystals.");
                 return;
             }
@@ -123,7 +124,7 @@ namespace FCCH.Managers
             if (!force && !_configuration.CrystalConfig.IncludeInWithdrawAll) return;
             if (_chestManager.GetChestAccess(InventoryType.FreeCompanyCrystals) != Constants.FCPermissions.FullAccess)
             {
-                if (force) Chat.Result("Skipped wc (crystals).");
+                if (force) Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedWc)));
                 else Log.Verbose("Skipping wa for crystals.");
                 return;
             }

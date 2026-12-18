@@ -1,16 +1,23 @@
+using FCCH.Localization;
+
 namespace FCCH.UI
 {
     internal static class BulkHeader
     {
         public const int ConfirmThreshold = 50;
 
+        private static readonly Loc.Cached<int, string> TooltipText = new();
+
         public static string Tooltip(int shown, int total, string destination, bool mixed)
         {
-            var scope = shown == total ? $"{shown:N0} items" : $"{shown:N0} shown items";
-
-            return mixed
-                ? $"{scope}, mixed. Set all to {destination}."
-                : $"Set all {scope} to {destination}";
+            var key = (mixed, shown == total) switch
+            {
+                (true, true) => nameof(Strings.Bulk_Mixed),
+                (true, false) => nameof(Strings.Bulk_MixedShown),
+                (false, true) => nameof(Strings.Bulk_SetAll),
+                _ => nameof(Strings.Bulk_SetAllShown),
+            };
+            return TooltipText.Get(key, shown, destination);
         }
     }
 }

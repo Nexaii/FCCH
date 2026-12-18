@@ -2,6 +2,7 @@ using System;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Models;
 using FCCH.Diagnostics;
 
@@ -26,28 +27,28 @@ namespace FCCH.Managers.Gil
         {
             if (!GilValidator.IsChestOpen())
             {
-                if (!quiet) Chat.Error("Open the FC chest to deposit gil.");
+                if (!quiet) Chat.Error(Loc.GameText(nameof(Strings.Chat_OpenChestForGilDeposit)));
                 return;
             }
 
             var access = _chestManager.GetChestAccess(InventoryType.FreeCompanyGil);
             if (access != Constants.FCPermissions.FullAccess && access != Constants.FCPermissions.DepositOnly)
             {
-                if (!quiet) Chat.Result("Skipped gd (gil).");
+                if (!quiet) Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedGd)));
                 return;
             }
 
             var validationResult = GilValidator.ValidateDeposit(amount, GilValidator.GetPlayerGil(), GilValidator.GetFCGilHeader(), _configuration.GilAlwaysKeep);
             if (!validationResult.IsValid)
             {
-                if (!quiet) Chat.Error(validationResult.ErrorMessage);
+                if (!quiet) Chat.Error(Loc.GameFormat(validationResult.ErrorKey, validationResult.ErrorArg0, validationResult.ErrorArg1));
                 return;
             }
 
             var finalAmount = validationResult.AdjustedAmount;
             if (finalAmount == 0)
             {
-                if (!quiet) Chat.Result("No gil to deposit (constraints).");
+                if (!quiet) Chat.Result(Loc.GameText(nameof(Strings.Chat_NoGilToDeposit)));
                 return;
             }
 
@@ -78,27 +79,27 @@ namespace FCCH.Managers.Gil
         {
             if (!GilValidator.IsChestOpen())
             {
-                Chat.Error("Open the FC chest to withdraw gil.");
+                Chat.Error(Loc.GameText(nameof(Strings.Chat_OpenChestForGilWithdraw)));
                 return;
             }
 
             if (_chestManager.GetChestAccess(InventoryType.FreeCompanyGil) != Constants.FCPermissions.FullAccess)
             {
-                Chat.Result("Skipped gw (gil).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedGw)));
                 return;
             }
 
             var validationResult = GilValidator.ValidateWithdraw(amount, GilValidator.GetPlayerGil(), GilValidator.GetFCGilHeader(), GilValidator.GetFCGilContainerQuantity);
             if (!validationResult.IsValid)
             {
-                Chat.Error(validationResult.ErrorMessage);
+                Chat.Error(Loc.GameFormat(validationResult.ErrorKey, validationResult.ErrorArg0, validationResult.ErrorArg1));
                 return;
             }
 
             var finalAmount = validationResult.AdjustedAmount;
             if (finalAmount == 0)
             {
-                Chat.Result("No gil to withdraw (constraints).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_NoGilToWithdraw)));
                 return;
             }
 
@@ -127,12 +128,10 @@ namespace FCCH.Managers.Gil
 
         internal static uint CalculateAutoAmount(Configuration configuration, uint playerGil)
         {
-            long baseGil = configuration.GilPercentAboveKeep
-                ? Math.Max(0L, (long)playerGil - configuration.GilAlwaysKeep)
-                : playerGil;
+            long extraGil = Math.Max(0L, (long)playerGil - configuration.GilAlwaysKeep);
 
             long amount = configuration.GilMode == GilDepositMode.Percentage
-                ? baseGil * Math.Clamp(configuration.GilPercentage, 1, 100) / 100
+                ? extraGil * Math.Clamp(configuration.GilPercentage, 1, 100) / 100
                 : configuration.GilFixedAmount;
 
             return amount <= 0 ? 0u : (uint)amount;

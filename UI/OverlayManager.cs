@@ -10,6 +10,7 @@ using FFXIVClientStructs.FFXIV.Client.Game;
 using Dalamud.Interface;
 using Dalamud.Interface.Colors;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Models;
 using FCCH.Managers;
 using FCCH.Managers.Organizer;
@@ -130,7 +131,12 @@ namespace FCCH.UI
         private bool _dontShowAgain = false;
 
         private Action? _pendingConfirmAction;
-        private string _confirmMessage = "";
+        private string _confirmKey = "";
+        private int _confirmTab;
+        private readonly Loc.Cached<int> _confirmText = new();
+        private readonly Loc.Cached<int> _sortTooltip = new();
+        private readonly Loc.Cached<int>[] _depositTabItems = [new(), new(), new(), new(), new()];
+        private readonly Loc.Cached<int>[] _withdrawTabItems = [new(), new(), new(), new(), new()];
         private int _lastCrystalAction = 0;
 
         private bool _depositMenuOpen = false;
@@ -145,7 +151,8 @@ namespace FCCH.UI
         private const string WithdrawPopupId = "##WithdrawPopup";
         private const string SortPopupId = "##SortPopup";
 
-        private static readonly Vector2 SubmenuItemSize = new(160, 22);
+        private static readonly Vector2 SubmenuItemSize = new(0, 22);
+        private const float SubmenuMinWidth = 160f;
         private const float SubmenuItemSpacingY = 6f;
         private const float SubmenuPadding = 8f;
         private const float SubmenuAlpha = 0.85f;
@@ -186,8 +193,8 @@ namespace FCCH.UI
                 first = false;
             }
 
-            DrawConfirmationModal("Confirm Deposit", _confirmMessage, ref _showDepositConfirm, true);
-            DrawConfirmationModal("Confirm Withdraw", _confirmMessage, ref _showWithdrawConfirm, false);
+            DrawConfirmationModal(Strings.Toolbar_ConfirmDepositTitle, nameof(Strings.Toolbar_ConfirmDepositTitle), ref _showDepositConfirm, true);
+            DrawConfirmationModal(Strings.Toolbar_ConfirmWithdrawTitle, nameof(Strings.Toolbar_ConfirmWithdrawTitle), ref _showWithdrawConfirm, false);
 
             LastHeight = ImGui.GetWindowSize().Y;
         }
@@ -200,23 +207,23 @@ namespace FCCH.UI
             switch (id)
             {
                 case ToolbarButtonId.Settings:
-                    DrawIconButton(FontAwesomeIcon.Cog, "Settings", "Settings",
+                    DrawIconButton(FontAwesomeIcon.Cog, "Settings", GeneralTab.GetToolbarButtonLabel(id),
                         onClick: () => _helper.IsSettingsVisible = !_helper.IsSettingsVisible);
                     break;
                 case ToolbarButtonId.Deposit:
                     DrawSplitButtonWithDropdown(
                         FontAwesomeIcon.ArrowDown, "DepMenu",
-                        ActionTooltip("Deposit\nClick for tab options", gate),
+                        ActionTooltip(Strings.Toolbar_DepositTooltip, gate),
                         ref _depositMenuOpen, ref _depositMenuAnchor, DepositPopupId,
                         () => DrawDepositMenuItems(gate));
                     break;
                 case ToolbarButtonId.DepositCustom:
-                    DrawIconButton(FontAwesomeIcon.FileAlt, "DepCustom", ActionTooltip("Deposit Custom List", gate),
-                        onClick: () => RequestDeposit("Deposit Custom list?", () => _helper.DepositCustomItems()));
+                    DrawIconButton(FontAwesomeIcon.FileAlt, "DepCustom", ActionTooltip(GeneralTab.GetToolbarButtonLabel(id), gate),
+                        onClick: () => RequestDeposit(nameof(Strings.Toolbar_ConfirmDepositCustom), () => _helper.DepositCustomItems()));
                     break;
                 case ToolbarButtonId.DepositDuplicates:
-                    DrawIconButton(FontAwesomeIcon.Clone, "Dupes", ActionTooltip("Deposit Duplicates", gate),
-                        onClick: () => RequestDeposit("Deposit all duplicates?", () => _helper.DepositDuplicates()));
+                    DrawIconButton(FontAwesomeIcon.Clone, "Dupes", ActionTooltip(GeneralTab.GetToolbarButtonLabel(id), gate),
+                        onClick: () => RequestDeposit(nameof(Strings.Toolbar_ConfirmDepositDuplicates), () => _helper.DepositDuplicates()));
                     break;
                 case ToolbarButtonId.Crystals:
                     DrawCrystalButton(gate);
@@ -224,17 +231,17 @@ namespace FCCH.UI
                 case ToolbarButtonId.Withdraw:
                     DrawSplitButtonWithDropdown(
                         FontAwesomeIcon.ArrowUp, "WithMenu",
-                        ActionTooltip("Withdraw\nClick for tab options", gate),
+                        ActionTooltip(Strings.Toolbar_WithdrawTooltip, gate),
                         ref _withdrawMenuOpen, ref _withdrawMenuAnchor, WithdrawPopupId,
                         () => DrawWithdrawMenuItems(gate));
                     break;
                 case ToolbarButtonId.WithdrawCustom:
-                    DrawIconButton(FontAwesomeIcon.FileAlt, "Custom", ActionTooltip("Withdraw Custom List", gate),
-                        onClick: () => RequestWithdraw("Withdraw Custom list?", () => _helper.WithdrawCustomItems()));
+                    DrawIconButton(FontAwesomeIcon.FileAlt, "Custom", ActionTooltip(GeneralTab.GetToolbarButtonLabel(id), gate),
+                        onClick: () => RequestWithdraw(nameof(Strings.Toolbar_ConfirmWithdrawCustom), () => _helper.WithdrawCustomItems()));
                     break;
                 case ToolbarButtonId.WithdrawWorkshop:
-                    DrawIconButton(FontAwesomeIcon.ListUl, "Workshop", ActionTooltip("Withdraw Workshop List", gate),
-                        onClick: () => RequestWithdraw("Withdraw Workshop List?", () => _helper.WithdrawWorkshopItems()));
+                    DrawIconButton(FontAwesomeIcon.ListUl, "Workshop", ActionTooltip(GeneralTab.GetToolbarButtonLabel(id), gate),
+                        onClick: () => RequestWithdraw(nameof(Strings.Toolbar_ConfirmWithdrawWorkshop), () => _helper.WithdrawWorkshopItems()));
                     break;
                 case ToolbarButtonId.Sort:
                     DrawSplitButtonWithDropdown(
@@ -313,7 +320,7 @@ namespace FCCH.UI
             ImGui.PopStyleColor(2);
             ImGui.PopFont();
 
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(ActionTooltip("Crystals\nLeft Click: Deposit\nRight Click: Withdraw", gate));
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(ActionTooltip(Strings.Toolbar_CrystalsTooltip, gate));
         }
 
         private void DrawSplitButtonWithDropdown(
@@ -348,6 +355,7 @@ namespace FCCH.UI
             {
                 ImGui.SetNextWindowPos(anchor);
             }
+            ImGui.SetNextWindowSizeConstraints(new Vector2(SubmenuMinWidth + SubmenuPadding * 2, 0), new Vector2(float.MaxValue, float.MaxValue));
 
             ImGui.PushStyleVar(ImGuiStyleVar.WindowPadding, new Vector2(SubmenuPadding, SubmenuPadding));
             ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(5f, SubmenuItemSpacingY));
@@ -368,16 +376,16 @@ namespace FCCH.UI
         {
             if (!gate.CanRun) ImGui.BeginDisabled();
 
-            if (ImGui.Selectable("Deposit All", false, ImGuiSelectableFlags.None, SubmenuItemSize))
-                RequestDeposit("Deposit ALL allowed items?", () => _helper.DepositAll());
+            if (ImGui.Selectable(Strings.Toolbar_DepositAll, false, ImGuiSelectableFlags.None, SubmenuItemSize))
+                RequestDeposit(nameof(Strings.Toolbar_ConfirmDepositAll), () => _helper.DepositAll());
 
             ImGui.Separator();
 
             for (int t = 1; t <= 5; t++)
             {
                 int tab = t;
-                if (ImGui.Selectable($"Deposit Tab {tab}", false, ImGuiSelectableFlags.None, SubmenuItemSize))
-                    RequestDeposit($"Deposit eligible items to Tab {tab}?", () => _helper.DepositToTab(tab));
+                if (ImGui.Selectable(_depositTabItems[tab - 1].Get(nameof(Strings.Toolbar_DepositTab), tab), false, ImGuiSelectableFlags.None, SubmenuItemSize))
+                    RequestDeposit(nameof(Strings.Toolbar_ConfirmDepositTab), () => _helper.DepositToTab(tab), tab);
             }
 
             if (!gate.CanRun) ImGui.EndDisabled();
@@ -387,16 +395,16 @@ namespace FCCH.UI
         {
             if (!gate.CanRun) ImGui.BeginDisabled();
 
-            if (ImGui.Selectable("Withdraw All", false, ImGuiSelectableFlags.None, SubmenuItemSize))
-                RequestWithdraw("Withdraw ALL items?", () => _helper.WithdrawAll());
+            if (ImGui.Selectable(Strings.Toolbar_WithdrawAll, false, ImGuiSelectableFlags.None, SubmenuItemSize))
+                RequestWithdraw(nameof(Strings.Toolbar_ConfirmWithdrawAll), () => _helper.WithdrawAll());
 
             ImGui.Separator();
 
             for (int t = 1; t <= 5; t++)
             {
                 int tab = t;
-                if (ImGui.Selectable($"Withdraw Tab {tab}", false, ImGuiSelectableFlags.None, SubmenuItemSize))
-                    RequestWithdraw($"Withdraw all items from Tab {tab}?", () => _helper.WithdrawFromTab(tab));
+                if (ImGui.Selectable(_withdrawTabItems[tab - 1].Get(nameof(Strings.Toolbar_WithdrawTab), tab), false, ImGuiSelectableFlags.None, SubmenuItemSize))
+                    RequestWithdraw(nameof(Strings.Toolbar_ConfirmWithdrawTab), () => _helper.WithdrawFromTab(tab), tab);
             }
 
             if (!gate.CanRun) ImGui.EndDisabled();
@@ -411,13 +419,13 @@ namespace FCCH.UI
             return OrgService.IsItemPage(page) ? page : InventoryType.Invalid;
         }
 
-        private static string SortTooltip(InventoryType page)
+        private string SortTooltip(InventoryType page)
         {
             if (!OrgService.IsItemPage(page))
-                return "Open an item tab to sort or merge. Use the Organizer to move across tabs.";
+                return Strings.Toolbar_SortNoTab;
 
             int n = (int)(page - InventoryType.FreeCompanyPage1) + 1;
-            return $"Sort or merge Tab {n}. Use the Organizer to move across tabs.";
+            return _sortTooltip.Get(nameof(Strings.Toolbar_SortTab), n);
         }
 
         private void DrawSortMenuItems(ActionGateResult gate)
@@ -425,14 +433,14 @@ namespace FCCH.UI
             bool pageOk = OrgService.IsItemPage(_sortMenuPage);
             if (!gate.CanRun || !pageOk) ImGui.BeginDisabled();
 
-            DrawSortOption("Sort by Category", OrgSortOrder.ByCategory);
-            DrawSortOption("Sort by ID", OrgSortOrder.ById);
-            DrawSortOption("Sort by Name", OrgSortOrder.ByName);
-            DrawSortOption("Sort by Quantity", OrgSortOrder.ByQuantity);
+            DrawSortOption(Strings.Toolbar_SortByCategory, OrgSortOrder.ByCategory);
+            DrawSortOption(Strings.Toolbar_SortById, OrgSortOrder.ById);
+            DrawSortOption(Strings.Toolbar_SortByName, OrgSortOrder.ByName);
+            DrawSortOption(Strings.Toolbar_SortByQuantity, OrgSortOrder.ByQuantity);
 
             ImGui.Separator();
 
-            if (ImGui.Selectable("Merge Stacks", false, ImGuiSelectableFlags.None, SubmenuItemSize))
+            if (ImGui.Selectable(Strings.Toolbar_MergeStacks, false, ImGuiSelectableFlags.None, SubmenuItemSize))
             {
                 var page = _sortMenuPage;
                 _helper.TryStartUserAction(() => _orgService.RunMerge(page));
@@ -449,12 +457,12 @@ namespace FCCH.UI
             _helper.TryStartUserAction(() => _orgService.RunSort(page, order, false, new() { OrgFilterCategory.AllItems }));
         }
 
-        private void RequestDeposit(string message, Action action)
+        private void RequestDeposit(string messageKey, Action action, int tab = 0)
         {
             var gate = _helper.CanStartUserAction();
             if (!gate.CanRun)
             {
-                Chat.Warn(gate.Reason);
+                Chat.Warn(Loc.GameText(gate.ReasonKey));
                 return;
             }
 
@@ -463,19 +471,20 @@ namespace FCCH.UI
                 _helper.TryStartUserAction(action);
                 return;
             }
-            _confirmMessage = message;
+            _confirmKey = messageKey;
+            _confirmTab = tab;
             _pendingConfirmAction = action;
             _showDepositConfirm = true;
             _dontShowAgain = false;
-            ImGui.OpenPopup("Confirm Deposit");
+            ImGui.OpenPopup($"{Strings.Toolbar_ConfirmDepositTitle}###{nameof(Strings.Toolbar_ConfirmDepositTitle)}");
         }
 
-        private void RequestWithdraw(string message, Action action)
+        private void RequestWithdraw(string messageKey, Action action, int tab = 0)
         {
             var gate = _helper.CanStartUserAction();
             if (!gate.CanRun)
             {
-                Chat.Warn(gate.Reason);
+                Chat.Warn(Loc.GameText(gate.ReasonKey));
                 return;
             }
 
@@ -484,22 +493,24 @@ namespace FCCH.UI
                 _helper.TryStartUserAction(action);
                 return;
             }
-            _confirmMessage = message;
+            _confirmKey = messageKey;
+            _confirmTab = tab;
             _pendingConfirmAction = action;
             _showWithdrawConfirm = true;
             _dontShowAgain = false;
-            ImGui.OpenPopup("Confirm Withdraw");
+            ImGui.OpenPopup($"{Strings.Toolbar_ConfirmWithdrawTitle}###{nameof(Strings.Toolbar_ConfirmWithdrawTitle)}");
         }
 
-        private void DrawConfirmationModal(string title, string message, ref bool showFlag, bool isDeposit)
+        private void DrawConfirmationModal(string title, string id, ref bool showFlag, bool isDeposit)
         {
-            if (ImGui.BeginPopupModal(title, ref showFlag, ImGuiWindowFlags.AlwaysAutoResize))
+            if (ImGui.BeginPopupModal($"{title}###{id}", ref showFlag, ImGuiWindowFlags.AlwaysAutoResize))
             {
-                ImGui.Text(message);
+                ImGui.TextUnformatted(_confirmText.Get(_confirmKey, _confirmTab));
 
                 ImGui.Separator();
-                ImGui.Checkbox("Don't show this again", ref _dontShowAgain);
-                if (ImGui.Button("Yes", new Vector2(120, 0)))
+                ImGui.Checkbox(Strings.Toolbar_DontShowAgain, ref _dontShowAgain);
+                var buttonWidth = TextFit.Button(Strings.Common_No, TextFit.Button(Strings.Common_Yes, 120));
+                if (ImGui.Button(Strings.Common_Yes, new Vector2(buttonWidth, 0)))
                 {
                     if (_dontShowAgain)
                     {
@@ -513,7 +524,7 @@ namespace FCCH.UI
                     ImGui.CloseCurrentPopup();
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("No", new Vector2(120, 0))) { showFlag = false; ImGui.CloseCurrentPopup(); }
+                if (ImGui.Button(Strings.Common_No, new Vector2(buttonWidth, 0))) { showFlag = false; ImGui.CloseCurrentPopup(); }
                 ImGui.EndPopup();
             }
         }
@@ -543,11 +554,11 @@ namespace FCCH.UI
             ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f);
 
             ImGui.AlignTextToFramePadding();
-            ImGui.TextColored(ImGuiColors.HealerGreen, "Processing...");
+            ImGui.TextColored(ImGuiColors.HealerGreen, Strings.Toolbar_Processing);
             ImGui.SameLine();
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGuiColors.DalamudRed);
             ImGui.PushStyleColor(ImGuiCol.ButtonActive, ImGuiColors.DalamudRed);
-            if (ImGui.Button("Stop"))
+            if (ImGui.Button($"{Strings.Toolbar_Stop}##stop"))
             {
                 _orgService.CancelSort();
                 _orgService.CancelMerge();

@@ -5,6 +5,7 @@ using Dalamud.Game.ClientState.Keys;
 using Dalamud.Game.Gui.ContextMenu;
 using Dalamud.Plugin.Services;
 using FCCH.Common;
+using FCCH.Localization;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Client.UI.Agent;
 using FFXIVClientStructs.FFXIV.Component.GUI;
@@ -71,7 +72,7 @@ namespace FCCH.Managers
                 var destTab = ResolveDepositTab();
                 if (destTab == InventoryType.Invalid)
                 {
-                    Chat.Result("Fast Move: open a tab, or hold 1-5 to pick the tab.");
+                    Chat.Result(Loc.GameText(nameof(Strings.Chat_FastMoveNoTab)));
                     return true;
                 }
 
@@ -240,12 +241,12 @@ namespace FCCH.Managers
             var items = new List<IMenuItem>();
 
             items.Add(inCustom
-                ? ActionItem("Remove from Custom List", () => RemoveFromCustomList(item))
-                : ActionItem("Add to Custom List", () => AddToCustomList(item)));
+                ? ActionItem(Loc.GameText(nameof(Strings.Menu_RemoveFromCustom)), () => RemoveFromCustomList(item))
+                : ActionItem(Loc.GameText(nameof(Strings.Menu_AddToCustom)), () => AddToCustomList(item)));
 
             items.Add(inIgnore
-                ? ActionItem("Remove from Ignore List", () => RemoveFromIgnoreList(item))
-                : ActionItem("Add to Ignore List", () => AddToIgnoreList(item)));
+                ? ActionItem(Loc.GameText(nameof(Strings.Menu_RemoveFromIgnore)), () => RemoveFromIgnoreList(item))
+                : ActionItem(Loc.GameText(nameof(Strings.Menu_AddToIgnore)), () => AddToIgnoreList(item)));
 
             return items;
         }
@@ -305,7 +306,7 @@ namespace FCCH.Managers
 
             SortCustomList();
             configuration.Save();
-            Chat.Result($"Added {item.Name} to Custom.");
+            Chat.Result(Loc.GameFormat(nameof(Strings.Chat_AddedToCustom), item.Name.ToString()));
         }
 
         private void AddToIgnoreList(Item item)
@@ -323,7 +324,7 @@ namespace FCCH.Managers
 
             SortIgnoreList();
             configuration.Save();
-            Chat.Result($"Added {item.Name} to Ignore.");
+            Chat.Result(Loc.GameFormat(nameof(Strings.Chat_AddedToIgnore), item.Name.ToString()));
         }
 
         private void RemoveFromCustomList(Item item)
@@ -333,7 +334,7 @@ namespace FCCH.Managers
                 return;
 
             configuration.Save();
-            Chat.Result($"Removed {item.Name} from Custom.");
+            Chat.Result(Loc.GameFormat(nameof(Strings.Chat_RemovedFromCustom), item.Name.ToString()));
         }
 
         private void RemoveFromIgnoreList(Item item)
@@ -343,7 +344,7 @@ namespace FCCH.Managers
                 return;
 
             configuration.Save();
-            Chat.Result($"Removed {item.Name} from Ignore.");
+            Chat.Result(Loc.GameFormat(nameof(Strings.Chat_RemovedFromIgnore), item.Name.ToString()));
         }
 
         private void SortCustomList()

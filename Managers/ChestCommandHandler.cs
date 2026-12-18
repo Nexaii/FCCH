@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Diagnostics;
 
 namespace FCCH.Managers
@@ -47,7 +48,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} items for deposit.");
-            else MoveReport.Idle("No items to deposit.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoItemsToDeposit)));
         }
 
         public void WithdrawAll()
@@ -88,7 +89,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} items for withdrawal.");
-            else MoveReport.Idle("No items to withdraw.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoItemsToWithdraw)));
         }
 
         private void ReportSkippedTabs(string command, Func<byte, bool> allowed)
@@ -120,7 +121,7 @@ namespace FCCH.Managers
 
             if (!_chestManager.GetAvailableTabs().Contains(tab))
             {
-                error = $"Tab {tabNum} not unlocked yet.";
+                error = Loc.GameFormat(nameof(Strings.Chat_TabLocked), tabNum);
                 return false;
             }
 
@@ -131,7 +132,7 @@ namespace FCCH.Managers
 
             if (!allowed)
             {
-                error = needWithdraw ? $"Tab {tabNum}: no withdraw permission." : $"Tab {tabNum}: no deposit permission.";
+                error = needWithdraw ? Loc.GameFormat(nameof(Strings.Chat_TabNoWithdrawPermission), tabNum) : Loc.GameFormat(nameof(Strings.Chat_TabNoDepositPermission), tabNum);
                 return false;
             }
 
@@ -141,7 +142,7 @@ namespace FCCH.Managers
 
         public void DepositToTab(int tab)
         {
-            if (tab < 1 || tab > 5) { Chat.Warn("Tab must be 1-5."); return; }
+            if (tab < 1 || tab > 5) { Chat.Warn(Loc.GameText(nameof(Strings.Chat_TabRange))); return; }
 
             var target = (InventoryType)((int)InventoryType.FreeCompanyPage1 + (tab - 1));
             if (!TryGuardTab(target, false, out var guardError))
@@ -161,7 +162,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} items for deposit to Tab {tab}.");
-            else MoveReport.Idle($"No items to deposit to Tab {tab}.");
+            else MoveReport.Idle(Loc.GameFormat(nameof(Strings.Chat_NoItemsToDepositTab), tab));
         }
 
         public void DepositItemToTab(InventoryType srcType, uint srcSlot, InventoryType destTab)
@@ -185,7 +186,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count == 0)
-                MoveReport.Idle($"Nothing to deposit to Tab {tab}.");
+                MoveReport.Idle(Loc.GameFormat(nameof(Strings.Chat_NothingToDepositTab), tab));
         }
 
         public void WithdrawItemStack(InventoryType srcPage, uint srcSlot, uint itemId, int amount)
@@ -195,7 +196,7 @@ namespace FCCH.Managers
             int tab = ((int)srcPage - (int)InventoryType.FreeCompanyPage1) + 1;
             if (_chestManager.GetChestAccess(srcPage) != Constants.FCPermissions.FullAccess)
             {
-                Chat.Warn($"Tab {tab}: no withdraw access.");
+                Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_TabNoWithdrawAccess), tab));
                 return;
             }
 
@@ -215,7 +216,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count == 0)
-                MoveReport.Idle("Nothing to withdraw.");
+                MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NothingToWithdraw)));
         }
 
         public void DepositDuplicates()
@@ -233,12 +234,12 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} duplicates for deposit.");
-            else MoveReport.Idle("No duplicates to deposit.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoDuplicates)));
         }
 
         public void WithdrawFromTab(int tab)
         {
-            if (tab < 1 || tab > 5) { Chat.Warn("Tab must be 1-5."); return; }
+            if (tab < 1 || tab > 5) { Chat.Warn(Loc.GameText(nameof(Strings.Chat_TabRange))); return; }
 
             var target = (InventoryType)((int)InventoryType.FreeCompanyPage1 + (tab - 1));
             if (!TryGuardTab(target, true, out var guardError))
@@ -272,7 +273,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} items for withdrawal from Tab {tab}.");
-            else MoveReport.Idle($"No items to withdraw from Tab {tab}.");
+            else MoveReport.Idle(Loc.GameFormat(nameof(Strings.Chat_NoItemsToWithdrawTab), tab));
         }
 
         public void WithdrawMaterials(Dictionary<uint, int> items)
@@ -288,7 +289,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} items for workshop withdrawal.");
-            else MoveReport.Idle("No materials found to withdraw.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoMaterials)));
         }
 
         public void DepositMaterials(Dictionary<uint, int> items)
@@ -298,7 +299,7 @@ namespace FCCH.Managers
 
             if (items.Count == 0)
             {
-                Chat.Result("Nothing to deposit.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_NothingToDeposit)));
                 return;
             }
 
@@ -310,7 +311,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} requested items for deposit.");
-            else MoveReport.Idle("No requested items to deposit.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoRequestedItems)));
         }
 
         public void DepositCustomItems()
@@ -321,7 +322,7 @@ namespace FCCH.Managers
             var items = BuildCustomItemAmounts(x => x.CanDeposit, true);
             if (items.Count == 0)
             {
-                Chat.Result("Custom deposit list is empty.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_CustomDepositEmpty)));
                 return;
             }
 
@@ -333,7 +334,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} custom items for deposit.");
-            else MoveReport.Idle("No custom items to deposit.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoCustomToDeposit)));
         }
 
         public void WithdrawCustomItems()
@@ -344,7 +345,7 @@ namespace FCCH.Managers
             var items = BuildCustomItemAmounts(x => x.CanWithdraw, false);
             if (items.Count == 0)
             {
-                Chat.Result("Custom withdrawal list is empty.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_CustomWithdrawEmpty)));
                 return;
             }
 
@@ -356,7 +357,7 @@ namespace FCCH.Managers
             }
 
             if (moves.Count > 0) Log.Verbose($"Queued {moves.Count} custom items for withdrawal.");
-            else MoveReport.Idle("No custom items to withdraw.");
+            else MoveReport.Idle(Loc.GameText(nameof(Strings.Chat_NoCustomToWithdraw)));
         }
 
         private Dictionary<uint, int> BuildCustomItemAmounts(Func<WithdrawItem, bool> include, bool deposit)
@@ -403,7 +404,7 @@ namespace FCCH.Managers
         {
             _moveManager.Clear();
             _indexer.Stop();
-            Chat.Result("Stopped.");
+            Chat.Result(Loc.GameText(nameof(Strings.Chat_Stopped)));
         }
 
         public void SwitchToTab(InventoryType type)

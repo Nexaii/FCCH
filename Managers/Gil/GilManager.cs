@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Text.RegularExpressions;
 using Dalamud.Game.Addon.Lifecycle;
 using Dalamud.Game.Addon.Lifecycle.AddonArgTypes;
@@ -6,6 +7,7 @@ using Dalamud.Hooking;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FCCH.Common;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers.Gil
 {
@@ -40,10 +42,17 @@ namespace FCCH.Managers.Gil
             _pendingTransaction = transaction;
         }
 
-        private static string ClampSuffix(PendingGilTransaction transaction)
-            => transaction.RequestedAmount > transaction.Amount
-                ? $" (clamped from {transaction.RequestedAmount:N0})"
-                : "";
+        private static string ResultText(PendingGilTransaction transaction)
+        {
+            var key = (transaction.IsDeposit, transaction.RequestedAmount > transaction.Amount) switch
+            {
+                (true, false) => nameof(Strings.Chat_GilDeposited),
+                (true, true) => nameof(Strings.Chat_GilDepositedClamped),
+                (false, false) => nameof(Strings.Chat_GilWithdrew),
+                _ => nameof(Strings.Chat_GilWithdrewClamped),
+            };
+            return Loc.GameFormat(key, transaction.Amount, transaction.RequestedAmount);
+        }
 
         private void OnInputNumericSetup(AddonEvent type, AddonArgs args)
         {
@@ -69,7 +78,7 @@ namespace FCCH.Managers.Gil
                 addon->FireCallback(1, values);
 
                 _pendingTransaction = null;
-                Chat.Result($"{(transaction.IsDeposit ? "Deposited" : "Withdrew")} {transaction.Amount:N0} gil{ClampSuffix(transaction)}.");
+                Chat.Result(ResultText(transaction));
             }
             catch (Exception ex)
             {
@@ -99,7 +108,7 @@ namespace FCCH.Managers.Gil
                 Callback.Fire(addon, true, 3, (uint)transaction.Amount);
                 Callback.Fire(addon, true, 0);
                 _pendingTransaction = null;
-                Chat.Result($"Deposited {transaction.Amount:N0} gil{ClampSuffix(transaction)}.");
+                Chat.Result(ResultText(transaction));
             }
             catch (Exception ex)
             {
@@ -217,7 +226,7 @@ namespace FCCH.Managers.Gil
 
             var transaction = pending.Value;
             _pendingTransaction = null;
-            Chat.Result($"Withdrew {transaction.Amount:N0} gil{ClampSuffix(transaction)}.");
+            Chat.Result(ResultText(transaction));
             return true;
         }
 
@@ -228,7 +237,7 @@ namespace FCCH.Managers.Gil
             if (Environment.TickCount64 - pending.Value.TimestampMs <= PendingTransactionTimeoutMs) return;
 
             _pendingTransaction = null;
-            Chat.Warn("Nothing moved · Gil transfer timed out.");
+            Chat.Warn(Loc.GameText(nameof(Strings.Chat_GilTimeout)));
         }
 
         public bool IsValidAmountSyntax(string args)
@@ -243,7 +252,7 @@ namespace FCCH.Managers.Gil
         {
             if (string.IsNullOrWhiteSpace(args))
             {
-                Chat.Error("Usage: /fcch gd <amount> · 15k, 5m, 50%, all");
+                Chat.Error(Loc.GameText(nameof(Strings.Chat_GdUsage)));
                 return;
             }
 
@@ -253,7 +262,7 @@ namespace FCCH.Managers.Gil
             var access = _chestManager.GetChestAccess(FFXIVClientStructs.FFXIV.Client.Game.InventoryType.FreeCompanyGil);
             if (access != Constants.FCPermissions.FullAccess && access != Constants.FCPermissions.DepositOnly)
             {
-                Chat.Result("Skipped gd (gil).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedGd)));
                 return;
             }
 
@@ -270,7 +279,7 @@ namespace FCCH.Managers.Gil
         {
             if (string.IsNullOrWhiteSpace(args))
             {
-                Chat.Error("Usage: /fcch gw <amount> · 15k, 5m, 50%, all");
+                Chat.Error(Loc.GameText(nameof(Strings.Chat_GwUsage)));
                 return;
             }
 
@@ -279,7 +288,7 @@ namespace FCCH.Managers.Gil
 
             if (_chestManager.GetChestAccess(FFXIVClientStructs.FFXIV.Client.Game.InventoryType.FreeCompanyGil) != Constants.FCPermissions.FullAccess)
             {
-                Chat.Result("Skipped gw (gil).");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_SkippedGw)));
                 return;
             }
 
@@ -299,7 +308,7 @@ namespace FCCH.Managers.Gil
 
             if (string.IsNullOrWhiteSpace(input))
             {
-                error = "Amount is required.";
+                error = Loc.GameText(nameof(Strings.Chat_GilAmountRequired));
                 return false;
             }
 
@@ -312,7 +321,7 @@ namespace FCCH.Managers.Gil
                     uint alwaysKeep = _configuration.GilAlwaysKeep;
                     if (playerGil <= alwaysKeep)
                     {
-                        error = $"Your Gil ({playerGil:N0}) is at or below 'Always Keep' ({alwaysKeep:N0}).";
+                        error = Loc.GameFormat(nameof(Strings.Chat_GilAtAlwaysKeep), playerGil, alwaysKeep);
                         return false;
                     }
                     amount = playerGil - alwaysKeep;
@@ -331,16 +340,16 @@ namespace FCCH.Managers.Gil
             var match = AmountPattern.Match(input);
             if (!match.Success)
             {
-                error = "Invalid format. Use: 15000, 15k, 15.1k, 15m, 50%, or 'all'.";
+                error = Loc.GameText(nameof(Strings.Chat_GilInvalidFormat));
                 return false;
             }
 
             string numPart = match.Groups[1].Value.Replace(",", "");
             string suffix = match.Groups[2].Value.ToLower();
 
-            if (!double.TryParse(numPart, out double baseValue))
+            if (!double.TryParse(numPart, NumberStyles.Float, CultureInfo.InvariantCulture, out double baseValue))
             {
-                error = "Could not parse numeric value.";
+                error = Loc.GameText(nameof(Strings.Chat_GilParseFailed));
                 return false;
             }
 
@@ -348,7 +357,7 @@ namespace FCCH.Managers.Gil
             {
                 if (baseValue < 1 || baseValue > 100)
                 {
-                    error = "Percentage must be between 1 and 100.";
+                    error = Loc.GameText(nameof(Strings.Chat_GilPercentRange));
                     return false;
                 }
 
@@ -357,7 +366,7 @@ namespace FCCH.Managers.Gil
 
                 if (amount < 1)
                 {
-                    error = $"{baseValue:N0}% of {source:N0} Gil rounds down to nothing.";
+                    error = Loc.GameFormat(nameof(Strings.Chat_GilPercentRoundsToZero), baseValue, source);
                     return false;
                 }
                 return true;
@@ -374,13 +383,13 @@ namespace FCCH.Managers.Gil
 
             if (result != Math.Floor(result))
             {
-                error = $"Result {result:N2} is not a whole number. For exact amounts like {(uint)Math.Floor(result):N0}, use the specific value.";
+                error = Loc.GameFormat(nameof(Strings.Chat_GilNotWhole), result, (uint)Math.Floor(result));
                 return false;
             }
 
             if (result < 1 || result > GilValidator.MaxGil)
             {
-                error = $"Amount must be between 1 and {GilValidator.MaxGil:N0}.";
+                error = Loc.GameFormat(nameof(Strings.Chat_GilAmountRange), GilValidator.MaxGil);
                 return false;
             }
 

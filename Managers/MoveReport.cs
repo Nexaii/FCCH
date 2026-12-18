@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using FCCH.Common;
+using FCCH.Localization;
 
 namespace FCCH.Managers
 {
@@ -10,7 +11,7 @@ namespace FCCH.Managers
             || OperationManager.LastWithdrawOverflow.Count > 0
             || OperationManager.LastDuplicateOverflow.Count > 0;
 
-        public static void Completed((int Succeeded, int Total, int Refused, int Blocked, bool Suppressed)? batch)
+        public static void Completed((int Succeeded, int Total, int Refused, int Blocked, bool Suppressed, IReadOnlyList<uint> NotMoved)? batch)
         {
             if (batch.HasValue && batch.Value.Suppressed)
             {
@@ -21,11 +22,18 @@ namespace FCCH.Managers
             if (!batch.HasValue && !HasOverflow)
                 return;
 
-            var failed = HasOverflow;
+            var notMoved = new List<string>();
+            if (batch.HasValue)
+            {
+                foreach (var itemId in batch.Value.NotMoved)
+                    notMoved.Add(ItemNames.Get(itemId));
+            }
+
+            var failed = HasOverflow || notMoved.Count > 0;
             var b = batch.HasValue
                 ? ((int, int, int, int)?)(batch.Value.Succeeded, batch.Value.Total, batch.Value.Refused, batch.Value.Blocked)
                 : null;
-            Send(MoveSummary.Build(b, DrainBuckets()), failed);
+            Send(MoveSummary.Build(b, notMoved, DrainBuckets()), failed);
         }
 
         public static void Idle(string emptyMessage)
@@ -36,7 +44,7 @@ namespace FCCH.Managers
                 return;
             }
 
-            Send(MoveSummary.Build(null, DrainBuckets()), true);
+            Send(MoveSummary.Build(null, System.Array.Empty<string>(), DrainBuckets()), true);
         }
 
         private static void Send(string message, bool failed)
@@ -54,9 +62,9 @@ namespace FCCH.Managers
 
         private static List<MoveSummary.Bucket> DrainBuckets() => new()
         {
-            Drain("stacks full", OperationManager.LastDepositOverflow),
-            Drain("inventory full", OperationManager.LastWithdrawOverflow),
-            Drain("stacks full", OperationManager.LastDuplicateOverflow),
+            Drain(Loc.GameText(nameof(Strings.Move_StacksFull)), OperationManager.LastDepositOverflow),
+            Drain(Loc.GameText(nameof(Strings.Move_InventoryFull)), OperationManager.LastWithdrawOverflow),
+            Drain(Loc.GameText(nameof(Strings.Move_StacksFull)), OperationManager.LastDuplicateOverflow),
         };
 
         private static MoveSummary.Bucket Drain(string reason, List<(uint ItemId, uint Remaining)> overflow)

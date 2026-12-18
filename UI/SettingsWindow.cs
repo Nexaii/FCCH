@@ -8,6 +8,7 @@ using Dalamud.Bindings.ImGui;
 using FCCH.Common;
 using FCCH.GameData;
 using FCCH.IPC;
+using FCCH.Localization;
 using FCCH.UI;
 using FCCH.Managers;
 using FCCH.Managers.Organizer;
@@ -24,6 +25,7 @@ namespace FCCH.UI
         private readonly IGameGui _gameGui;
         private readonly FileDialogManager _fileDialogManager;
         private bool _wasChestVisible;
+        private int _titleVersion = Loc.Version;
 
         private readonly GeneralTab _generalTab;
         private readonly IgnoreTab _ignoreTab;
@@ -34,10 +36,11 @@ namespace FCCH.UI
         private readonly InfoWindow _infoWindow;
 
         private readonly TitleBarButton _donateButton;
+        private readonly TitleBarButton _reportButton;
         private readonly TitleBarButton _infoButton;
 
         public SettingsWindow(ChestHelper helper, WorkshopCache cache, IGameGui gameGui, Configuration configuration, OrgService orgService, WorkshoppaIPC workshoppaIPC, InfoWindow infoWindow)
-            : base("FCCH Settings###SettingsWindow", ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
+            : base($"{Strings.Settings_Title}###SettingsWindow", ImGuiWindowFlags.NoScrollbar | ImGuiWindowFlags.NoScrollWithMouse)
         {
             _helper = helper;
             _gameGui = gameGui;
@@ -67,17 +70,27 @@ namespace FCCH.UI
             _donateButton = new TitleBarButton
             {
                 Icon = FontAwesomeIcon.Heart,
-                ShowTooltip = () => ImGui.SetTooltip("Support on Patreon"),
+                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_SupportTooltip),
                 Priority = int.MinValue,
                 IconOffset = new Vector2(1.5f, 1),
                 Click = _ => InfoWindow.OpenLink(InfoWindow.SupportUrl),
                 AvailableClickthrough = true,
             };
 
+            _reportButton = new TitleBarButton
+            {
+                Icon = FontAwesomeIcon.Bug,
+                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_ReportTooltip),
+                Priority = 1,
+                IconOffset = new Vector2(1.5f, 1),
+                Click = _ => InfoWindow.OpenLink(InfoWindow.IssuesUrl),
+                AvailableClickthrough = true,
+            };
+
             _infoButton = new TitleBarButton
             {
                 Icon = FontAwesomeIcon.InfoCircle,
-                ShowTooltip = () => ImGui.SetTooltip("Changelog, logs, and credits"),
+                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_InfoTooltip),
                 Priority = 2,
                 IconOffset = new Vector2(1.5f, 1),
                 Click = _ => _infoWindow.Toggle(),
@@ -86,12 +99,21 @@ namespace FCCH.UI
 
         public override void PreDraw()
         {
+            if (_titleVersion != Loc.Version)
+            {
+                _titleVersion = Loc.Version;
+                WindowName = $"{Strings.Settings_Title}###SettingsWindow";
+            }
             _organizerTab.Update();
             _fileDialogManager.Draw();
 
             if (!TitleBarButtons.Contains(_donateButton))
             {
                 TitleBarButtons.Add(_donateButton);
+            }
+            if (!TitleBarButtons.Contains(_reportButton))
+            {
+                TitleBarButtons.Add(_reportButton);
             }
             if (!TitleBarButtons.Contains(_infoButton))
             {
@@ -216,37 +238,37 @@ namespace FCCH.UI
         {
             if (ImGui.BeginTabBar("SettingsTabs", ImGuiTabBarFlags.None))
             {
-                if (ImGui.BeginTabItem("General"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabGeneral}###general"))
                 {
                      _generalTab.Draw();
                      ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Crystals"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabCrystals}###crystals"))
                 {
                     _crystalsTab.Draw();
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Custom"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabCustom}###custom"))
                 {
                     _customTab.Draw();
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Ignore"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabIgnore}###ignore"))
                 {
                     _ignoreTab.Draw();
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Organizer"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabOrganizer}###organizer"))
                 {
                     _organizerTab.Draw();
                     ImGui.EndTabItem();
                 }
 
-                if (ImGui.BeginTabItem("Workshop"))
+                if (ImGui.BeginTabItem($"{Strings.Settings_TabWorkshop}###workshop"))
                 {
                     _workshopTab.Draw();
                     ImGui.EndTabItem();
@@ -266,7 +288,7 @@ namespace FCCH.UI
                 }
                 ImGui.PopFont(); 
                 
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip("Switch orientation relative to FC Chest");
+                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Settings_OrientationTooltip);
                 
                 ImGui.EndTabBar();
             }
@@ -274,6 +296,7 @@ namespace FCCH.UI
 
         public void Dispose()
         {
+            _generalTab.Dispose();
             _organizerTab?.Dispose();
         }
     }

@@ -10,6 +10,8 @@ using Lumina.Excel.Sheets;
 using FCCH.GameData;
 using FCCH.Managers;
 using FCCH.Common;
+using FCCH.Localization;
+using System.Globalization;
 
 namespace FCCH.UI
 {
@@ -35,7 +37,13 @@ namespace FCCH.UI
         private List<WithdrawItem> _viewSource = new();
         private string _viewFilter = "";
         private int _viewCount = -1;
-        private string _countText = "";
+        private readonly Loc.Cached<int, int> _countText = new();
+        private readonly Loc.Cached<string> _noMatchText = new();
+        private readonly Loc.Cached<int, string> _confirmBody = new();
+        private readonly Loc.Cached<int> _confirmButton = new();
+        private readonly Loc.Cached<long, long> _haveTooltip = new();
+        private readonly List<string> _categoryLabels = new();
+        private int _searchVersion = -1;
 
         private string _presetNameInput = "";
         private string _selectedPresetName = "";
@@ -81,21 +89,22 @@ namespace FCCH.UI
             {
                 if (itemCount == 0)
                 {
-                    ImGui.TextDisabled("No items in custom list. Use the search box above to add items.");
+                    ImGui.TextDisabled(Strings.Custom_Empty);
                 }
                 else if (_visible.Count == 0)
                 {
-                    ImGui.TextDisabled($"No item in your list matches \"{_listFilter}\". Use the search box above to add it.");
+                    ImGui.TextDisabled(_noMatchText.Get(nameof(Strings.List_NoMatch), _listFilter));
                 }
                 else if (ImGui.BeginTable("CustomItemsTable", 6, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollY))
                 {
-                    float numericColumnWidth = ImGui.CalcTextSize(NumericColumnSample).X + ImGui.GetStyle().FramePadding.X * 2;
+                    float numericColumnWidth = Math.Max(ImGui.CalcTextSize(NumericColumnSample).X + ImGui.GetStyle().FramePadding.X * 2,
+                        Math.Max(ImGui.CalcTextSize(Strings.Custom_HeaderQty).X, ImGui.CalcTextSize(Strings.Custom_HeaderHave).X));
 
                     ImGui.TableSetupColumn("Item", ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn("Qty", ImGuiTableColumnFlags.WidthFixed, numericColumnWidth);
                     ImGui.TableSetupColumn("Have", ImGuiTableColumnFlags.WidthFixed, numericColumnWidth);
-                    ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed, CellActionButton.ColumnWidth);
-                    ImGui.TableSetupColumn("Max", ImGuiTableColumnFlags.WidthFixed, CellActionButton.ColumnWidth);
+                    ImGui.TableSetupColumn("Mode", ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.List_HeaderMode, CellActionButton.ColumnWidth));
+                    ImGui.TableSetupColumn("Max", ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.Custom_HeaderMax, CellActionButton.ColumnWidth));
                     ImGui.TableSetupColumn("##del", ImGuiTableColumnFlags.WidthFixed, CellActionButton.ColumnWidth);
                     DrawTableHeaders();
 
@@ -127,28 +136,33 @@ namespace FCCH.UI
 
             if (_showCategoryConfirm)
             {
-                var body = $"Add all {_pendingCategory.Count:N0} items in {_pendingCategory.Name} to your custom list?\n\nThey will be set to Withdraw, quantity 1.";
-                if (ListChrome.DrawConfirm("Add category", body, $"Add {_pendingCategory.Count:N0}", ref _showCategoryConfirm))
+                var body = _confirmBody.Get(nameof(Strings.Custom_ConfirmCategory), _pendingCategory.Count, _pendingCategory.Name);
+                var button = _confirmButton.Get(nameof(Strings.Custom_ConfirmCategoryButton), _pendingCategory.Count);
+                if (ListChrome.DrawConfirm(Strings.Custom_ConfirmCategoryTitle, nameof(Strings.Custom_ConfirmCategoryTitle), body, button, ref _showCategoryConfirm))
                     AddCategory(_pendingCategory);
             }
 
             if (_showHeaderModeConfirm)
             {
-                var target = GetModeLabel(NextHeaderMode());
-                if (ListChrome.DrawConfirm("Set mode", $"Set all {_visible.Count:N0} shown items to {target}?", $"Set {_visible.Count:N0}", ref _showHeaderModeConfirm))
+                var body = _confirmBody.Get(nameof(Strings.List_ConfirmSetAll), _visible.Count, GetModeLabel(NextHeaderMode()));
+                var button = _confirmButton.Get(nameof(Strings.List_ConfirmSetButton), _visible.Count);
+                if (ListChrome.DrawConfirm(Strings.Custom_ConfirmModeTitle, nameof(Strings.Custom_ConfirmModeTitle), body, button, ref _showHeaderModeConfirm))
                     ApplyHeaderMode();
             }
 
             if (_showHeaderMaxConfirm)
             {
-                var target = NextHeaderMax() ? "Max" : "a set quantity";
-                if (ListChrome.DrawConfirm("Set max", $"Set all {_visible.Count:N0} shown items to {target}?", $"Set {_visible.Count:N0}", ref _showHeaderMaxConfirm))
+                var body = _confirmBody.Get(nameof(Strings.List_ConfirmSetAll), _visible.Count, MaxTargetLabel(NextHeaderMax()));
+                var button = _confirmButton.Get(nameof(Strings.List_ConfirmSetButton), _visible.Count);
+                if (ListChrome.DrawConfirm(Strings.Custom_ConfirmMaxTitle, nameof(Strings.Custom_ConfirmMaxTitle), body, button, ref _showHeaderMaxConfirm))
                     ApplyHeaderMax();
             }
 
-            if (ListChrome.DrawConfirm("Clear Custom List", $"Remove all {itemCount} items from the custom list?", "Clear List", ref _showClearConfirm))
+            if (_showClearConfirm
+                && ListChrome.DrawConfirm(Strings.Custom_ConfirmClearTitle, nameof(Strings.Custom_ConfirmClearTitle),
+                    _confirmBody.Get(nameof(Strings.Custom_ConfirmClear), itemCount, ""), Strings.List_ClearList, ref _showClearConfirm))
             {
-                _undo.Capture(_configuration.WithdrawItems, $"Clear list ({itemCount:N0} items)");
+                _undo.Capture(_configuration.WithdrawItems, ListChrome.CountLabel(nameof(Strings.List_UndoClear), itemCount));
                 _configuration.WithdrawItems.Clear();
                 _listFilter = "";
                 _configuration.Save();
@@ -184,7 +198,6 @@ namespace FCCH.UI
             }
 
             _visible.Sort((a, b) => string.Compare(a.Name, b.Name, StringComparison.OrdinalIgnoreCase));
-            _countText = ListChrome.CountText(_visible.Count, _viewCount);
             RefreshHeaderState();
         }
 
@@ -193,27 +206,27 @@ namespace FCCH.UI
             ImGui.TableNextRow(ImGuiTableRowFlags.Headers);
 
             ImGui.TableSetColumnIndex(0);
-            ImGui.TableHeader("Item");
+            ImGui.TableHeader(Strings.List_HeaderItem);
 
             ImGui.TableSetColumnIndex(1);
-            ImGui.TableHeader("Qty");
+            ImGui.TableHeader(Strings.Custom_HeaderQty);
 
             ImGui.TableSetColumnIndex(2);
-            ImGui.TableHeader("Have");
+            ImGui.TableHeader(Strings.Custom_HeaderHave);
 
             ImGui.TableSetColumnIndex(3);
-            ImGui.TableHeader("Mode");
+            ImGui.TableHeader(Strings.List_HeaderMode);
             if (ImGui.IsItemClicked())
                 RequestHeaderMode();
             if (ImGui.IsItemHovered())
                 ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, GetModeLabel(NextHeaderMode()), _headerModeMixed));
 
             ImGui.TableSetColumnIndex(4);
-            ImGui.TableHeader("Max");
+            ImGui.TableHeader(Strings.Custom_HeaderMax);
             if (ImGui.IsItemClicked())
                 RequestHeaderMax();
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, NextHeaderMax() ? "Max" : "a set quantity", _headerMaxMixed));
+                ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, MaxTargetLabel(NextHeaderMax()), _headerMaxMixed));
 
             ImGui.TableSetColumnIndex(5);
             ImGui.TableHeader("");
@@ -227,6 +240,11 @@ namespace FCCH.UI
         private bool NextHeaderMax()
         {
             return _headerMaxMixed || !_headerMax;
+        }
+
+        private static string MaxTargetLabel(bool max)
+        {
+            return max ? Strings.Custom_TargetMax : Strings.Custom_TargetSetQuantity;
         }
 
         private void RequestHeaderMode()
@@ -248,7 +266,7 @@ namespace FCCH.UI
         private void ApplyHeaderMode()
         {
             var target = NextHeaderMode();
-            _undo.Capture(_configuration.WithdrawItems, "");
+            _undo.Capture(_configuration.WithdrawItems);
 
             var changed = 0;
             for (var i = 0; i < _visible.Count; i++)
@@ -266,7 +284,7 @@ namespace FCCH.UI
                 return;
             }
 
-            _undo.Relabel($"Set {changed:N0} items to {GetModeLabel(target)}");
+            _undo.Relabel(() => Loc.Format(nameof(Strings.List_UndoSetMany), changed, GetModeLabel(target)));
             _modeRevision++;
             _configuration.Save();
         }
@@ -274,7 +292,7 @@ namespace FCCH.UI
         private void ApplyHeaderMax()
         {
             var target = NextHeaderMax();
-            _undo.Capture(_configuration.WithdrawItems, "");
+            _undo.Capture(_configuration.WithdrawItems);
 
             var changed = 0;
             for (var i = 0; i < _visible.Count; i++)
@@ -292,7 +310,7 @@ namespace FCCH.UI
                 return;
             }
 
-            _undo.Relabel($"Set {changed:N0} items to {(target ? "Max" : "a set quantity")}");
+            _undo.Relabel(() => Loc.Format(nameof(Strings.List_UndoSetMany), changed, MaxTargetLabel(target)));
             _modeRevision++;
             _configuration.Save();
         }
@@ -328,16 +346,17 @@ namespace FCCH.UI
 
             ImGui.TableSetupColumn("##count", ImGuiTableColumnFlags.WidthFixed, ListChrome.CountColumnWidth());
             ImGui.TableSetupColumn("##filter", ImGuiTableColumnFlags.WidthStretch);
-            ImGui.TableSetupColumn("##undo", ImGuiTableColumnFlags.WidthFixed, ListChrome.ClearButtonWidth);
-            ImGui.TableSetupColumn("##clear", ImGuiTableColumnFlags.WidthFixed, ListChrome.ClearButtonWidth);
+            var buttonColumnWidth = ListChrome.ButtonColumnWidth();
+            ImGui.TableSetupColumn("##undo", ImGuiTableColumnFlags.WidthFixed, buttonColumnWidth);
+            ImGui.TableSetupColumn("##clear", ImGuiTableColumnFlags.WidthFixed, buttonColumnWidth);
             ImGui.TableNextRow();
 
             ImGui.TableNextColumn();
-            ListChrome.DrawCount(_countText);
+            ListChrome.DrawCount(ListChrome.CountText(_countText, _visible.Count, _viewCount));
 
             ImGui.TableNextColumn();
             ImGui.SetNextItemWidth(-1);
-            ImGui.InputTextWithHint("##customListFilter", "Filter your list...", ref _listFilter, 64);
+            ImGui.InputTextWithHint("##customListFilter", Strings.List_FilterHint, ref _listFilter, 64);
 
             ImGui.TableNextColumn();
             if (ListChrome.DrawUndoButton(_undo))
@@ -347,7 +366,7 @@ namespace FCCH.UI
             if (total > 0)
             {
                 ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-                if (ImGui.Button("Clear List", new Vector2(-1, 0)))
+                if (ImGui.Button($"{Strings.List_ClearList}##clearList", new Vector2(-1, 0)))
                     _showClearConfirm = true;
                 ImGui.PopStyleColor();
             }
@@ -361,7 +380,7 @@ namespace FCCH.UI
             ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, new Vector4(0.2f, 0.2f, 0.2f, 1f));
 
             ImGui.SetNextItemWidth(ImGui.GetContentRegionAvail().X);
-            if (ImGui.BeginCombo("##addItemSearch", "Search items or categories...", ImGuiComboFlags.HeightLarge))
+            if (ImGui.BeginCombo("##addItemSearch", Strings.Custom_SearchHint, ImGuiComboFlags.HeightLarge))
             {
                 ImGui.PopStyleColor(2);
                 ImGui.SetNextItemWidth(-1);
@@ -370,15 +389,16 @@ namespace FCCH.UI
 
                 if (_categoryResults.Count > 0)
                 {
-                    foreach (var category in _categoryResults)
+                    for (var i = 0; i < _categoryResults.Count; i++)
                     {
+                        var category = _categoryResults[i];
                         if (ImGui.Selectable($"{category.Name}##cat{category.Id}", false))
                         {
                             _clickedCategory = category;
                             ImGui.CloseCurrentPopup();
                         }
 
-                        ListChrome.DrawTrailingLabel($"add all {category.Count:N0}");
+                        ListChrome.DrawTrailingLabel(_categoryLabels[i]);
                     }
 
                     ImGui.Separator();
@@ -402,7 +422,7 @@ namespace FCCH.UI
                 }
                 else if (_categoryResults.Count == 0)
                 {
-                    ImGui.TextDisabled("No results found");
+                    ImGui.TextDisabled(Strings.List_NoResults);
                 }
                 ImGui.EndCombo();
             }
@@ -429,11 +449,15 @@ namespace FCCH.UI
 
         private void UpdateSearchCache()
         {
-            if (_searchFilter == _lastSearch)
+            if (_searchFilter == _lastSearch && _searchVersion == Loc.Version)
                 return;
 
             _lastSearch = _searchFilter;
+            _searchVersion = Loc.Version;
             CategoryResolver.Match(_searchFilter, _categoryResults);
+            _categoryLabels.Clear();
+            foreach (var category in _categoryResults)
+                _categoryLabels.Add(Loc.Format(nameof(Strings.List_AddAll), category.Count));
             var sheet = Plugin.Data.GetExcelSheet<Item>();
 
             if (sheet != null && !string.IsNullOrEmpty(_searchFilter))
@@ -493,21 +517,21 @@ namespace FCCH.UI
         private void AddCategory(CategoryResolver.CategoryMatch category)
         {
             var ids = CategoryResolver.GetItemIds(category.Id);
-            _undo.Capture(_configuration.WithdrawItems, "");
+            _undo.Capture(_configuration.WithdrawItems);
             var added = AddItems(ids);
             var skipped = ids.Count - added;
 
             if (added == 0)
                 _undo.Discard();
             else
-                _undo.Relabel($"Add {added:N0} items from {category.Name}");
+                _undo.Relabel(() => Loc.Format(nameof(Strings.Custom_UndoAddCategory), added, category.Name));
 
             if (added == 0)
-                Chat.Result($"All {ids.Count:N0} from {category.Name} already in list.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryAlreadyInList), ids.Count, category.Name));
             else if (skipped > 0)
-                Chat.Result($"Added +{added:N0} from {category.Name} ({skipped:N0} dupes).");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryAddedDupes), added, category.Name, skipped));
             else
-                Chat.Result($"Added +{added:N0} from {category.Name}.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_CategoryAdded), added, category.Name));
 
             ClearSearch();
         }
@@ -556,7 +580,7 @@ namespace FCCH.UI
             if (item.AlwaysMax)
             {
                 ImGui.AlignTextToFramePadding();
-                ImGui.TextDisabled("Max");
+                ImGui.TextDisabled(Strings.Custom_QtyMax);
                 return;
             }
 
@@ -578,7 +602,7 @@ namespace FCCH.UI
                 if (!_qtyCaptured && qty != _qtyBefore)
                 {
                     item.Quantity = _qtyBefore;
-                    _undo.Capture(_configuration.WithdrawItems, "");
+                    _undo.Capture(_configuration.WithdrawItems);
                     _qtyCaptured = true;
                 }
 
@@ -588,7 +612,9 @@ namespace FCCH.UI
 
             if (_qtyCaptured && ImGui.IsItemDeactivated())
             {
-                _undo.Relabel($"Set {itemName} to {item.Quantity:N0}");
+                var name = itemName;
+                var quantity = item.Quantity;
+                _undo.Relabel(() => Loc.Format(nameof(Strings.Custom_UndoSetQuantity), name, quantity));
                 _qtyCaptured = false;
             }
         }
@@ -602,13 +628,6 @@ namespace FCCH.UI
                 _ => FormatCount(chestHave)
             };
 
-            var tooltip = item.Mode switch
-            {
-                CustomItemMode.Deposit => inventoryHave.ToString(),
-                CustomItemMode.Both => $"Chest: {chestHave}\nInventory: {inventoryHave}",
-                _ => chestHave.ToString()
-            };
-
             if (insufficient)
             {
                 ImGui.TextColored(ImGuiColors.DalamudRed, text);
@@ -618,19 +637,29 @@ namespace FCCH.UI
                 ImGui.TextColored(ImGuiColors.HealerGreen, text);
             }
 
-            if (ImGui.IsItemHovered() && (item.Mode == CustomItemMode.Both || text != tooltip))
-                ImGui.SetTooltip(tooltip);
+            if (!ImGui.IsItemHovered())
+                return;
+
+            if (item.Mode == CustomItemMode.Both)
+            {
+                ImGui.SetTooltip(_haveTooltip.Get(nameof(Strings.Custom_HaveSplit), chestHave, inventoryHave));
+                return;
+            }
+
+            var exact = (item.Mode == CustomItemMode.Deposit ? inventoryHave : chestHave).ToString(CultureInfo.InvariantCulture);
+            if (text != exact)
+                ImGui.SetTooltip(exact);
         }
 
         private void DrawModeButton(WithdrawItem item, int visibleRow)
         {
-            var tooltip = _paint.IsOrigin(visibleRow)
-                ? ""
-                : $"{GetModeLabel(item.Mode)}\nClick to cycle mode\nDrag up or down to apply to more rows";
+            var tooltip = _paint.IsOrigin(visibleRow) ? "" : GetModeTooltip(item.Mode);
 
             CellActionButton.DrawIcon(GetModeIcon(item.Mode), "mode", tooltip, () =>
             {
-                _undo.Capture(_configuration.WithdrawItems, $"Set {GetRowName(item)} to {GetModeLabel(WithdrawItem.NextMode(item.Mode))}");
+                var name = GetRowName(item);
+                var next = WithdrawItem.NextMode(item.Mode);
+                _undo.Capture(_configuration.WithdrawItems, () => Loc.Format(nameof(Strings.List_UndoSetOne), name, GetModeLabel(next)));
                 item.CycleMode();
                 _modeRevision++;
                 _configuration.Save();
@@ -650,13 +679,13 @@ namespace FCCH.UI
 
         private void DrawMaxToggle(WithdrawItem item, int index, int visibleRow)
         {
-            var tooltip = _paint.IsOrigin(visibleRow)
-                ? ""
-                : "Always use max available\nDrag up or down to apply to more rows";
+            var tooltip = _paint.IsOrigin(visibleRow) ? "" : Strings.Custom_MaxTooltip;
 
             CellActionButton.DrawText("M", $"max{index}", tooltip, () =>
             {
-                _undo.Capture(_configuration.WithdrawItems, $"Set {GetRowName(item)} to {(item.AlwaysMax ? "a set quantity" : "Max")}");
+                var name = GetRowName(item);
+                var max = !item.AlwaysMax;
+                _undo.Capture(_configuration.WithdrawItems, () => Loc.Format(nameof(Strings.List_UndoSetOne), name, MaxTargetLabel(max)));
                 item.AlwaysMax = !item.AlwaysMax;
                 _modeRevision++;
                 _configuration.Save();
@@ -685,7 +714,7 @@ namespace FCCH.UI
         private void CaptureOnFirstPaint()
         {
             if (_paintCount == 0)
-                _undo.Capture(_configuration.WithdrawItems, "");
+                _undo.Capture(_configuration.WithdrawItems);
         }
 
         private void FinishPaint()
@@ -693,15 +722,16 @@ namespace FCCH.UI
             if (!_paint.EndedThisFrame() || _paintCount == 0)
                 return;
 
-            _undo.Relabel($"Paint {_paintCount:N0} items");
+            _undo.Relabel(ListChrome.CountLabel(nameof(Strings.List_UndoPaint), _paintCount));
             _configuration.Save();
         }
 
         private void DrawDeleteButton(int index)
         {
-            CellActionButton.DrawIcon(FontAwesomeIcon.Minus, "delete", "Remove", () =>
+            CellActionButton.DrawIcon(FontAwesomeIcon.Minus, "delete", Strings.List_Remove, () =>
             {
-                _undo.Capture(_configuration.WithdrawItems, $"Remove {GetRowName(_configuration.WithdrawItems[index])}");
+                var name = GetRowName(_configuration.WithdrawItems[index]);
+                _undo.Capture(_configuration.WithdrawItems, () => Loc.Format(nameof(Strings.List_UndoRemove), name));
                 _configuration.WithdrawItems.RemoveAt(index);
                 _configuration.Save();
             }, true);
@@ -728,9 +758,19 @@ namespace FCCH.UI
         {
             return mode switch
             {
-                CustomItemMode.Deposit => "Deposit",
-                CustomItemMode.Both => "Both",
-                _ => "Withdraw"
+                CustomItemMode.Deposit => Strings.Custom_ModeDeposit,
+                CustomItemMode.Both => Strings.Custom_ModeBoth,
+                _ => Strings.Custom_ModeWithdraw
+            };
+        }
+
+        private static string GetModeTooltip(CustomItemMode mode)
+        {
+            return mode switch
+            {
+                CustomItemMode.Deposit => Strings.Custom_ModeTooltipDeposit,
+                CustomItemMode.Both => Strings.Custom_ModeTooltipBoth,
+                _ => Strings.Custom_ModeTooltipWithdraw
             };
         }
 
@@ -746,16 +786,16 @@ namespace FCCH.UI
 
         private static string FormatCount(long value)
         {
-            if (value <= 99999999) return value.ToString();
-            if (value < 10000000) return $"{value / 1000000.0:0.#}m";
-            if (value < 1000000000) return $"{value / 1000000}m";
-            return $"{value / 1000000000.0:0.#}b";
+            if (value <= 99999999) return value.ToString(CultureInfo.InvariantCulture);
+            if (value < 10000000) return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000.0:0.#}m");
+            if (value < 1000000000) return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000}m");
+            return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000000.0:0.#}b");
         }
 
         private static string FormatSplitCount(long left, long right)
         {
-            var leftText = left.ToString();
-            var rightText = right.ToString();
+            var leftText = left.ToString(CultureInfo.InvariantCulture);
+            var rightText = right.ToString(CultureInfo.InvariantCulture);
             if (leftText.Length + rightText.Length <= 8)
                 return $"{leftText}/{rightText}";
 
@@ -764,11 +804,11 @@ namespace FCCH.UI
 
         private static string FormatShortCount(long value)
         {
-            if (value < 1000) return value.ToString();
-            if (value < 1000000) return $"{value / 1000}k";
-            if (value < 10000000) return $"{value / 1000000.0:0.#}m";
-            if (value < 1000000000) return $"{value / 1000000}m";
-            return $"{value / 1000000000.0:0.#}b";
+            if (value < 1000) return value.ToString(CultureInfo.InvariantCulture);
+            if (value < 1000000) return string.Create(CultureInfo.InvariantCulture, $"{value / 1000}k");
+            if (value < 10000000) return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000.0:0.#}m");
+            if (value < 1000000000) return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000}m");
+            return string.Create(CultureInfo.InvariantCulture, $"{value / 1000000000.0:0.#}b");
         }
 
         private void DrawPresets()
@@ -776,7 +816,7 @@ namespace FCCH.UI
             float avail = ImGui.GetContentRegionAvail().X;
             ImGui.SetNextItemWidth(avail * 0.45f);
 
-            if (ImGui.BeginCombo("##customPresetSel", string.IsNullOrEmpty(_selectedPresetName) ? "Load Preset..." : _selectedPresetName))
+            if (ImGui.BeginCombo("##customPresetSel", string.IsNullOrEmpty(_selectedPresetName) ? Strings.List_LoadPreset : _selectedPresetName))
             {
                 foreach (var presetName in _configuration.SinglePresets.Keys)
                 {
@@ -799,7 +839,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Save Current List as Preset");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Custom_SavePresetHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -816,29 +856,29 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Delete Preset");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_DeletePreset);
 
             ImGui.SameLine(0, 15);
 
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-            if (ImGui.Button("Export"))
+            if (ImGui.Button($"{Strings.List_Export}##export"))
             {
                 if (Common.ExportHelper.Export(Common.ExportHelper.SinglesListPrefix, _configuration.WithdrawItems))
                 {
-                    Chat.Result("Copied Custom list to clipboard.");
+                    Chat.Result(Loc.GameText(nameof(Strings.Chat_CustomCopied)));
                 }
                 else
                 {
-                    Chat.Warn("Failed to export Custom list.");
+                    Chat.Warn(Loc.GameText(nameof(Strings.Chat_CustomExportFailed)));
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Export to clipboard");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ExportHelp);
 
             ImGui.SameLine(0, 5);
 
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
-            if (ImGui.Button("Import"))
+            if (ImGui.Button($"{Strings.List_Import}##import"))
             {
                 var (result, data, skipped, unmatched) = Common.ExportHelper.ImportItemList();
                 if (result == Common.ExportHelper.ImportResult.Success && data != null)
@@ -846,11 +886,11 @@ namespace FCCH.UI
                     var ineligible = data.RemoveAll(x => Common.ItemListEligibility.IsIneligible(x.ItemId));
                     if (data.Count == 0)
                     {
-                        Chat.Warn("Nothing to import. Every item was skipped.");
+                        Chat.Warn(Loc.GameText(nameof(Strings.Chat_ImportNothing)));
                     }
                     else
                     {
-                        _undo.Capture(_configuration.WithdrawItems, $"Import {data.Count:N0} items");
+                        _undo.Capture(_configuration.WithdrawItems, ListChrome.CountLabel(nameof(Strings.Custom_UndoImport), data.Count));
                         _configuration.WithdrawItems = data;
                         _configuration.Save();
                         Chat.Result(BuildImportReport(data.Count, skipped + ineligible, unmatched));
@@ -858,21 +898,22 @@ namespace FCCH.UI
                 }
                 else
                 {
-                    Chat.Warn(Common.ExportHelper.GetErrorMessage(result, "Custom"));
+                    Chat.Warn(Common.ExportHelper.GetErrorMessage(result, Loc.GameText(nameof(Strings.Settings_TabCustom))));
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip("Import FCCH string, Artisan list, or Teamcraft text list (not URL)");
+            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Custom_ImportHelp);
         }
 
         private static string BuildImportReport(int imported, int skipped, List<string> unmatched)
         {
-            var line = $"Imported {imported:N0}";
+            var separator = Loc.GameText(nameof(Strings.Move_Separator));
+            var line = Loc.GameFormat(nameof(Strings.Chat_Imported), imported);
             if (skipped > 0)
-                line += $" · {skipped:N0} skipped (not chest-storable)";
+                line += separator + Loc.GameFormat(nameof(Strings.Chat_ImportSkipped), skipped);
             if (unmatched.Count > 0)
-                line += $" · not found: {JoinNames(unmatched)}";
-            return line + ".";
+                line += separator + Loc.GameFormat(nameof(Strings.Chat_ImportNotFound), JoinNames(unmatched));
+            return line + Loc.GameText(nameof(Strings.Move_End));
         }
 
         private static string JoinNames(List<string> names)
@@ -880,10 +921,10 @@ namespace FCCH.UI
             if (names.Count == 1)
                 return names[0];
             if (names.Count == 2)
-                return $"{names[0]} and {names[1]}";
+                return Loc.GameFormat(nameof(Strings.Chat_NamesTwo), names[0], names[1]);
             if (names.Count == 3)
-                return $"{names[0]}, {names[1]} and {names[2]}";
-            return $"{names[0]}, {names[1]} and {names.Count - 2:N0} more";
+                return Loc.GameFormat(nameof(Strings.Chat_NamesThree), names[0], names[1], names[2]);
+            return Loc.GameFormat(nameof(Strings.Chat_NamesMore), names[0], names[1], names.Count - 2);
         }
 
         private void LoadPreset(string name)
@@ -901,16 +942,17 @@ namespace FCCH.UI
 
         private void DrawSavePresetModal()
         {
-            if (_showSavePresetModal) ImGui.OpenPopup("Save Custom Preset");
+            if (_showSavePresetModal) ImGui.OpenPopup($"{Strings.Custom_SavePresetTitle}###{nameof(Strings.Custom_SavePresetTitle)}");
 
-            if (ImGui.BeginPopupModal("Save Custom Preset", ref _showSavePresetModal, ImGuiWindowFlags.AlwaysAutoResize))
+            if (ImGui.BeginPopupModal($"{Strings.Custom_SavePresetTitle}###{nameof(Strings.Custom_SavePresetTitle)}", ref _showSavePresetModal, ImGuiWindowFlags.AlwaysAutoResize))
             {
-                ImGui.Text("Enter Preset Name:");
+                ImGui.TextUnformatted(Strings.List_EnterPresetName);
                 ImGui.InputText("##presetName", ref _presetNameInput, 64);
 
                 ImGui.Spacing();
 
-                if (ImGui.Button("Save", new Vector2(120, 0)))
+                var buttonWidth = TextFit.Button(Strings.Common_Cancel, TextFit.Button(Strings.Common_Save, 120));
+                if (ImGui.Button($"{Strings.Common_Save}##save", new Vector2(buttonWidth, 0)))
                 {
                     if (!string.IsNullOrWhiteSpace(_presetNameInput))
                     {
@@ -923,7 +965,7 @@ namespace FCCH.UI
                     }
                 }
                 ImGui.SameLine();
-                if (ImGui.Button("Cancel", new Vector2(120, 0)))
+                if (ImGui.Button($"{Strings.Common_Cancel}##cancel", new Vector2(buttonWidth, 0)))
                 {
                     _showSavePresetModal = false;
                     ImGui.CloseCurrentPopup();

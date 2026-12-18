@@ -4,6 +4,7 @@ using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FCCH.Common;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers.Organizer
 {
@@ -74,7 +75,7 @@ namespace FCCH.Managers.Organizer
 
             if (!CanSortTab(tab))
             {
-                result.StatusMessage = IsItemPage(tab) ? "No modify access on that tab." : "Sort is only for item tabs.";
+                result.StatusMessage = IsItemPage(tab) ? Strings.Org_NoModifyAccess : Strings.Org_SortItemTabsOnly;
                 return result;
             }
 
@@ -100,7 +101,7 @@ namespace FCCH.Managers.Organizer
                 .ToList();
 
             result.IsValid = filtered.Count > 0;
-            result.StatusMessage = result.IsValid ? "Ready" : "No items match the current filter.";
+            result.StatusMessage = result.IsValid ? "Ready" : Strings.Org_NoMatch;
             LastCheck = result;
             return result;
         }
@@ -109,7 +110,7 @@ namespace FCCH.Managers.Organizer
         {
             if (!CanSortTab(tab))
             {
-                Chat.Warn(IsItemPage(tab) ? "No modify access on that tab." : "Sort is only for item tabs.");
+                Chat.Warn(IsItemPage(tab) ? Loc.GameText(nameof(Strings.Org_NoModifyAccess)) : Loc.GameText(nameof(Strings.Org_SortItemTabsOnly)));
                 return false;
             }
 
@@ -118,13 +119,13 @@ namespace FCCH.Managers.Organizer
             var moves = SortPlanner.Plan(tab, TabSlots(tab), order, descending, filters);
             if (moves.Count == 0)
             {
-                Chat.Result("Tab already sorted.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_TabSorted)));
                 return false;
             }
 
             if (moves.Count > SortPlanner.MoveCap)
             {
-                Chat.Warn($"Aborted · Sort needs {moves.Count} moves (cap {SortPlanner.MoveCap}).");
+                Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_SortAborted), moves.Count, SortPlanner.MoveCap));
                 return false;
             }
 
@@ -172,7 +173,7 @@ namespace FCCH.Managers.Organizer
 
             if (_sortPass >= SortMaxPasses)
             {
-                Chat.Warn("Couldn't fully sort (contention or permissions).");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_SortIncomplete)));
                 FinishSort(success: false);
                 return;
             }
@@ -200,7 +201,7 @@ namespace FCCH.Managers.Organizer
 
             if (success)
             {
-                Chat.Result($"Sorted {GetTabDisplayName(_sortTab)} · {_sortMoveTotal} moves.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_Sorted), GameTabName(_sortTab), _sortMoveTotal));
                 Common.SoundHelper.PlayCompletionSound(_config);
                 _onTabsRefreshRequested(new[] { _sortTab });
             }
@@ -210,7 +211,7 @@ namespace FCCH.Managers.Organizer
         {
             if (!CanSortTab(tab))
             {
-                Chat.Warn(IsItemPage(tab) ? "No modify access on that tab." : "Merge is only for item tabs.");
+                Chat.Warn(IsItemPage(tab) ? Loc.GameText(nameof(Strings.Org_NoModifyAccess)) : Loc.GameText(nameof(Strings.Org_MergeItemTabsOnly)));
                 return false;
             }
 
@@ -219,13 +220,13 @@ namespace FCCH.Managers.Organizer
             var moves = SortPlanner.PlanMergeOnly(tab, TabSlots(tab));
             if (moves.Count == 0)
             {
-                Chat.Result("Stacks already merged.");
+                Chat.Result(Loc.GameText(nameof(Strings.Chat_StacksMerged)));
                 return false;
             }
 
             if (moves.Count > SortPlanner.MoveCap)
             {
-                Chat.Warn($"Aborted · Merge needs {moves.Count} moves (cap {SortPlanner.MoveCap}).");
+                Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_MergeAborted), moves.Count, SortPlanner.MoveCap));
                 return false;
             }
 
@@ -270,7 +271,7 @@ namespace FCCH.Managers.Organizer
 
             if (_mergeRechecked)
             {
-                Chat.Warn("Couldn't fully merge (contention or permissions).");
+                Chat.Warn(Loc.GameText(nameof(Strings.Chat_MergeIncomplete)));
                 FinishMerge(success: false);
                 return;
             }
@@ -298,7 +299,7 @@ namespace FCCH.Managers.Organizer
 
             if (success)
             {
-                Chat.Result($"Merged {GetTabDisplayName(_mergeTab)} · {_mergeMoveTotal} moves.");
+                Chat.Result(Loc.GameFormat(nameof(Strings.Chat_Merged), GameTabName(_mergeTab), _mergeMoveTotal));
                 Common.SoundHelper.PlayCompletionSound(_config);
                 _onTabsRefreshRequested(new[] { _mergeTab });
             }
@@ -314,8 +315,8 @@ namespace FCCH.Managers.Organizer
             DebugLog("Job completed. Refreshing affected tabs.");
             var moved = LastCheck?.DepositMoves?.Count ?? 0;
             Chat.Result(moved > 0
-                ? $"Moved {moved} items to {GetTabDisplayName(CurrentRequest.DestTab)}."
-                : "Organizer job completed.");
+                ? Loc.GameFormat(nameof(Strings.Chat_OrgMoved), moved, GameTabName(CurrentRequest.DestTab))
+                : Loc.GameText(nameof(Strings.Chat_OrgCompleted)));
             LastCheck = null;
             _onTabsRefreshRequested(new[] { CurrentRequest.SourceTab, CurrentRequest.DestTab });
             Common.SoundHelper.PlayCompletionSound(_config);
@@ -388,18 +389,18 @@ namespace FCCH.Managers.Organizer
             LastCheck = null;
         }
 
+        private static readonly Loc.Cached<int>[] TabNames = [new(), new(), new(), new(), new()];
+
+        private static string GameTabName(InventoryType page)
+            => Loc.GameFormat(nameof(Strings.Org_Tab), (int)(page - InventoryType.FreeCompanyPage1) + 1);
+
         public static string GetTabDisplayName(InventoryType type)
         {
-            return type switch
-            {
-                InventoryType.Inventory1 => "Player Inventory",
-                InventoryType.FreeCompanyPage1 => "Tab 1",
-                InventoryType.FreeCompanyPage2 => "Tab 2",
-                InventoryType.FreeCompanyPage3 => "Tab 3",
-                InventoryType.FreeCompanyPage4 => "Tab 4",
-                InventoryType.FreeCompanyPage5 => "Tab 5",
-                _ => "Unknown"
-            };
+            if (type == InventoryType.Inventory1)
+                return Strings.Org_PlayerInventory;
+
+            int index = (int)(type - InventoryType.FreeCompanyPage1);
+            return TabNames[index].Get(nameof(Strings.Org_Tab), index + 1);
         }
 
         public static InventoryType[] GetAvailableTabs()

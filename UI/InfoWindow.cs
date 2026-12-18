@@ -2,9 +2,11 @@ using System.Numerics;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Colors;
 using Dalamud.Interface.ImGuiFileDialog;
+using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using FCCH.Common;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.UI
 {
@@ -17,19 +19,38 @@ namespace FCCH.UI
 
     public class InfoWindow : Window
     {
-        public const string SupportUrl = "https://www.patreon.com/c/Nexairi";
+        public const string SupportUrl = "https://ko-fi.com/nexai";
         public const string IssuesUrl = "https://github.com/Nexaii/FCCH/issues";
 
-        private static readonly string[] KindLabels = { "Fixed", "Added", "Changed" };
         private const int VersionsPerPage = 10;
+
+        private const float PageTop = 12f;
+        private const float LabelInset = 18f;
+        private const float LabelPadX = 10f;
+        private const float LabelMinHeight = 20f;
+        private const float PlateInset = 4f;
+        private const float PlatePadTop = 18f;
+        private const float PlatePadSide = 14f;
+        private const float PlatePadBottom = 12f;
+        private const float NameGap = 5f;
+        private const float EntryGap = 12f;
+        private const float GapOpen = 14f;
+        private const float GapFolded = 6f;
+        private const float LabelFillShare = 0.22f;
+        private const float NoteAlpha = 0.72f;
+        private const float FoldMs = 200f;
+        private const float DeployMs = 160f;
+        private static readonly Vector4 PlateLift = new(0.04f, 0.04f, 0.04f, 0f);
 
         private readonly FileDialogManager _fileDialogManager;
         private readonly bool[] _versionOpen;
-        private readonly string[] _creditRoleCaps;
         private InfoTab? _pendingTab;
         private int _changelogPage;
-        private float _kindColumnWidth;
+        private readonly Loc.Cached<int, int> _pageLabel = new();
         private float _separatorWidth;
+        private float _creditsFold;
+        private float _creditsDeploy;
+        private int _creditsLastFrame;
 
         private static string WindowTitle()
         {
@@ -46,10 +67,6 @@ namespace FCCH.UI
 
             _versionOpen = new bool[Changelog.Versions.Length];
             if (_versionOpen.Length > 0) _versionOpen[0] = true;
-
-            _creditRoleCaps = new string[Credits.Rows.Length];
-            for (int i = 0; i < Credits.Rows.Length; i++)
-                _creditRoleCaps[i] = Credits.Rows[i].Role.ToUpperInvariant();
 
             Size = new Vector2(640, 460);
             SizeCondition = ImGuiCond.FirstUseEver;
@@ -70,18 +87,18 @@ namespace FCCH.UI
         {
             if (!ImGui.BeginTabBar("FCCHInfoTabs", ImGuiTabBarFlags.None)) return;
 
-            DrawTab("Changelog", InfoTab.Changelog, DrawChangelogTab);
-            DrawTab("Logs", InfoTab.Logs, DrawLogsTab);
-            DrawTab("Credits", InfoTab.Credits, DrawCreditsTab);
+            DrawTab(Strings.Info_TabChangelog, nameof(Strings.Info_TabChangelog), InfoTab.Changelog, DrawChangelogTab);
+            DrawTab(Strings.Info_TabLogs, nameof(Strings.Info_TabLogs), InfoTab.Logs, DrawLogsTab);
+            DrawTab(Strings.Info_TabCredits, nameof(Strings.Info_TabCredits), InfoTab.Credits, DrawCreditsTab);
 
             ImGui.EndTabBar();
             _pendingTab = null;
         }
 
-        private void DrawTab(string label, InfoTab tab, System.Action body)
+        private void DrawTab(string label, string id, InfoTab tab, System.Action body)
         {
             var flags = _pendingTab == tab ? ImGuiTabItemFlags.SetSelected : ImGuiTabItemFlags.None;
-            if (ImGui.BeginTabItem(label, flags))
+            if (ImGui.BeginTabItem($"{label}###{id}", flags))
             {
                 body();
                 ImGui.EndTabItem();
@@ -90,9 +107,6 @@ namespace FCCH.UI
 
         private void DrawChangelogTab()
         {
-            _kindColumnWidth = 0f;
-            foreach (var label in KindLabels)
-                _kindColumnWidth = System.Math.Max(_kindColumnWidth, ImGui.CalcTextSize(label).X);
             _separatorWidth = ImGui.CalcTextSize("·").X;
 
             int total = Changelog.Versions.Length;
@@ -130,7 +144,7 @@ namespace FCCH.UI
             if (ImGui.ArrowButton("clPrev", ImGuiDir.Left) && hasPrev) _changelogPage--;
             if (!hasPrev) ImGui.EndDisabled();
 
-            string label = $"Page {_changelogPage + 1} of {pageCount}";
+            string label = _pageLabel.Get(nameof(Strings.Info_Page), _changelogPage + 1, pageCount);
             float labelWidth = ImGui.CalcTextSize(label).X;
             float center = (ImGui.GetContentRegionAvail().X - labelWidth) * 0.5f;
 
@@ -164,39 +178,12 @@ namespace FCCH.UI
 
             var drawList = ImGui.GetWindowDrawList();
             float end = ImGui.GetCursorScreenPos().Y;
+            var fill = ImGui.GetStyle().Colors[(int)ImGuiCol.Text];
+            fill.W = 0.03f;
             drawList.ChannelsSetCurrent(0);
             drawList.AddRectFilled(start, new Vector2(start.X + width, end),
-                ImGui.ColorConvertFloat4ToU32(new Vector4(1f, 1f, 1f, 0.03f)), 4f);
+                ImGui.ColorConvertFloat4ToU32(fill), 4f);
             drawList.ChannelsMerge();
-        }
-
-        private void DrawKindGroup(Changelog.Entry[] entries, int start, int count)
-        {
-            var style = ImGui.GetStyle();
-            float startX = ImGui.GetCursorPosX();
-            float bodyX = startX + _kindColumnWidth + _separatorWidth + style.ItemInnerSpacing.X * 4f;
-
-            for (int i = 0; i < count; i++)
-            {
-                var entry = entries[start + i];
-
-                if (i == 0)
-                {
-                    ImGui.PushStyleColor(ImGuiCol.Text, style.Colors[(int)ImGuiCol.TextDisabled]);
-                    ImGui.TextUnformatted(KindLabels[(int)entry.Kind]);
-                    ImGui.PopStyleColor();
-                    ImGui.SameLine(0f, 0f);
-                }
-
-                ImGui.SetCursorPosX(startX + _kindColumnWidth + style.ItemInnerSpacing.X * 2f);
-                ImGui.TextUnformatted("·");
-
-                ImGui.SameLine(0f, 0f);
-                ImGui.SetCursorPosX(bodyX);
-                ImGui.PushTextWrapPos(0f);
-                ImGui.TextUnformatted(entry.Text);
-                ImGui.PopTextWrapPos();
-            }
         }
 
         private void DrawVersionFold(int index)
@@ -260,13 +247,15 @@ namespace FCCH.UI
                 var bodyStart = BeginBand();
 
                 ImGui.Indent(indent);
-                for (int i = 0; i < version.Entries.Length;)
+                float lineX = ImGui.GetCursorPosX() + _separatorWidth + style.ItemInnerSpacing.X * 2f;
+                foreach (var line in version.Lines)
                 {
-                    int run = 1;
-                    while (i + run < version.Entries.Length
-                        && version.Entries[i + run].Kind == version.Entries[i].Kind) run++;
-                    DrawKindGroup(version.Entries, i, run);
-                    i += run;
+                    ImGui.TextUnformatted("·");
+                    ImGui.SameLine(0f, 0f);
+                    ImGui.SetCursorPosX(lineX);
+                    ImGui.PushTextWrapPos(0f);
+                    ImGui.TextUnformatted(line);
+                    ImGui.PopTextWrapPos();
                 }
                 ImGui.Unindent(indent);
 
@@ -283,49 +272,32 @@ namespace FCCH.UI
 
         private void DrawCreditsTab()
         {
-            var style = ImGui.GetStyle();
-            ImGui.Dummy(new Vector2(0f, 2f));
-
-            const float sidebarWidth = 190f;
-            if (ImGui.BeginChild("CreditsSidebar", new Vector2(sidebarWidth, 0f), false))
+            int frame = ImGui.GetFrameCount();
+            if (_creditsLastFrame != frame - 1)
             {
-                DrawPluginIcon(sidebarWidth - style.WindowPadding.X * 2f);
-                ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y * 2f));
-
-                float buttonWidth = ImGui.GetContentRegionAvail().X;
-                ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-                if (ImGui.Button("Support the plugin", new Vector2(buttonWidth, 0f)))
-                    OpenLink(SupportUrl);
-                if (ImGui.Button("Report an issue", new Vector2(buttonWidth, 0f)))
-                    OpenLink(IssuesUrl);
-                ImGui.PopStyleColor();
+                _creditsFold = 0f;
+                _creditsDeploy = 0f;
             }
-            ImGui.EndChild();
+            _creditsLastFrame = frame;
+            Step(ref _creditsFold, true, FoldMs);
+            Step(ref _creditsDeploy, _creditsFold != 1f, DeployMs);
 
-            ImGui.SameLine();
             if (ImGui.BeginChild("CreditsBody", new Vector2(0f, 0f), false))
             {
+                ImGui.Dummy(new Vector2(0f, PageTop * ImGuiHelpers.GlobalScale));
                 for (int i = 0; i < Credits.Rows.Length; i++)
-                    DrawCreditCard(i);
+                    DrawCreditGroup(i, _creditsFold, _creditsDeploy);
             }
             ImGui.EndChild();
         }
 
-        private void DrawPluginIcon(float maxWidth)
+        private static void Step(ref float value, bool target, float durationMs)
         {
-            var icon = Plugin.TextureProvider
-                .GetFromFile(System.IO.Path.Combine(
-                    Plugin.PluginInterface.AssemblyLocation.DirectoryName!, "Assets", "icon.png"))
-                .GetWrapOrDefault();
+            float goal = target ? 1f : 0f;
+            if (value == goal) return;
 
-            if (icon == null) return;
-
-            float scale = System.Math.Min(1f, maxWidth / icon.Size.X);
-            var drawSize = new Vector2(icon.Size.X * scale, icon.Size.Y * scale);
-
-            float offset = (ImGui.GetContentRegionAvail().X - drawSize.X) * 0.5f;
-            if (offset > 0f) ImGui.SetCursorPosX(ImGui.GetCursorPosX() + offset);
-            ImGui.Image(icon.Handle, drawSize);
+            value += (goal - value) * (1f - System.MathF.Exp(ImGui.GetIO().DeltaTime * (-4000f / durationMs)));
+            if (System.MathF.Abs(goal - value) < 0.004f) value = goal;
         }
 
         public static void OpenLink(string url)
@@ -345,35 +317,93 @@ namespace FCCH.UI
             }
         }
 
-        private void DrawCreditCard(int index)
+        private static void DrawCreditGroup(int index, float fold, float deploy)
         {
             var row = Credits.Rows[index];
+            var role = Loc.Text(row.RoleKey);
             var style = ImGui.GetStyle();
+            var drawList = ImGui.GetWindowDrawList();
+            var font = ImGui.GetFont();
+            float fontSize = ImGui.GetFontSize();
+            float lineHeight = ImGui.GetTextLineHeight();
+            float scale = ImGuiHelpers.GlobalScale;
+            float stroke = System.MathF.Max(1f, System.MathF.Round(scale));
 
-            if (index > 0)
+            var text = style.Colors[(int)ImGuiCol.Text];
+            var border = style.Colors[(int)ImGuiCol.Border];
+            var edge = Vector4.Lerp(style.Colors[(int)ImGuiCol.PopupBg] with { W = 1f }, border with { W = 1f }, border.W);
+            var childBg = style.Colors[(int)ImGuiCol.ChildBg];
+            var plate = (childBg.W > 0f ? childBg : style.Colors[(int)ImGuiCol.WindowBg]) + PlateLift;
+            var labelFill = Vector4.Lerp(plate, text, LabelFillShare) with { W = 1f };
+            var note = text with { W = text.W * NoteAlpha };
+
+            float labelWidth = ImGui.CalcTextSize(role).X + LabelPadX * 2f * scale;
+            float width = System.MathF.Max(ImGui.GetContentRegionAvail().X, labelWidth + LabelInset * 2f * scale);
+            var origin = ImGui.GetCursorScreenPos();
+            float left = System.MathF.Round(origin.X);
+            float right = System.MathF.Round(origin.X + width);
+            float top = System.MathF.Round(origin.Y);
+
+            float labelHeight = System.MathF.Max(lineHeight, LabelMinHeight * scale);
+            float labelLeft = left + LabelInset * scale;
+            float labelRight = labelLeft + labelWidth;
+            float labelBottom = top + labelHeight;
+            float lineY = System.MathF.Round(top + labelHeight * 0.5f);
+
+            float inset = stroke + PlateInset * scale;
+            float textLeft = left + inset + PlatePadSide * scale;
+            float wrapWidth = System.MathF.Max(1f, right - left - 2f * (inset + PlatePadSide * scale));
+            float plateTop = lineY + inset;
+            float contentBottom = plateTop + PlatePadTop * scale;
+            for (int e = 0; e < row.Entries.Length; e++)
             {
-                ImGui.Separator();
-                ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y));
+                if (e > 0) contentBottom += EntryGap * scale;
+                contentBottom += lineHeight + NameGap * scale + ImGui.CalcTextSize(row.Entries[e].Note, false, wrapWidth).Y;
+            }
+            float plateBottom = contentBottom + PlatePadBottom * scale;
+            float openBottom = plateBottom + inset;
+            float bottom = System.MathF.Round(labelBottom + (openBottom - labelBottom) * fold);
+            float edgeAlpha = System.MathF.Min(1f, 4f * fold);
+
+            uint edgeColor = ImGui.ColorConvertFloat4ToU32(edge);
+            float plateClip = System.MathF.Min(plateBottom, bottom - stroke);
+            if (fold > 0f && plateClip > plateTop)
+                drawList.AddRectFilled(new Vector2(left + inset, plateTop), new Vector2(right - inset, plateClip),
+                    ImGui.ColorConvertFloat4ToU32(plate));
+
+            drawList.AddRectFilled(new Vector2(left, lineY), new Vector2(labelLeft, lineY + stroke), edgeColor);
+            drawList.AddRectFilled(new Vector2(labelRight, lineY), new Vector2(right, lineY + stroke), edgeColor);
+            if (edgeAlpha > 0f)
+            {
+                var side = Vector4.Lerp(edge, style.Colors[(int)ImGuiCol.CheckMark] with { W = 1f }, deploy);
+                uint sideColor = ImGui.ColorConvertFloat4ToU32(side with { W = edgeAlpha });
+                drawList.AddRectFilled(new Vector2(left, lineY + stroke), new Vector2(left + stroke, bottom - stroke), sideColor);
+                drawList.AddRectFilled(new Vector2(right - stroke, lineY + stroke), new Vector2(right, bottom - stroke), sideColor);
+                drawList.AddRectFilled(new Vector2(left, bottom - stroke), new Vector2(right, bottom),
+                    ImGui.ColorConvertFloat4ToU32(edge with { W = edgeAlpha }));
             }
 
-            ImGui.TextColored(ImGuiColors.DalamudOrange, _creditRoleCaps[index]);
+            drawList.AddRectFilled(new Vector2(labelLeft, top), new Vector2(labelRight, labelBottom),
+                ImGui.ColorConvertFloat4ToU32(labelFill));
+            drawList.AddText(font, fontSize, new Vector2(labelLeft + LabelPadX * scale, top + (labelHeight - lineHeight) * 0.5f),
+                ImGui.ColorConvertFloat4ToU32(text), role);
 
-            float width = ImGui.GetContentRegionAvail().X;
-            float indent = style.FramePadding.X + ImGui.GetFontSize();
-            var bandStart = BeginBand();
+            if (fold > 0f)
+            {
+                var clip = new Vector4(left, lineY + stroke, right, bottom - stroke);
+                uint nameColor = ImGui.ColorConvertFloat4ToU32(text);
+                uint noteColor = ImGui.ColorConvertFloat4ToU32(note);
+                float nameY = plateTop + PlatePadTop * scale;
+                foreach (var entry in row.Entries)
+                {
+                    float noteY = nameY + lineHeight + NameGap * scale;
+                    drawList.AddText(font, fontSize, new Vector2(textLeft, nameY), nameColor, entry.Who, 0f, clip);
+                    drawList.AddText(font, fontSize, new Vector2(textLeft, noteY), noteColor, entry.Note, wrapWidth, clip);
+                    nameY = noteY + ImGui.CalcTextSize(entry.Note, false, wrapWidth).Y + EntryGap * scale;
+                }
+            }
 
-            ImGui.Indent(indent);
-            ImGui.TextUnformatted(row.Who);
-            ImGui.PushTextWrapPos(0f);
-            ImGui.PushStyleColor(ImGuiCol.Text, style.Colors[(int)ImGuiCol.TextDisabled]);
-            ImGui.TextUnformatted(row.Note);
-            ImGui.PopStyleColor();
-            ImGui.PopTextWrapPos();
-            ImGui.Unindent(indent);
-
-            EndBand(bandStart, width);
-
-            ImGui.Dummy(new Vector2(0f, style.ItemSpacing.Y));
+            ImGui.Dummy(new Vector2(width, bottom - top + (GapFolded + (GapOpen - GapFolded) * fold) * scale));
         }
     }
 }

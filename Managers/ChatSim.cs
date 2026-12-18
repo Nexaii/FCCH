@@ -43,12 +43,12 @@ namespace FCCH.Managers
             MoveReport.Idle("No items to deposit.");
 
             FillDeposit(2);
-            MoveReport.Completed((5, 5, 0, 0, true));
+            MoveReport.Completed((5, 5, 0, 0, true, System.Array.Empty<uint>()));
         }
 
         private static void Batch(int succeeded, int total, int refused, int blocked)
         {
-            MoveReport.Completed((succeeded, total, refused, blocked, false));
+            MoveReport.Completed((succeeded, total, refused, blocked, false, System.Array.Empty<uint>()));
         }
 
         private static void FillDeposit(int count) => Fill(OperationManager.LastDepositOverflow, count);

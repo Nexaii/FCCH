@@ -9,6 +9,7 @@ using FCCH.Managers;
 using FCCH.Managers.Organizer;
 using FCCH.Common;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.UI
 {
@@ -27,6 +28,13 @@ namespace FCCH.UI
         private bool _wasChestOpen = false;
         private int _chestClosedFrames = 0;
         private const int ChestCloseThreshold = 3;
+        private readonly Loc.Cached<string> _includeTooltip = new();
+        private readonly Loc.Cached<int> _previewHeader = new();
+        private readonly Loc.Cached<int, int> _runningStatus = new();
+        private readonly Loc.Cached<string> _messageStatus = new();
+        private readonly Loc.Cached<int> _readyStatus = new();
+        private readonly Loc.Cached<int> _playerSlots = new();
+        private readonly Loc.Cached<int> _destSlots = new();
 
         public OrganizerTab(OrgService service, Configuration config, ChestHelper helper)
         {
@@ -94,28 +102,28 @@ namespace FCCH.UI
                     ImGui.PushStyleColor(ImGuiCol.Button, moveBg);
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
                     if (status == OrgJobStatus.Running) ImGui.BeginDisabled();
-                    if (ImGui.Button("Move", new Vector2(-1, 30)))
+                    if (ImGui.Button($"{Strings.Org_Move}##move", new Vector2(-1, 30)))
                     {
                         _selectedModeIndex = 0;
                         SyncAndInvalidate();
                     }
                     if (status == OrgJobStatus.Running) ImGui.EndDisabled();
                     ImGui.PopStyleColor(2);
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? "Operation in progress" : "Transfer items between tabs");
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_MoveHelp);
 
                     ImGui.TableNextColumn();
                     Vector4 sortBg = isSort ? style.Colors[(int)ImGuiCol.TabActive] : style.Colors[(int)ImGuiCol.FrameBg];
                     ImGui.PushStyleColor(ImGuiCol.Button, sortBg);
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
                     if (status == OrgJobStatus.Running) ImGui.BeginDisabled();
-                    if (ImGui.Button("Sort", new Vector2(-1, 30)))
+                    if (ImGui.Button($"{Strings.Org_Sort}##sort", new Vector2(-1, 30)))
                     {
                         _selectedModeIndex = 1;
                         SyncAndInvalidate();
                     }
                     if (status == OrgJobStatus.Running) ImGui.EndDisabled();
                     ImGui.PopStyleColor(2);
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? "Operation in progress" : "Reorder items within a tab");
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_SortHelp);
 
                     ImGui.EndTable();
                 }
@@ -123,12 +131,13 @@ namespace FCCH.UI
                 ImGui.Spacing();
 
                 ImGui.SetNextItemOpen(true, ImGuiCond.Always);
-                ImGui.CollapsingHeader("Transfer Settings", ImGuiTreeNodeFlags.Leaf);
+                ImGui.CollapsingHeader($"{Strings.Org_TransferSettings}###{nameof(Strings.Org_TransferSettings)}", ImGuiTreeNodeFlags.Leaf);
                 if (ImGui.BeginTable("TransferTable", 4, ImGuiTableFlags.None))
                 {
-                    ImGui.TableSetupColumn("L1", ImGuiTableColumnFlags.WidthFixed, 50);
+                    float firstLabelWidth = Math.Max(ImGui.CalcTextSize(Strings.Org_TabLabel).X, ImGui.CalcTextSize(Strings.Org_From).X);
+                    ImGui.TableSetupColumn("L1", ImGuiTableColumnFlags.WidthFixed, Math.Max(50, firstLabelWidth));
                     ImGui.TableSetupColumn("D1", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("L2", ImGuiTableColumnFlags.WidthFixed, 30);
+                    ImGui.TableSetupColumn("L2", ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.Org_To, 30));
                     ImGui.TableSetupColumn("D2", ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableNextRow();
 
@@ -136,7 +145,7 @@ namespace FCCH.UI
                     {
                         ImGui.TableNextColumn();
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("Tab:");
+                        ImGui.TextUnformatted(Strings.Org_TabLabel);
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(-1);
                         if (ImGui.BeginCombo("##TargetTab", OrgService.GetTabDisplayName(tabs[_selectedSourceIndex])))
@@ -152,7 +161,7 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Tab to sort items in");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_TabHelp);
                         ImGui.TableNextColumn();
                         ImGui.TableNextColumn();
                     }
@@ -160,7 +169,7 @@ namespace FCCH.UI
                     {
                         ImGui.TableNextColumn();
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("From:");
+                        ImGui.TextUnformatted(Strings.Org_From);
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(-1);
                         if (ImGui.BeginCombo("##FromTab", OrgService.GetTabDisplayName(tabs[_selectedSourceIndex])))
@@ -186,11 +195,11 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Source tab to take items from");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_FromHelp);
 
                         ImGui.TableNextColumn();
                         ImGui.AlignTextToFramePadding();
-                        ImGui.Text("To:");
+                        ImGui.TextUnformatted(Strings.Org_To);
                         ImGui.TableNextColumn();
                         ImGui.SetNextItemWidth(-1);
                         if (ImGui.BeginCombo("##ToTab", OrgService.GetTabDisplayName(tabs[_selectedDestIndex])))
@@ -208,7 +217,7 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Destination tab to place items");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_ToHelp);
                     }
                     ImGui.EndTable();
                 }
@@ -216,7 +225,7 @@ namespace FCCH.UI
                 ImGui.Spacing();
 
                 ImGui.SetNextItemOpen(true, ImGuiCond.Always);
-                ImGui.CollapsingHeader("Filter", ImGuiTreeNodeFlags.Leaf);
+                ImGui.CollapsingHeader($"{Strings.Org_Filter}###{nameof(Strings.Org_Filter)}", ImGuiTreeNodeFlags.Leaf);
                 
                 var sortedCategories = new List<OrgFilterCategory> { OrgFilterCategory.AllItems };
                 var otherCats = filterCategories.Where(c => c != OrgFilterCategory.AllItems).OrderBy(c => GetFilterShortName(c)).ToList();
@@ -260,7 +269,7 @@ namespace FCCH.UI
                             }
                             SyncAndInvalidate();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip($"Include {label}");
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(_includeTooltip.Get(nameof(Strings.Org_Include), label));
                     }
                     ImGui.EndTable();
                 }
@@ -268,19 +277,19 @@ namespace FCCH.UI
                 ImGui.Spacing();
 
                 ImGui.SetNextItemOpen(true, ImGuiCond.Always);
-                ImGui.CollapsingHeader(isSort ? "Sort Order" : "Sort Order", ImGuiTreeNodeFlags.Leaf);
+                ImGui.CollapsingHeader($"{Strings.Org_SortOrder}###{nameof(Strings.Org_SortOrder)}", ImGuiTreeNodeFlags.Leaf);
 
                 var sortOptions = new[] {
-                    (Value: OrgSortOrder.ByCategory, Label: "Category"),
-                    (Value: OrgSortOrder.ById, Label: "ID"),
-                    (Value: OrgSortOrder.ByName, Label: "Name"),
-                    (Value: OrgSortOrder.ByQuantity, Label: "Qty")
+                    (Value: OrgSortOrder.ByCategory, Label: Strings.Org_SortCategory),
+                    (Value: OrgSortOrder.ById, Label: Strings.Org_SortId),
+                    (Value: OrgSortOrder.ByName, Label: Strings.Org_SortName),
+                    (Value: OrgSortOrder.ByQuantity, Label: Strings.Org_SortQty)
                 };
 
                 if (ImGui.BeginTable("OrderLayout", 2, ImGuiTableFlags.None))
                 {
                     ImGui.TableSetupColumn("ComboCol", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("RevCol", ImGuiTableColumnFlags.WidthFixed, 80);
+                    ImGui.TableSetupColumn("RevCol", ImGuiTableColumnFlags.WidthFixed, Math.Max(80, TextFit.Checkbox(Strings.Org_Reverse)));
                     ImGui.TableNextRow();
                     ImGui.TableNextColumn();
 
@@ -301,14 +310,14 @@ namespace FCCH.UI
                         }
                         ImGui.EndCombo();
                     }
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("How to order items");
+                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_SortOrderHelp);
 
                     ImGui.TableNextColumn();
-                    if (ImGui.Checkbox("Reverse", ref _sortDescending))
+                    if (ImGui.Checkbox($"{Strings.Org_Reverse}##reverse", ref _sortDescending))
                     {
                         SyncAndInvalidate();
                     }
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Reverse the sort order");
+                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_ReverseHelp);
 
                     ImGui.EndTable();
                 }
@@ -322,14 +331,14 @@ namespace FCCH.UI
             if (ImGui.BeginChild("PreviewPane", new Vector2(0, previewHeight), true))
             {
                 ImGui.SetNextItemOpen(true, ImGuiCond.Always);
-                ImGui.CollapsingHeader($"Preview ({previewCount} items)", ImGuiTreeNodeFlags.Leaf);
+                ImGui.CollapsingHeader($"{_previewHeader.Get(nameof(Strings.Org_Preview), previewCount)}###{nameof(Strings.Org_Preview)}", ImGuiTreeNodeFlags.Leaf);
 
                 if (ImGui.BeginTable("PreviewTable", 3, ImGuiTableFlags.Borders | ImGuiTableFlags.RowBg | ImGuiTableFlags.ScrollY))
                 {
                     ImGui.TableSetupScrollFreeze(0, 1);
-                    ImGui.TableSetupColumn("Item Name", ImGuiTableColumnFlags.WidthStretch);
-                    ImGui.TableSetupColumn("Qty", ImGuiTableColumnFlags.WidthFixed, 50);
-                    ImGui.TableSetupColumn("Category", ImGuiTableColumnFlags.WidthFixed, 100);
+                    ImGui.TableSetupColumn(Strings.Org_HeaderItemName, ImGuiTableColumnFlags.WidthStretch);
+                    ImGui.TableSetupColumn(Strings.Org_HeaderQty, ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.Org_HeaderQty, 50));
+                    ImGui.TableSetupColumn(Strings.Org_HeaderCategory, ImGuiTableColumnFlags.WidthFixed, TextFit.Column(Strings.Org_HeaderCategory, 100));
                     ImGui.TableHeadersRow();
 
                     if (check != null && check.PreviewItems.Count > 0)
@@ -339,7 +348,7 @@ namespace FCCH.UI
                             ImGui.TableNextRow();
                             ImGui.TableNextColumn();
                             string mergeTag = item.WillMerge ? " (M)" : "";
-                            ItemNameDisplay.Text(item.ItemId, item.ItemName, _config, mergeTag, item.WillMerge ? "Will merge with existing stack" : null);
+                            ItemNameDisplay.Text(item.ItemId, item.ItemName, _config, mergeTag, item.WillMerge ? Strings.Org_WillMerge : null);
 
                             ImGui.TableNextColumn();
                             ImGui.Text($"{item.Quantity}");
@@ -352,7 +361,7 @@ namespace FCCH.UI
                     {
                         ImGui.TableNextRow();
                         ImGui.TableNextColumn();
-                        ImGui.TextDisabled("Click 'Check' to preview...");
+                        ImGui.TextDisabled(Strings.Org_ClickCheck);
                         ImGui.TableNextColumn();
                         ImGui.TableNextColumn();
                     }
@@ -364,49 +373,49 @@ namespace FCCH.UI
             if (ImGui.BeginTable("FooterTable", 2, ImGuiTableFlags.None))
             {
                 ImGui.TableSetupColumn("Status", ImGuiTableColumnFlags.WidthStretch);
-                ImGui.TableSetupColumn("Button", ImGuiTableColumnFlags.WidthFixed, 150);
+                ImGui.TableSetupColumn("Button", ImGuiTableColumnFlags.WidthFixed, ActionButtonWidth());
                 ImGui.TableNextRow();
 
                 ImGui.TableNextColumn();
                 ImGui.AlignTextToFramePadding();
                 if (_service.IsSortRunning)
                 {
-                    ImGui.Text("Status: Sorting...");
+                    ImGui.TextUnformatted(Strings.Org_StatusSorting);
                 }
                 else if (status == OrgJobStatus.Running)
                 {
-                    ImGui.Text($"Status: Running ({_service.CompletedMoves}/{_service.TotalMoves})");
+                    ImGui.TextUnformatted(_runningStatus.Get(nameof(Strings.Org_StatusRunning), _service.CompletedMoves, _service.TotalMoves));
                 }
                 else if (status == OrgJobStatus.Completed)
                 {
-                    ImGui.TextColored(new Vector4(0.2f, 0.8f, 0.2f, 1.0f), "Status: Completed!");
+                    ImGui.TextColored(new Vector4(0.2f, 0.8f, 0.2f, 1.0f), Strings.Org_StatusCompleted);
                 }
                 else if (status == OrgJobStatus.Failed)
                 {
-                    ImGui.TextColored(new Vector4(0.8f, 0.2f, 0.2f, 1.0f), $"Status: {_service.StatusMessage}");
+                    ImGui.TextColored(new Vector4(0.8f, 0.2f, 0.2f, 1.0f), _messageStatus.Get(nameof(Strings.Org_Status), _service.StatusMessage));
                 }
                 else if (check != null && check.IsValid)
                 {
-                    ImGui.TextColored(new Vector4(0.2f, 0.8f, 0.2f, 1.0f), $"Status: Ready ({check.StackCount} items)");
+                    ImGui.TextColored(new Vector4(0.2f, 0.8f, 0.2f, 1.0f), _readyStatus.Get(nameof(Strings.Org_StatusReady), check.StackCount));
                     if (!isSort)
                     {
                         ImGui.SameLine();
                         var pColor = check.PlayerBufferOK ? new Vector4(0.5f, 0.8f, 0.5f, 1.0f) : new Vector4(0.8f, 0.5f, 0.5f, 1.0f);
                         var dColor = check.DestCapacityOK ? new Vector4(0.5f, 0.8f, 0.5f, 1.0f) : new Vector4(0.8f, 0.5f, 0.5f, 1.0f);
-                        ImGui.TextColored(pColor, $"| Player: {check.PlayerFreeSlots}");
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Free slots in player inventory");
+                        ImGui.TextColored(pColor, _playerSlots.Get(nameof(Strings.Org_PlayerSlots), check.PlayerFreeSlots));
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_PlayerSlotsHelp);
                         ImGui.SameLine();
-                        ImGui.TextColored(dColor, $"| Dest: {check.DestFreeSlots}");
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip("Free slots in destination");
+                        ImGui.TextColored(dColor, _destSlots.Get(nameof(Strings.Org_DestSlots), check.DestFreeSlots));
+                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_DestSlotsHelp);
                     }
                 }
                 else if (check != null)
                 {
-                    ImGui.TextColored(new Vector4(0.8f, 0.2f, 0.2f, 1.0f), $"Status: {check.StatusMessage}");
+                    ImGui.TextColored(new Vector4(0.8f, 0.2f, 0.2f, 1.0f), _messageStatus.Get(nameof(Strings.Org_Status), check.StatusMessage));
                 }
                 else
                 {
-                    ImGui.TextDisabled("Status: Not checked");
+                    ImGui.TextDisabled(Strings.Org_StatusNotChecked);
                 }
 
                 ImGui.TableNextColumn();
@@ -415,7 +424,7 @@ namespace FCCH.UI
                 var gate = _helper.CanStartUserAction();
                 bool blocked = !gate.CanRun && !isRunning;
                 bool canRun = !conflict && check != null && check.IsValid;
-                string buttonLabel = isRunning ? "Cancel" : (canRun ? GetActionLabel() : "Check");
+                string buttonLabel = isRunning ? Strings.Org_Cancel : (canRun ? GetActionLabel() : Strings.Org_Check);
 
                 if (conflict || blocked) ImGui.BeginDisabled();
                 ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isRunning ? new Vector4(0.8f, 0.2f, 0.2f, 1.0f) : style.Colors[(int)ImGuiCol.TabHovered]);
@@ -445,11 +454,11 @@ namespace FCCH.UI
                 if (conflict || blocked) ImGui.EndDisabled();
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
-                    if (conflict) ImGui.SetTooltip("Source and Destination cannot be the same");
+                    if (conflict) ImGui.SetTooltip(Strings.Org_SameTabHelp);
                     else if (blocked) ImGui.SetTooltip(gate.Reason);
-                    else if (isRunning) ImGui.SetTooltip("Cancel the current operation");
-                    else if (canRun) ImGui.SetTooltip("Execute the operation");
-                    else ImGui.SetTooltip("Check if operation is valid");
+                    else if (isRunning) ImGui.SetTooltip(Strings.Org_CancelHelp);
+                    else if (canRun) ImGui.SetTooltip(Strings.Org_ExecuteHelp);
+                    else ImGui.SetTooltip(Strings.Org_CheckHelp);
                 }
 
                 ImGui.EndTable();
@@ -458,28 +467,31 @@ namespace FCCH.UI
 
         private string GetActionLabel()
         {
-            return _selectedModeIndex switch
-            {
-                0 => "Move Items",
-                1 => "Sort Items",
-                _ => "Execute"
-            };
+            return _selectedModeIndex == 0 ? Strings.Org_MoveItems : Strings.Org_SortItems;
+        }
+
+        private static float ActionButtonWidth()
+        {
+            float widest = TextFit.Button(Strings.Org_Cancel, 150);
+            widest = TextFit.Button(Strings.Org_Check, widest);
+            widest = TextFit.Button(Strings.Org_MoveItems, widest);
+            return TextFit.Button(Strings.Org_SortItems, widest);
         }
 
         private static string GetFilterShortName(OrgFilterCategory cat)
         {
             return cat switch
             {
-                OrgFilterCategory.AllItems => "All Items",
-                OrgFilterCategory.Equipment => "Equipment",
-                OrgFilterCategory.MedicinesMeals => "Med/Meals",
-                OrgFilterCategory.Materials => "Materials",
-                OrgFilterCategory.Materia => "Materia",
-                OrgFilterCategory.Registrable => "Registrable",
-                OrgFilterCategory.Dye => "Dye",
-                OrgFilterCategory.Housing => "Housing",
-                OrgFilterCategory.Gardening => "Gardening",
-                OrgFilterCategory.Miscellaneous => "Misc",
+                OrgFilterCategory.AllItems => Strings.Org_FilterAllItems,
+                OrgFilterCategory.Equipment => Strings.Org_CategoryEquipment,
+                OrgFilterCategory.MedicinesMeals => Strings.Org_FilterMedMeals,
+                OrgFilterCategory.Materials => Strings.Org_CategoryMaterials,
+                OrgFilterCategory.Materia => Strings.Org_CategoryMateria,
+                OrgFilterCategory.Registrable => Strings.Org_CategoryRegistrable,
+                OrgFilterCategory.Dye => Strings.Org_CategoryDye,
+                OrgFilterCategory.Housing => Strings.Org_CategoryHousing,
+                OrgFilterCategory.Gardening => Strings.Org_CategoryGardening,
+                OrgFilterCategory.Miscellaneous => Strings.Org_CategoryMisc,
                 _ => cat.ToString()
             };
         }

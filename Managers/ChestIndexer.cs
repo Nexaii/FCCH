@@ -4,6 +4,7 @@ using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using FFXIVClientStructs.FFXIV.Component.GUI;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.Diagnostics;
 
 namespace FCCH.Managers
@@ -127,7 +128,7 @@ namespace FCCH.Managers
                 }
                 else if (Environment.TickCount64 - _lastActionMs > _configuration.IndexingTimeoutSeconds * 1000L)
                 {
-                    Chat.Error("Indexing timed out, try again.");
+                    Chat.Error(Loc.GameText(nameof(Strings.Chat_IndexTimeout)));
                     _phase = IndexingPhase.Idle;
                 }
             }

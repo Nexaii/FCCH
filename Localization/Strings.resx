@@ -1,0 +1,1436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Settings_Title" xml:space="preserve">
+    <value>FCCH Settings</value>
+  </data>
+  <data name="Settings_TabGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="Settings_TabCrystals" xml:space="preserve">
+    <value>Crystals</value>
+  </data>
+  <data name="Settings_TabCustom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Settings_TabIgnore" xml:space="preserve">
+    <value>Ignore</value>
+  </data>
+  <data name="Settings_TabOrganizer" xml:space="preserve">
+    <value>Organizer</value>
+  </data>
+  <data name="Settings_TabWorkshop" xml:space="preserve">
+    <value>Workshop</value>
+  </data>
+  <data name="Settings_SupportTooltip" xml:space="preserve">
+    <value>Support Plugin</value>
+  </data>
+  <data name="Settings_ReportTooltip" xml:space="preserve">
+    <value>Report an issue</value>
+  </data>
+  <data name="Settings_InfoTooltip" xml:space="preserve">
+    <value>Changelog, logs, and credits</value>
+  </data>
+  <data name="Settings_OrientationTooltip" xml:space="preserve">
+    <value>Switch orientation relative to FC Chest</value>
+  </data>
+  <data name="General_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="General_LanguageAutomatic" xml:space="preserve">
+    <value>Automatic [{0}]</value>
+  </data>
+  <data name="General_LanguageHelp" xml:space="preserve">
+    <value>Follows Dalamud's language when FCCH has it, otherwise English.</value>
+  </data>
+  <data name="General_Audio" xml:space="preserve">
+    <value>Audio</value>
+  </data>
+  <data name="General_CompletionSound" xml:space="preserve">
+    <value>Completion Sound</value>
+  </data>
+  <data name="General_CustomSoundPath" xml:space="preserve">
+    <value>Custom Sound Path</value>
+  </data>
+  <data name="General_CustomSoundPathHint" xml:space="preserve">
+    <value>Default: {0}</value>
+  </data>
+  <data name="General_BehaviorRules" xml:space="preserve">
+    <value>Behavior Rules</value>
+  </data>
+  <data name="General_CompactItemNames" xml:space="preserve">
+    <value>Compact Item Names</value>
+  </data>
+  <data name="General_CompactItemNamesHelp" xml:space="preserve">
+    <value>Shorten supported item names in Custom, Ignore, and Organizer lists.</value>
+  </data>
+  <data name="General_ItemContextMenu" xml:space="preserve">
+    <value>Item Context Menu</value>
+  </data>
+  <data name="General_ItemContextMenuHelp" xml:space="preserve">
+    <value>Add FCCH entries to supported item right-click menus.</value>
+  </data>
+  <data name="General_LeaveOnePerStack" xml:space="preserve">
+    <value>Leave One per Stack</value>
+  </data>
+  <data name="General_LeaveOnePerStackHelp" xml:space="preserve">
+    <value>Always leave at least 1 item in the FC Chest when withdrawing.</value>
+  </data>
+  <data name="General_LowerQualityOnDeposit" xml:space="preserve">
+    <value>Lower Quality on Deposit</value>
+  </data>
+  <data name="General_LowerQualityOnDepositHelp" xml:space="preserve">
+    <value>Automatically convert HQ items to NQ before depositing.</value>
+  </data>
+  <data name="General_QuietChat" xml:space="preserve">
+    <value>Quiet Chat</value>
+  </data>
+  <data name="General_QuietChatHelp" xml:space="preserve">
+    <value>Only warnings and errors are shown in chat.</value>
+  </data>
+  <data name="General_SearchBar" xml:space="preserve">
+    <value>Search Bar</value>
+  </data>
+  <data name="General_SearchBarHelp" xml:space="preserve">
+    <value>Show the search bar overlay on the FC Chest header. Press Ctrl+F to focus it.</value>
+  </data>
+  <data name="General_SkipDepositConfirm" xml:space="preserve">
+    <value>Skip Deposit Confirm</value>
+  </data>
+  <data name="General_SkipWithdrawConfirm" xml:space="preserve">
+    <value>Skip Withdraw Confirm</value>
+  </data>
+  <data name="General_FastMove" xml:space="preserve">
+    <value>Fast Move</value>
+  </data>
+  <data name="General_FastMoveEnabled" xml:space="preserve">
+    <value>Enabled</value>
+  </data>
+  <data name="General_FastMoveHelp" xml:space="preserve">
+    <value>Modifier + right-click an item, or crystals, to deposit/withdraw from chest.
+Hold 1-5 to deposit into a specific tab.</value>
+  </data>
+  <data name="General_FastMoveRightClick" xml:space="preserve">
+    <value>+ Right-Click</value>
+  </data>
+  <data name="General_FastMoveConflictNote" xml:space="preserve">
+    <value>May conflict with other plugins. If it misfires, change the modifier, or disable the other plugin.</value>
+  </data>
+  <data name="General_Gil" xml:space="preserve">
+    <value>Gil</value>
+  </data>
+  <data name="General_GilDepositOnChestOpen" xml:space="preserve">
+    <value>Deposit on chest open</value>
+  </data>
+  <data name="General_GilDepositOnChestOpenHelp" xml:space="preserve">
+    <value>Moves gil with no other action from you.</value>
+  </data>
+  <data name="General_GilAmount" xml:space="preserve">
+    <value>Amount</value>
+  </data>
+  <data name="General_GilModePercentage" xml:space="preserve">
+    <value>Percentage</value>
+  </data>
+  <data name="General_GilModeFixedAmount" xml:space="preserve">
+    <value>Fixed Amount</value>
+  </data>
+  <data name="General_GilExtraToDeposit" xml:space="preserve">
+    <value>Extra to deposit</value>
+  </data>
+  <data name="General_GilExtraPercentageHelp" xml:space="preserve">
+    <value>Share of the gil above Always Keep that goes in the chest.</value>
+  </data>
+  <data name="General_GilExtraFixedHelp" xml:space="preserve">
+    <value>Gil to deposit each time. Never takes you below Always Keep.</value>
+  </data>
+  <data name="General_GilMinimumMove" xml:space="preserve">
+    <value>Minimum move</value>
+  </data>
+  <data name="General_GilMinimumMoveHelp" xml:space="preserve">
+    <value>Skip the deposit entirely if it would move less than this. 0 disables it.</value>
+  </data>
+  <data name="General_GilAlwaysKeep" xml:space="preserve">
+    <value>Always Keep</value>
+  </data>
+  <data name="General_GilAlwaysKeepHelp" xml:space="preserve">
+    <value>Gil kept in your own inventory, never deposited. Also limits /fcch gd. 0 disables it.</value>
+  </data>
+  <data name="General_GilPreviewNotLoggedIn" xml:space="preserve">
+    <value>Not logged in.</value>
+  </data>
+  <data name="General_GilPreviewNoGil" xml:space="preserve">
+    <value>You have no gil. Nothing moves.</value>
+  </data>
+  <data name="General_GilPreviewNoRank" xml:space="preserve">
+    <value>Your FC rank cannot deposit gil. Nothing moves.</value>
+  </data>
+  <data name="General_GilPreviewKept" xml:space="preserve">
+    <value>You have {0:N0}. Always Keep is {1:N0}. Nothing moves.</value>
+  </data>
+  <data name="General_GilPreviewBelowMinimum" xml:space="preserve">
+    <value>Below the {0:N0} minimum. Nothing moves.</value>
+  </data>
+  <data name="General_GilPreviewDeposits" xml:space="preserve">
+    <value>Deposits {0:N0}. You keep {1:N0}.</value>
+  </data>
+  <data name="General_Timing" xml:space="preserve">
+    <value>Timing</value>
+  </data>
+  <data name="General_TimingWarning" xml:space="preserve">
+    <value>Low delay may cause desync on slow connections.</value>
+  </data>
+  <data name="General_DepositDelay" xml:space="preserve">
+    <value>Deposit Delay</value>
+  </data>
+  <data name="General_WithdrawDelay" xml:space="preserve">
+    <value>Withdraw Delay</value>
+  </data>
+  <data name="General_Toolbar" xml:space="preserve">
+    <value>Toolbar</value>
+  </data>
+  <data name="General_LockToolbarPosition" xml:space="preserve">
+    <value>Lock Toolbar Position</value>
+  </data>
+  <data name="General_LockToolbarPositionHelp" xml:space="preserve">
+    <value>When locked, the toolbar stays at its current position. When unlocked, you can drag it freely.</value>
+  </data>
+  <data name="General_SnapToChest" xml:space="preserve">
+    <value>Snap to Chest</value>
+  </data>
+  <data name="General_Snap" xml:space="preserve">
+    <value>Snap</value>
+  </data>
+  <data name="General_ToolbarSnapHelp" xml:space="preserve">
+    <value>Reset toolbar position back to its attached spot above the Company Chest.</value>
+  </data>
+  <data name="General_SnapToGrid" xml:space="preserve">
+    <value>Snap to Grid</value>
+  </data>
+  <data name="General_SnapToGridHelp" xml:space="preserve">
+    <value>While unlocked, snap toolbar position to a 10px grid when dragging.</value>
+  </data>
+  <data name="General_ToolbarButtons" xml:space="preserve">
+    <value>Toolbar Buttons ({0} / {1} shown)</value>
+  </data>
+  <data name="General_ToolbarButtonsReset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="General_ToolbarButtonsResetHelp" xml:space="preserve">
+    <value>Restore the default toolbar button order and visibility.</value>
+  </data>
+  <data name="General_ToolbarButtonMustShow" xml:space="preserve">
+    <value>At least one toolbar button must remain visible.</value>
+  </data>
+  <data name="General_ToolbarButtonShown" xml:space="preserve">
+    <value>Shown on toolbar</value>
+  </data>
+  <data name="General_ToolbarButtonHidden" xml:space="preserve">
+    <value>Hidden from toolbar</value>
+  </data>
+  <data name="General_Window" xml:space="preserve">
+    <value>Window</value>
+  </data>
+  <data name="General_LockToChest" xml:space="preserve">
+    <value>Lock to Chest</value>
+  </data>
+  <data name="General_LockToChestHelp" xml:space="preserve">
+    <value>When locked, the Settings window stays attached to the Company Chest. When unlocked, you can drag it freely.</value>
+  </data>
+  <data name="General_WindowSnapHelp" xml:space="preserve">
+    <value>Re-attach the Settings window to its spot beside the Company Chest.</value>
+  </data>
+  <data name="General_ResetToDefaults" xml:space="preserve">
+    <value>Reset to Defaults</value>
+  </data>
+  <data name="General_ResetToDefaultsHelp" xml:space="preserve">
+    <value>Reset all General settings to their default values.</value>
+  </data>
+  <data name="Toolbar_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Toolbar_Deposit" xml:space="preserve">
+    <value>Deposit</value>
+  </data>
+  <data name="Toolbar_DepositCustom" xml:space="preserve">
+    <value>Deposit Custom List</value>
+  </data>
+  <data name="Toolbar_DepositDuplicates" xml:space="preserve">
+    <value>Deposit Duplicates</value>
+  </data>
+  <data name="Toolbar_Crystals" xml:space="preserve">
+    <value>Crystals</value>
+  </data>
+  <data name="Toolbar_Withdraw" xml:space="preserve">
+    <value>Withdraw</value>
+  </data>
+  <data name="Toolbar_WithdrawCustom" xml:space="preserve">
+    <value>Withdraw Custom List</value>
+  </data>
+  <data name="Toolbar_WithdrawWorkshop" xml:space="preserve">
+    <value>Withdraw Workshop List</value>
+  </data>
+  <data name="Toolbar_Sort" xml:space="preserve">
+    <value>Sort/Merge</value>
+  </data>
+  <data name="Gil_AmountZero" xml:space="preserve">
+    <value>Amount must be greater than 0.</value>
+  </data>
+  <data name="Gil_BelowAlwaysKeep" xml:space="preserve">
+    <value>Your Gil ({0:N0}) is below the 'Always Keep' threshold ({1:N0}). Deposit blocked.</value>
+  </data>
+  <data name="Gil_NothingAboveAlwaysKeep" xml:space="preserve">
+    <value>No Gil available to deposit after 'Always Keep' threshold.</value>
+  </data>
+  <data name="Gil_ChestFull" xml:space="preserve">
+    <value>FC chest is at maximum Gil capacity.</value>
+  </data>
+  <data name="Gil_ChestNotLoaded" xml:space="preserve">
+    <value>FC Gil inventory is not fully loaded yet. Please try again.</value>
+  </data>
+  <data name="Gil_ChestEmpty" xml:space="preserve">
+    <value>FC chest has no Gil to withdraw.</value>
+  </data>
+  <data name="Gil_InventoryFull" xml:space="preserve">
+    <value>Your inventory is at maximum Gil capacity.</value>
+  </data>
+  <data name="Toolbar_DepositTooltip" xml:space="preserve">
+    <value>Deposit
+Click for tab options</value>
+  </data>
+  <data name="Toolbar_WithdrawTooltip" xml:space="preserve">
+    <value>Withdraw
+Click for tab options</value>
+  </data>
+  <data name="Toolbar_CrystalsTooltip" xml:space="preserve">
+    <value>Crystals
+Left Click: Deposit
+Right Click: Withdraw</value>
+  </data>
+  <data name="Toolbar_SortNoTab" xml:space="preserve">
+    <value>Open an item tab to sort or merge. Use the Organizer to move across tabs.</value>
+  </data>
+  <data name="Toolbar_SortTab" xml:space="preserve">
+    <value>Sort or merge Tab {0}. Use the Organizer to move across tabs.</value>
+  </data>
+  <data name="Toolbar_DepositAll" xml:space="preserve">
+    <value>Deposit All</value>
+  </data>
+  <data name="Toolbar_DepositTab" xml:space="preserve">
+    <value>Deposit Tab {0}</value>
+  </data>
+  <data name="Toolbar_WithdrawAll" xml:space="preserve">
+    <value>Withdraw All</value>
+  </data>
+  <data name="Toolbar_WithdrawTab" xml:space="preserve">
+    <value>Withdraw Tab {0}</value>
+  </data>
+  <data name="Toolbar_SortByCategory" xml:space="preserve">
+    <value>Sort by Category</value>
+  </data>
+  <data name="Toolbar_SortById" xml:space="preserve">
+    <value>Sort by ID</value>
+  </data>
+  <data name="Toolbar_SortByName" xml:space="preserve">
+    <value>Sort by Name</value>
+  </data>
+  <data name="Toolbar_SortByQuantity" xml:space="preserve">
+    <value>Sort by Quantity</value>
+  </data>
+  <data name="Toolbar_MergeStacks" xml:space="preserve">
+    <value>Merge Stacks</value>
+  </data>
+  <data name="Toolbar_ConfirmDepositTitle" xml:space="preserve">
+    <value>Confirm Deposit</value>
+  </data>
+  <data name="Toolbar_ConfirmWithdrawTitle" xml:space="preserve">
+    <value>Confirm Withdraw</value>
+  </data>
+  <data name="Toolbar_ConfirmDepositCustom" xml:space="preserve">
+    <value>Deposit Custom list?</value>
+  </data>
+  <data name="Toolbar_ConfirmDepositDuplicates" xml:space="preserve">
+    <value>Deposit all duplicates?</value>
+  </data>
+  <data name="Toolbar_ConfirmWithdrawCustom" xml:space="preserve">
+    <value>Withdraw Custom list?</value>
+  </data>
+  <data name="Toolbar_ConfirmWithdrawWorkshop" xml:space="preserve">
+    <value>Withdraw Workshop List?</value>
+  </data>
+  <data name="Toolbar_ConfirmDepositAll" xml:space="preserve">
+    <value>Deposit ALL allowed items?</value>
+  </data>
+  <data name="Toolbar_ConfirmDepositTab" xml:space="preserve">
+    <value>Deposit eligible items to Tab {0}?</value>
+  </data>
+  <data name="Toolbar_ConfirmWithdrawAll" xml:space="preserve">
+    <value>Withdraw ALL items?</value>
+  </data>
+  <data name="Toolbar_ConfirmWithdrawTab" xml:space="preserve">
+    <value>Withdraw all items from Tab {0}?</value>
+  </data>
+  <data name="Toolbar_DontShowAgain" xml:space="preserve">
+    <value>Don't show this again</value>
+  </data>
+  <data name="Common_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Common_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Toolbar_Processing" xml:space="preserve">
+    <value>Processing...</value>
+  </data>
+  <data name="Toolbar_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Gate_Unavailable" xml:space="preserve">
+    <value>FCCH cannot operate: not logged in or no Free Company.</value>
+  </data>
+  <data name="Gate_WaitingForChest" xml:space="preserve">
+    <value>FCCH is waiting for the company chest to finish opening.</value>
+  </data>
+  <data name="Gate_OrganizerRunning" xml:space="preserve">
+    <value>FCCH is running an organizer job.</value>
+  </data>
+  <data name="Gate_Moving" xml:space="preserve">
+    <value>FCCH is moving items.</value>
+  </data>
+  <data name="Gate_Scanning" xml:space="preserve">
+    <value>FCCH is scanning the company chest.</value>
+  </data>
+  <data name="Menu_AddToCustom" xml:space="preserve">
+    <value>Add to Custom List</value>
+  </data>
+  <data name="Menu_RemoveFromCustom" xml:space="preserve">
+    <value>Remove from Custom List</value>
+  </data>
+  <data name="Menu_AddToIgnore" xml:space="preserve">
+    <value>Add to Ignore List</value>
+  </data>
+  <data name="Menu_RemoveFromIgnore" xml:space="preserve">
+    <value>Remove from Ignore List</value>
+  </data>
+  <data name="Info_TabChangelog" xml:space="preserve">
+    <value>Changelog</value>
+  </data>
+  <data name="Info_TabLogs" xml:space="preserve">
+    <value>Logs</value>
+  </data>
+  <data name="Info_TabCredits" xml:space="preserve">
+    <value>Credits</value>
+  </data>
+  <data name="Info_Page" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Credits_Inspiration" xml:space="preserve">
+    <value>Inspiration</value>
+  </data>
+  <data name="Credits_Contributors" xml:space="preserve">
+    <value>Contributors</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="List_Count" xml:space="preserve">
+    <value>Items: {0:N0}</value>
+  </data>
+  <data name="List_CountFiltered" xml:space="preserve">
+    <value>Items: {0:N0} / {1:N0}</value>
+  </data>
+  <data name="List_InList" xml:space="preserve">
+    <value>in list</value>
+  </data>
+  <data name="List_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="List_UndoCount" xml:space="preserve">
+    <value>Undo ({0})</value>
+  </data>
+  <data name="List_ClearList" xml:space="preserve">
+    <value>Clear List</value>
+  </data>
+  <data name="List_AddAll" xml:space="preserve">
+    <value>add all {0:N0}</value>
+  </data>
+  <data name="List_FilterHint" xml:space="preserve">
+    <value>Filter your list...</value>
+  </data>
+  <data name="List_NoResults" xml:space="preserve">
+    <value>No results found</value>
+  </data>
+  <data name="List_NoMatch" xml:space="preserve">
+    <value>No item in your list matches "{0}". Use the search box above to add it.</value>
+  </data>
+  <data name="List_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="List_HeaderItem" xml:space="preserve">
+    <value>Item</value>
+  </data>
+  <data name="List_HeaderMode" xml:space="preserve">
+    <value>Mode</value>
+  </data>
+  <data name="List_LoadPreset" xml:space="preserve">
+    <value>Load Preset...</value>
+  </data>
+  <data name="List_DeletePreset" xml:space="preserve">
+    <value>Delete Preset</value>
+  </data>
+  <data name="List_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="List_ExportHelp" xml:space="preserve">
+    <value>Export to clipboard</value>
+  </data>
+  <data name="List_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="List_EnterPresetName" xml:space="preserve">
+    <value>Enter Preset Name:</value>
+  </data>
+  <data name="List_ConfirmSetAll" xml:space="preserve">
+    <value>Set all {0:N0} shown items to {1}?</value>
+  </data>
+  <data name="List_ConfirmSetButton" xml:space="preserve">
+    <value>Set {0:N0}</value>
+  </data>
+  <data name="List_UndoClear" xml:space="preserve">
+    <value>Clear list ({0:N0} items)</value>
+  </data>
+  <data name="List_UndoPaint" xml:space="preserve">
+    <value>Paint {0:N0} items</value>
+  </data>
+  <data name="List_UndoSetMany" xml:space="preserve">
+    <value>Set {0:N0} items to {1}</value>
+  </data>
+  <data name="List_UndoSetOne" xml:space="preserve">
+    <value>Set {0} to {1}</value>
+  </data>
+  <data name="List_UndoRemove" xml:space="preserve">
+    <value>Remove {0}</value>
+  </data>
+  <data name="Bulk_SetAll" xml:space="preserve">
+    <value>Set all {0:N0} items to {1}</value>
+  </data>
+  <data name="Bulk_SetAllShown" xml:space="preserve">
+    <value>Set all {0:N0} shown items to {1}</value>
+  </data>
+  <data name="Bulk_Mixed" xml:space="preserve">
+    <value>{0:N0} items, mixed. Set all to {1}.</value>
+  </data>
+  <data name="Bulk_MixedShown" xml:space="preserve">
+    <value>{0:N0} shown items, mixed. Set all to {1}.</value>
+  </data>
+  <data name="Custom_Empty" xml:space="preserve">
+    <value>No items in custom list. Use the search box above to add items.</value>
+  </data>
+  <data name="Custom_HeaderQty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Custom_HeaderHave" xml:space="preserve">
+    <value>Have</value>
+  </data>
+  <data name="Custom_HeaderMax" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Custom_QtyMax" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Custom_TargetMax" xml:space="preserve">
+    <value>Max</value>
+  </data>
+  <data name="Custom_TargetSetQuantity" xml:space="preserve">
+    <value>a set quantity</value>
+  </data>
+  <data name="Custom_ModeWithdraw" xml:space="preserve">
+    <value>Withdraw</value>
+  </data>
+  <data name="Custom_ModeDeposit" xml:space="preserve">
+    <value>Deposit</value>
+  </data>
+  <data name="Custom_ModeBoth" xml:space="preserve">
+    <value>Both</value>
+  </data>
+  <data name="Custom_ModeTooltipWithdraw" xml:space="preserve">
+    <value>Withdraw
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Custom_ModeTooltipDeposit" xml:space="preserve">
+    <value>Deposit
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Custom_ModeTooltipBoth" xml:space="preserve">
+    <value>Both
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Custom_MaxTooltip" xml:space="preserve">
+    <value>Always use max available
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Custom_HaveSplit" xml:space="preserve">
+    <value>Chest: {0}
+Inventory: {1}</value>
+  </data>
+  <data name="Custom_SearchHint" xml:space="preserve">
+    <value>Search items or categories...</value>
+  </data>
+  <data name="Custom_SavePresetHelp" xml:space="preserve">
+    <value>Save Current List as Preset</value>
+  </data>
+  <data name="Custom_ImportHelp" xml:space="preserve">
+    <value>Import FCCH string, Artisan list, or Teamcraft text list (not URL)</value>
+  </data>
+  <data name="Custom_SavePresetTitle" xml:space="preserve">
+    <value>Save Custom Preset</value>
+  </data>
+  <data name="Custom_ConfirmCategoryTitle" xml:space="preserve">
+    <value>Add category</value>
+  </data>
+  <data name="Custom_ConfirmCategory" xml:space="preserve">
+    <value>Add all {0:N0} items in {1} to your custom list?
+
+They will be set to Withdraw, quantity 1.</value>
+  </data>
+  <data name="Custom_ConfirmCategoryButton" xml:space="preserve">
+    <value>Add {0:N0}</value>
+  </data>
+  <data name="Custom_ConfirmModeTitle" xml:space="preserve">
+    <value>Set mode</value>
+  </data>
+  <data name="Custom_ConfirmMaxTitle" xml:space="preserve">
+    <value>Set max</value>
+  </data>
+  <data name="Custom_ConfirmClearTitle" xml:space="preserve">
+    <value>Clear Custom List</value>
+  </data>
+  <data name="Custom_ConfirmClear" xml:space="preserve">
+    <value>Remove all {0} items from the custom list?</value>
+  </data>
+  <data name="Custom_UndoAddCategory" xml:space="preserve">
+    <value>Add {0:N0} items from {1}</value>
+  </data>
+  <data name="Custom_UndoSetQuantity" xml:space="preserve">
+    <value>Set {0} to {1:N0}</value>
+  </data>
+  <data name="Custom_UndoImport" xml:space="preserve">
+    <value>Import {0:N0} items</value>
+  </data>
+  <data name="Ignore_Empty" xml:space="preserve">
+    <value>No items in ignore list. Use the search box above to add items.</value>
+  </data>
+  <data name="Ignore_ModeBoth" xml:space="preserve">
+    <value>Skip Deposit and Withdraw</value>
+  </data>
+  <data name="Ignore_ModeDeposit" xml:space="preserve">
+    <value>Skip Deposit</value>
+  </data>
+  <data name="Ignore_ModeWithdraw" xml:space="preserve">
+    <value>Skip Withdraw</value>
+  </data>
+  <data name="Ignore_ModeNone" xml:space="preserve">
+    <value>Not Ignored</value>
+  </data>
+  <data name="Ignore_ModeTooltipBoth" xml:space="preserve">
+    <value>Skip Deposit and Withdraw
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Ignore_ModeTooltipDeposit" xml:space="preserve">
+    <value>Skip Deposit
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Ignore_ModeTooltipWithdraw" xml:space="preserve">
+    <value>Skip Withdraw
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Ignore_ModeTooltipNone" xml:space="preserve">
+    <value>Not Ignored
+Click to cycle mode
+Drag up or down to apply to more rows</value>
+  </data>
+  <data name="Ignore_ConfirmModeBoth" xml:space="preserve">
+    <value>Set all {0:N0} shown items to Skip Deposit and Withdraw?
+
+Deposit and withdraw will skip every one of them.</value>
+  </data>
+  <data name="Ignore_ConfirmModeDeposit" xml:space="preserve">
+    <value>Set all {0:N0} shown items to Skip Deposit?
+
+Deposit will skip every one of them.</value>
+  </data>
+  <data name="Ignore_ConfirmModeWithdraw" xml:space="preserve">
+    <value>Set all {0:N0} shown items to Skip Withdraw?
+
+Withdraw will skip every one of them.</value>
+  </data>
+  <data name="Ignore_SearchHint" xml:space="preserve">
+    <value>Search items or categories to ignore...</value>
+  </data>
+  <data name="Ignore_SavePresetHelp" xml:space="preserve">
+    <value>Save Current Ignore List as Preset</value>
+  </data>
+  <data name="Ignore_SavePresetTitle" xml:space="preserve">
+    <value>Save Ignore Preset</value>
+  </data>
+  <data name="Ignore_ConfirmCategoryTitle" xml:space="preserve">
+    <value>Ignore category</value>
+  </data>
+  <data name="Ignore_ConfirmCategory" xml:space="preserve">
+    <value>Ignore all {0:N0} items in {1}?
+
+Deposit and withdraw will skip every one of them until you remove them from this list.</value>
+  </data>
+  <data name="Ignore_ConfirmCategoryButton" xml:space="preserve">
+    <value>Ignore {0:N0}</value>
+  </data>
+  <data name="Ignore_ConfirmModeTitle" xml:space="preserve">
+    <value>Set ignore mode</value>
+  </data>
+  <data name="Ignore_ConfirmClearTitle" xml:space="preserve">
+    <value>Clear Ignore List</value>
+  </data>
+  <data name="Ignore_ConfirmClear" xml:space="preserve">
+    <value>Remove all {0} items from the ignore list?</value>
+  </data>
+  <data name="Ignore_UndoAddCategory" xml:space="preserve">
+    <value>Ignore {0:N0} items from {1}</value>
+  </data>
+  <data name="Crystals_IncludeInDeposits" xml:space="preserve">
+    <value>Include in Deposits</value>
+  </data>
+  <data name="Crystals_IncludeInWithdrawals" xml:space="preserve">
+    <value>Include in Withdrawals</value>
+  </data>
+  <data name="Crystals_GlobalKeep" xml:space="preserve">
+    <value>Global Keep Amount:</value>
+  </data>
+  <data name="Crystals_ResetToGlobal" xml:space="preserve">
+    <value>Reset to Global</value>
+  </data>
+  <data name="Crystals_ResetToGlobalHelp" xml:space="preserve">
+    <value>Reset all crystals to Global Keep Amount</value>
+  </data>
+  <data name="Crystals_All" xml:space="preserve">
+    <value>ALL</value>
+  </data>
+  <data name="Crystals_Shards" xml:space="preserve">
+    <value>Shards</value>
+  </data>
+  <data name="Crystals_Crystals" xml:space="preserve">
+    <value>Crystals</value>
+  </data>
+  <data name="Crystals_Clusters" xml:space="preserve">
+    <value>Clusters</value>
+  </data>
+  <data name="Crystals_Fire" xml:space="preserve">
+    <value>Fire</value>
+  </data>
+  <data name="Crystals_Ice" xml:space="preserve">
+    <value>Ice</value>
+  </data>
+  <data name="Crystals_Wind" xml:space="preserve">
+    <value>Wind</value>
+  </data>
+  <data name="Crystals_Earth" xml:space="preserve">
+    <value>Earth</value>
+  </data>
+  <data name="Crystals_Lightning" xml:space="preserve">
+    <value>Lightning</value>
+  </data>
+  <data name="Crystals_Water" xml:space="preserve">
+    <value>Water</value>
+  </data>
+  <data name="Crystals_Legend" xml:space="preserve">
+    <value>Left-click: toggle  |  Right-click: set keep (= global clears)  |  * = override</value>
+  </data>
+  <data name="Crystals_Deposit" xml:space="preserve">
+    <value>Deposit Crystals</value>
+  </data>
+  <data name="Crystals_Withdraw" xml:space="preserve">
+    <value>Withdraw Crystals</value>
+  </data>
+  <data name="List_ImportHelp" xml:space="preserve">
+    <value>Import from clipboard</value>
+  </data>
+  <data name="Org_Move" xml:space="preserve">
+    <value>Move</value>
+  </data>
+  <data name="Org_Sort" xml:space="preserve">
+    <value>Sort</value>
+  </data>
+  <data name="Org_InProgress" xml:space="preserve">
+    <value>Operation in progress</value>
+  </data>
+  <data name="Org_MoveHelp" xml:space="preserve">
+    <value>Transfer items between tabs</value>
+  </data>
+  <data name="Org_SortHelp" xml:space="preserve">
+    <value>Reorder items within a tab</value>
+  </data>
+  <data name="Org_TransferSettings" xml:space="preserve">
+    <value>Transfer Settings</value>
+  </data>
+  <data name="Org_TabLabel" xml:space="preserve">
+    <value>Tab:</value>
+  </data>
+  <data name="Org_From" xml:space="preserve">
+    <value>From:</value>
+  </data>
+  <data name="Org_To" xml:space="preserve">
+    <value>To:</value>
+  </data>
+  <data name="Org_TabHelp" xml:space="preserve">
+    <value>Tab to sort items in</value>
+  </data>
+  <data name="Org_FromHelp" xml:space="preserve">
+    <value>Source tab to take items from</value>
+  </data>
+  <data name="Org_ToHelp" xml:space="preserve">
+    <value>Destination tab to place items</value>
+  </data>
+  <data name="Org_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Org_Include" xml:space="preserve">
+    <value>Include {0}</value>
+  </data>
+  <data name="Org_SortOrder" xml:space="preserve">
+    <value>Sort Order</value>
+  </data>
+  <data name="Org_SortCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Org_SortId" xml:space="preserve">
+    <value>ID</value>
+  </data>
+  <data name="Org_SortName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Org_SortQty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Org_SortOrderHelp" xml:space="preserve">
+    <value>How to order items</value>
+  </data>
+  <data name="Org_Reverse" xml:space="preserve">
+    <value>Reverse</value>
+  </data>
+  <data name="Org_ReverseHelp" xml:space="preserve">
+    <value>Reverse the sort order</value>
+  </data>
+  <data name="Org_Preview" xml:space="preserve">
+    <value>Preview ({0} items)</value>
+  </data>
+  <data name="Org_HeaderItemName" xml:space="preserve">
+    <value>Item Name</value>
+  </data>
+  <data name="Org_HeaderQty" xml:space="preserve">
+    <value>Qty</value>
+  </data>
+  <data name="Org_HeaderCategory" xml:space="preserve">
+    <value>Category</value>
+  </data>
+  <data name="Org_WillMerge" xml:space="preserve">
+    <value>Will merge with existing stack</value>
+  </data>
+  <data name="Org_ClickCheck" xml:space="preserve">
+    <value>Click 'Check' to preview...</value>
+  </data>
+  <data name="Org_StatusSorting" xml:space="preserve">
+    <value>Status: Sorting...</value>
+  </data>
+  <data name="Org_StatusRunning" xml:space="preserve">
+    <value>Status: Running ({0}/{1})</value>
+  </data>
+  <data name="Org_StatusCompleted" xml:space="preserve">
+    <value>Status: Completed!</value>
+  </data>
+  <data name="Org_Status" xml:space="preserve">
+    <value>Status: {0}</value>
+  </data>
+  <data name="Org_StatusReady" xml:space="preserve">
+    <value>Status: Ready ({0} items)</value>
+  </data>
+  <data name="Org_PlayerSlots" xml:space="preserve">
+    <value>| Player: {0}</value>
+  </data>
+  <data name="Org_PlayerSlotsHelp" xml:space="preserve">
+    <value>Free slots in player inventory</value>
+  </data>
+  <data name="Org_DestSlots" xml:space="preserve">
+    <value>| Dest: {0}</value>
+  </data>
+  <data name="Org_DestSlotsHelp" xml:space="preserve">
+    <value>Free slots in destination</value>
+  </data>
+  <data name="Org_StatusNotChecked" xml:space="preserve">
+    <value>Status: Not checked</value>
+  </data>
+  <data name="Org_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Org_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Org_MoveItems" xml:space="preserve">
+    <value>Move Items</value>
+  </data>
+  <data name="Org_SortItems" xml:space="preserve">
+    <value>Sort Items</value>
+  </data>
+  <data name="Org_SameTabHelp" xml:space="preserve">
+    <value>Source and Destination cannot be the same</value>
+  </data>
+  <data name="Org_CancelHelp" xml:space="preserve">
+    <value>Cancel the current operation</value>
+  </data>
+  <data name="Org_ExecuteHelp" xml:space="preserve">
+    <value>Execute the operation</value>
+  </data>
+  <data name="Org_CheckHelp" xml:space="preserve">
+    <value>Check if operation is valid</value>
+  </data>
+  <data name="Org_FilterAllItems" xml:space="preserve">
+    <value>All Items</value>
+  </data>
+  <data name="Org_FilterMedMeals" xml:space="preserve">
+    <value>Med/Meals</value>
+  </data>
+  <data name="Org_CategoryEquipment" xml:space="preserve">
+    <value>Equipment</value>
+  </data>
+  <data name="Org_CategoryMedicineMeals" xml:space="preserve">
+    <value>Medicine/Meals</value>
+  </data>
+  <data name="Org_CategoryMaterials" xml:space="preserve">
+    <value>Materials</value>
+  </data>
+  <data name="Org_CategoryMateria" xml:space="preserve">
+    <value>Materia</value>
+  </data>
+  <data name="Org_CategoryRegistrable" xml:space="preserve">
+    <value>Registrable</value>
+  </data>
+  <data name="Org_CategoryDye" xml:space="preserve">
+    <value>Dye</value>
+  </data>
+  <data name="Org_CategoryHousing" xml:space="preserve">
+    <value>Housing</value>
+  </data>
+  <data name="Org_CategoryGardening" xml:space="preserve">
+    <value>Gardening</value>
+  </data>
+  <data name="Org_CategoryMisc" xml:space="preserve">
+    <value>Misc</value>
+  </data>
+  <data name="Org_CategoryUnknown" xml:space="preserve">
+    <value>Unknown</value>
+  </data>
+  <data name="Org_PlayerInventory" xml:space="preserve">
+    <value>Player Inventory</value>
+  </data>
+  <data name="Org_Tab" xml:space="preserve">
+    <value>Tab {0}</value>
+  </data>
+  <data name="Org_NoModifyAccess" xml:space="preserve">
+    <value>No modify access on that tab.</value>
+  </data>
+  <data name="Org_SortItemTabsOnly" xml:space="preserve">
+    <value>Sort is only for item tabs.</value>
+  </data>
+  <data name="Org_NoMatch" xml:space="preserve">
+    <value>No items match the current filter.</value>
+  </data>
+  <data name="Org_SortSameTab" xml:space="preserve">
+    <value>Sort mode requires source and destination to be the same tab.</value>
+  </data>
+  <data name="Org_MoveSameTab" xml:space="preserve">
+    <value>Source and destination cannot be the same for Move operations.</value>
+  </data>
+  <data name="Org_NeedPlayerSlots" xml:space="preserve">
+    <value>Need {0} player slots, have {1}</value>
+  </data>
+  <data name="Org_NeedDestSlots" xml:space="preserve">
+    <value>Need {0} dest slots, have {1}</value>
+  </data>
+  <data name="Org_ChestClosed" xml:space="preserve">
+    <value>FC Chest closed unexpectedly.</value>
+  </data>
+  <data name="Org_VerifyFailed" xml:space="preserve">
+    <value>Verification failed: Item#{0}: expected {1}, found {2}</value>
+  </data>
+  <data name="Org_JobRunning" xml:space="preserve">
+    <value>A job is already running.</value>
+  </data>
+  <data name="Org_CheckInvalid" xml:space="preserve">
+    <value>Check invalid: {0}</value>
+  </data>
+  <data name="Workshop_Header" xml:space="preserve">
+    <value>Projects ({0}) | Materials: {1}, {2} missing</value>
+  </data>
+  <data name="Workshop_NoProjects" xml:space="preserve">
+    <value>No workshop projects.</value>
+  </data>
+  <data name="Workshop_UseSearch" xml:space="preserve">
+    <value>Use search below to add.</value>
+  </data>
+  <data name="Workshop_TotalMaterials" xml:space="preserve">
+    <value>Total Materials Needed ({0})</value>
+  </data>
+  <data name="Workshop_NoMaterials" xml:space="preserve">
+    <value>No materials needed.</value>
+  </data>
+  <data name="Workshop_HeaderMaterial" xml:space="preserve">
+    <value>Material</value>
+  </data>
+  <data name="Workshop_HeaderNeed" xml:space="preserve">
+    <value>Need</value>
+  </data>
+  <data name="Workshop_HeaderHave" xml:space="preserve">
+    <value>Have</value>
+  </data>
+  <data name="Workshop_HeaderDiff" xml:space="preserve">
+    <value>Diff</value>
+  </data>
+  <data name="Workshop_Withdraw" xml:space="preserve">
+    <value>Withdraw</value>
+  </data>
+  <data name="Workshop_WithdrawHelp" xml:space="preserve">
+    <value>Withdraw all materials for these projects</value>
+  </data>
+  <data name="Workshop_Clear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="Workshop_ClearHelp" xml:space="preserve">
+    <value>Clear the project list</value>
+  </data>
+  <data name="Workshop_WsQueue" xml:space="preserve">
+    <value>WS Queue</value>
+  </data>
+  <data name="Workshop_WsQueueHelp" xml:space="preserve">
+    <value>Queue projects in Workshoppa</value>
+  </data>
+  <data name="Workshop_WsClear" xml:space="preserve">
+    <value>WS Clear</value>
+  </data>
+  <data name="Workshop_WsClearHelp" xml:space="preserve">
+    <value>Clear Workshoppa's queue</value>
+  </data>
+  <data name="Workshop_SearchHint" xml:space="preserve">
+    <value>Search workshop projects...</value>
+  </data>
+  <data name="Workshop_NoProjectsFound" xml:space="preserve">
+    <value>No projects found</value>
+  </data>
+  <data name="Workshop_Refresh" xml:space="preserve">
+    <value>Refresh</value>
+  </data>
+  <data name="Workshop_RefreshHelp" xml:space="preserve">
+    <value>Refresh Chest Data</value>
+  </data>
+  <data name="Workshop_RefreshHelpClosed" xml:space="preserve">
+    <value>Refresh Chest Data
+Open the Company Chest to update.</value>
+  </data>
+  <data name="Workshop_Ready" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Workshop_MaxCraftable" xml:space="preserve">
+    <value>Max craftable</value>
+  </data>
+  <data name="Workshop_SavePresetHelp" xml:space="preserve">
+    <value>Save Current Projects as Preset</value>
+  </data>
+  <data name="Workshop_SavePresetTitle" xml:space="preserve">
+    <value>Save Workshop Preset</value>
+  </data>
+  <data name="Org_MergeItemTabsOnly" xml:space="preserve">
+    <value>Merge is only for item tabs.</value>
+  </data>
+  <data name="Chat_TabRange" xml:space="preserve">
+    <value>Tab must be 1-5.</value>
+  </data>
+  <data name="Chat_TabLocked" xml:space="preserve">
+    <value>Tab {0} not unlocked yet.</value>
+  </data>
+  <data name="Chat_TabNoWithdrawPermission" xml:space="preserve">
+    <value>Tab {0}: no withdraw permission.</value>
+  </data>
+  <data name="Chat_TabNoDepositPermission" xml:space="preserve">
+    <value>Tab {0}: no deposit permission.</value>
+  </data>
+  <data name="Chat_TabNoWithdrawAccess" xml:space="preserve">
+    <value>Tab {0}: no withdraw access.</value>
+  </data>
+  <data name="Chat_TabNotDepositable" xml:space="preserve">
+    <value>Tab {0}: not depositable (permission / unavailable).</value>
+  </data>
+  <data name="Chat_NothingToDeposit" xml:space="preserve">
+    <value>Nothing to deposit.</value>
+  </data>
+  <data name="Chat_NothingToWithdraw" xml:space="preserve">
+    <value>Nothing to withdraw.</value>
+  </data>
+  <data name="Chat_NothingToDepositTab" xml:space="preserve">
+    <value>Nothing to deposit to Tab {0}.</value>
+  </data>
+  <data name="Chat_NoItemsToDeposit" xml:space="preserve">
+    <value>No items to deposit.</value>
+  </data>
+  <data name="Chat_NoItemsToWithdraw" xml:space="preserve">
+    <value>No items to withdraw.</value>
+  </data>
+  <data name="Chat_NoItemsToDepositTab" xml:space="preserve">
+    <value>No items to deposit to Tab {0}.</value>
+  </data>
+  <data name="Chat_NoItemsToWithdrawTab" xml:space="preserve">
+    <value>No items to withdraw from Tab {0}.</value>
+  </data>
+  <data name="Chat_NoDuplicates" xml:space="preserve">
+    <value>No duplicates to deposit.</value>
+  </data>
+  <data name="Chat_NoMaterials" xml:space="preserve">
+    <value>No materials found to withdraw.</value>
+  </data>
+  <data name="Chat_NoRequestedItems" xml:space="preserve">
+    <value>No requested items to deposit.</value>
+  </data>
+  <data name="Chat_NoCustomToDeposit" xml:space="preserve">
+    <value>No custom items to deposit.</value>
+  </data>
+  <data name="Chat_NoCustomToWithdraw" xml:space="preserve">
+    <value>No custom items to withdraw.</value>
+  </data>
+  <data name="Chat_CustomDepositEmpty" xml:space="preserve">
+    <value>Custom deposit list is empty.</value>
+  </data>
+  <data name="Chat_CustomWithdrawEmpty" xml:space="preserve">
+    <value>Custom withdrawal list is empty.</value>
+  </data>
+  <data name="Chat_WorkshopEmpty" xml:space="preserve">
+    <value>Workshop list is empty.</value>
+  </data>
+  <data name="Chat_Stopped" xml:space="preserve">
+    <value>Stopped.</value>
+  </data>
+  <data name="Chat_StoppedChestClosed" xml:space="preserve">
+    <value>Stopped · FC chest closed.</value>
+  </data>
+  <data name="Chat_StoppedStuck" xml:space="preserve">
+    <value>Stopped · the game did not confirm the last chest move.</value>
+  </data>
+  <data name="Chat_StoppedRefusals" xml:space="preserve">
+    <value>Stopped {0} after {1} refusals (permission / full / stack cap).</value>
+  </data>
+  <data name="Chat_ChestTimeout" xml:space="preserve">
+    <value>FCCH: chest did not open in time, command cancelled.</value>
+  </data>
+  <data name="Chat_NoChestNearby" xml:space="preserve">
+    <value>Could not find 'Company Chest' nearby.</value>
+  </data>
+  <data name="Chat_IndexTimeout" xml:space="preserve">
+    <value>Indexing timed out, try again.</value>
+  </data>
+  <data name="Chat_FastMoveNoTab" xml:space="preserve">
+    <value>Fast Move: open a tab, or hold 1-5 to pick the tab.</value>
+  </data>
+  <data name="Chat_AddedToCustom" xml:space="preserve">
+    <value>Added {0} to Custom.</value>
+  </data>
+  <data name="Chat_AddedToIgnore" xml:space="preserve">
+    <value>Added {0} to Ignore.</value>
+  </data>
+  <data name="Chat_RemovedFromCustom" xml:space="preserve">
+    <value>Removed {0} from Custom.</value>
+  </data>
+  <data name="Chat_RemovedFromIgnore" xml:space="preserve">
+    <value>Removed {0} from Ignore.</value>
+  </data>
+  <data name="Chat_CrystalsOnly" xml:space="preserve">
+    <value>Tab 6: crystals only.</value>
+  </data>
+  <data name="Chat_NotCrystal" xml:space="preserve">
+    <value>Not a crystal.</value>
+  </data>
+  <data name="Chat_NoCrystalDeposit" xml:space="preserve">
+    <value>No deposit access on the crystal tab.</value>
+  </data>
+  <data name="Chat_NoCrystalWithdraw" xml:space="preserve">
+    <value>No withdraw access on the crystal tab.</value>
+  </data>
+  <data name="Chat_CrystalNothingToDeposit" xml:space="preserve">
+    <value>Nothing to deposit (at keep / none / full).</value>
+  </data>
+  <data name="Chat_CrystalNothingToWithdraw" xml:space="preserve">
+    <value>Nothing to withdraw (at 9999 / empty).</value>
+  </data>
+  <data name="Chat_SkippedDc" xml:space="preserve">
+    <value>Skipped dc (crystals).</value>
+  </data>
+  <data name="Chat_SkippedWc" xml:space="preserve">
+    <value>Skipped wc (crystals).</value>
+  </data>
+  <data name="Chat_SkippedGd" xml:space="preserve">
+    <value>Skipped gd (gil).</value>
+  </data>
+  <data name="Chat_SkippedGw" xml:space="preserve">
+    <value>Skipped gw (gil).</value>
+  </data>
+  <data name="Chat_OpenChestForGilDeposit" xml:space="preserve">
+    <value>Open the FC chest to deposit gil.</value>
+  </data>
+  <data name="Chat_OpenChestForGilWithdraw" xml:space="preserve">
+    <value>Open the FC chest to withdraw gil.</value>
+  </data>
+  <data name="Chat_NoGilToDeposit" xml:space="preserve">
+    <value>No gil to deposit (constraints).</value>
+  </data>
+  <data name="Chat_NoGilToWithdraw" xml:space="preserve">
+    <value>No gil to withdraw (constraints).</value>
+  </data>
+  <data name="Chat_GilDeposited" xml:space="preserve">
+    <value>Deposited {0:N0} gil.</value>
+  </data>
+  <data name="Chat_GilDepositedClamped" xml:space="preserve">
+    <value>Deposited {0:N0} gil (clamped from {1:N0}).</value>
+  </data>
+  <data name="Chat_GilWithdrew" xml:space="preserve">
+    <value>Withdrew {0:N0} gil.</value>
+  </data>
+  <data name="Chat_GilWithdrewClamped" xml:space="preserve">
+    <value>Withdrew {0:N0} gil (clamped from {1:N0}).</value>
+  </data>
+  <data name="Chat_GilTimeout" xml:space="preserve">
+    <value>Nothing moved · Gil transfer timed out.</value>
+  </data>
+  <data name="Chat_GdUsage" xml:space="preserve">
+    <value>Usage: /fcch gd &lt;amount&gt; · 15k, 5m, 50%, all</value>
+  </data>
+  <data name="Chat_GwUsage" xml:space="preserve">
+    <value>Usage: /fcch gw &lt;amount&gt; · 15k, 5m, 50%, all</value>
+  </data>
+  <data name="Chat_GilAmountRequired" xml:space="preserve">
+    <value>Amount is required.</value>
+  </data>
+  <data name="Chat_GilAtAlwaysKeep" xml:space="preserve">
+    <value>Your Gil ({0:N0}) is at or below 'Always Keep' ({1:N0}).</value>
+  </data>
+  <data name="Chat_GilInvalidFormat" xml:space="preserve">
+    <value>Invalid format. Use: 15000, 15k, 15.1k, 15m, 50%, or 'all'.</value>
+  </data>
+  <data name="Chat_GilParseFailed" xml:space="preserve">
+    <value>Could not parse numeric value.</value>
+  </data>
+  <data name="Chat_GilPercentRange" xml:space="preserve">
+    <value>Percentage must be between 1 and 100.</value>
+  </data>
+  <data name="Chat_GilPercentRoundsToZero" xml:space="preserve">
+    <value>{0:N0}% of {1:N0} Gil rounds down to nothing.</value>
+  </data>
+  <data name="Chat_GilNotWhole" xml:space="preserve">
+    <value>Result {0:N2} is not a whole number. For exact amounts like {1:N0}, use the specific value.</value>
+  </data>
+  <data name="Chat_GilAmountRange" xml:space="preserve">
+    <value>Amount must be between 1 and {0:N0}.</value>
+  </data>
+  <data name="Chat_TabSorted" xml:space="preserve">
+    <value>Tab already sorted.</value>
+  </data>
+  <data name="Chat_SortAborted" xml:space="preserve">
+    <value>Aborted · Sort needs {0} moves (cap {1}).</value>
+  </data>
+  <data name="Chat_SortIncomplete" xml:space="preserve">
+    <value>Couldn't fully sort (contention or permissions).</value>
+  </data>
+  <data name="Chat_Sorted" xml:space="preserve">
+    <value>Sorted {0} · {1} moves.</value>
+  </data>
+  <data name="Chat_StacksMerged" xml:space="preserve">
+    <value>Stacks already merged.</value>
+  </data>
+  <data name="Chat_MergeAborted" xml:space="preserve">
+    <value>Aborted · Merge needs {0} moves (cap {1}).</value>
+  </data>
+  <data name="Chat_MergeIncomplete" xml:space="preserve">
+    <value>Couldn't fully merge (contention or permissions).</value>
+  </data>
+  <data name="Chat_Merged" xml:space="preserve">
+    <value>Merged {0} · {1} moves.</value>
+  </data>
+  <data name="Chat_OrgMoved" xml:space="preserve">
+    <value>Moved {0} items to {1}.</value>
+  </data>
+  <data name="Chat_OrgCompleted" xml:space="preserve">
+    <value>Organizer job completed.</value>
+  </data>
+  <data name="Move_NothingMoved" xml:space="preserve">
+    <value>Nothing moved</value>
+  </data>
+  <data name="Move_Moved" xml:space="preserve">
+    <value>Moved {0}/{1}</value>
+  </data>
+  <data name="Move_Refused" xml:space="preserve">
+    <value>{0} refused</value>
+  </data>
+  <data name="Move_Blocked" xml:space="preserve">
+    <value>{0} skipped (blocked)</value>
+  </data>
+  <data name="Move_NotMoved" xml:space="preserve">
+    <value>{0} not moved</value>
+  </data>
+  <data name="Move_DidNotFit" xml:space="preserve">
+    <value>{0} didn't fit ({1})</value>
+  </data>
+  <data name="Move_StacksFull" xml:space="preserve">
+    <value>stacks full</value>
+  </data>
+  <data name="Move_InventoryFull" xml:space="preserve">
+    <value>inventory full</value>
+  </data>
+  <data name="Move_NamesTwo" xml:space="preserve">
+    <value>{0} &amp; {1}</value>
+  </data>
+  <data name="Move_NamesMore" xml:space="preserve">
+    <value>{0}, {1} +{2}</value>
+  </data>
+  <data name="Move_Separator" xml:space="preserve">
+    <value> · </value>
+  </data>
+  <data name="Move_End" xml:space="preserve">
+    <value>.</value>
+  </data>
+  <data name="Import_EmptyClipboard" xml:space="preserve">
+    <value>Clipboard is empty.</value>
+  </data>
+  <data name="Import_WrongTab" xml:space="preserve">
+    <value>Clipboard contains data for a different tab (not {0}).</value>
+  </data>
+  <data name="Import_InvalidFormat" xml:space="preserve">
+    <value>Clipboard does not contain valid FCCH export data.</value>
+  </data>
+  <data name="Import_ParseError" xml:space="preserve">
+    <value>Failed to parse export data. It may be corrupted.</value>
+  </data>
+  <data name="Import_MalformedTeamcraft" xml:space="preserve">
+    <value>Clipboard looks like a Teamcraft list but could not be read.</value>
+  </data>
+  <data name="Import_TeamcraftUrl" xml:space="preserve">
+    <value>Paste the Teamcraft text list, not the URL.</value>
+  </data>
+  <data name="Import_EmptyArtisan" xml:space="preserve">
+    <value>Clipboard is an Artisan list but holds no craftable item.</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Unknown error.</value>
+  </data>
+  <data name="Chat_CategoryAlreadyInList" xml:space="preserve">
+    <value>All {0:N0} from {1} already in list.</value>
+  </data>
+  <data name="Chat_CategoryAddedDupes" xml:space="preserve">
+    <value>Added +{0:N0} from {1} ({2:N0} dupes).</value>
+  </data>
+  <data name="Chat_CategoryAdded" xml:space="preserve">
+    <value>Added +{0:N0} from {1}.</value>
+  </data>
+  <data name="Chat_CategoryAlreadyIgnored" xml:space="preserve">
+    <value>All {0:N0} from {1} already ignored.</value>
+  </data>
+  <data name="Chat_CategoryIgnoringDupes" xml:space="preserve">
+    <value>Ignoring +{0:N0} from {1} ({2:N0} dupes).</value>
+  </data>
+  <data name="Chat_CategoryIgnoring" xml:space="preserve">
+    <value>Ignoring +{0:N0} from {1}.</value>
+  </data>
+  <data name="Chat_CustomCopied" xml:space="preserve">
+    <value>Copied Custom list to clipboard.</value>
+  </data>
+  <data name="Chat_CustomExportFailed" xml:space="preserve">
+    <value>Failed to export Custom list.</value>
+  </data>
+  <data name="Chat_ImportNothing" xml:space="preserve">
+    <value>Nothing to import. Every item was skipped.</value>
+  </data>
+  <data name="Chat_Imported" xml:space="preserve">
+    <value>Imported {0:N0}</value>
+  </data>
+  <data name="Chat_ImportSkipped" xml:space="preserve">
+    <value>{0:N0} skipped (not chest-storable)</value>
+  </data>
+  <data name="Chat_ImportNotFound" xml:space="preserve">
+    <value>not found: {0}</value>
+  </data>
+  <data name="Chat_NamesTwo" xml:space="preserve">
+    <value>{0} and {1}</value>
+  </data>
+  <data name="Chat_NamesThree" xml:space="preserve">
+    <value>{0}, {1} and {2}</value>
+  </data>
+  <data name="Chat_NamesMore" xml:space="preserve">
+    <value>{0}, {1} and {2:N0} more</value>
+  </data>
+  <data name="Chat_IgnoreCopied" xml:space="preserve">
+    <value>Copied Ignore list to clipboard.</value>
+  </data>
+  <data name="Chat_IgnoreExportFailed" xml:space="preserve">
+    <value>Failed to export Ignore list.</value>
+  </data>
+  <data name="Chat_IgnoreImported" xml:space="preserve">
+    <value>Imported {0} items to Ignore list.</value>
+  </data>
+  <data name="Chat_IgnoreImportSkipped" xml:space="preserve">
+    <value>Skipped {0} that cannot be stored in an FC chest.</value>
+  </data>
+  <data name="Chat_WsQueued" xml:space="preserve">
+    <value>Queued {0} projects to Workshoppa.</value>
+  </data>
+  <data name="Chat_WsQueueFailed" xml:space="preserve">
+    <value>Couldn't queue, is Workshoppa busy?</value>
+  </data>
+  <data name="Chat_WsCleared" xml:space="preserve">
+    <value>Workshoppa queue cleared.</value>
+  </data>
+  <data name="Chat_WsClearFailed" xml:space="preserve">
+    <value>Couldn't clear, is Workshoppa busy?</value>
+  </data>
+  <data name="Chat_WorkshopCopied" xml:space="preserve">
+    <value>Copied {0} workshop projects to clipboard.</value>
+  </data>
+  <data name="Chat_WorkshopExportFailed" xml:space="preserve">
+    <value>Failed to export Workshop projects.</value>
+  </data>
+  <data name="Chat_WorkshopImported" xml:space="preserve">
+    <value>Imported {0} workshop projects.</value>
+  </data>
+  <data name="Command_Help" xml:space="preserve">
+    <value>Opens settings.
+- Deposit: da (All) | da1-da5 (Tabs) | ds (Custom) | dd (Dupes) | dc (Crystals)
+- Withdraw: wa (All) | wa1-wa5 (Tabs) | ws (Custom) | wp (Workshop) | wc (Crystals)
+- Gil: gd (Deposit) | gw (Withdraw) - e.g. 5k, 1m, 50%, all</value>
+  </data>
+  <data name="Command_Unknown" xml:space="preserve">
+    <value>Unknown command: {0}. Try /fcch help.</value>
+  </data>
+  <data name="General_GlyphNote" xml:space="preserve">
+    <value>Dalamud's font is missing these characters. Set Dalamud's language to {0} in /xlsettings, then Save.</value>
+  </data>
+</root>

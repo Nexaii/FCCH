@@ -4,6 +4,7 @@ using System.Linq;
 using FFXIVClientStructs.FFXIV.Client.Game;
 using Lumina.Excel.Sheets;
 using FCCH.Common;
+using FCCH.Localization;
 using FCCH.GameData;
 using FCCH.Models;
 using FCCH.Diagnostics;
@@ -76,7 +77,7 @@ namespace FCCH.Managers
             if (!depositable.Contains(targetTab))
             {
                 int tabNum = ((int)targetTab - (int)InventoryType.FreeCompanyPage1) + 1;
-                Chat.Warn($"Tab {tabNum}: not depositable (permission / unavailable).");
+                Chat.Warn(Loc.GameFormat(nameof(Strings.Chat_TabNotDepositable), tabNum));
                 return new List<MoveOperation>();
             }
             return CalculateDepositMovesCore(chestManager, config, playerInvTypes, new List<InventoryType> { targetTab }, sourceSlot: sourceSlot);

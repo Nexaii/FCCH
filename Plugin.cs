@@ -7,6 +7,7 @@ using System.IO;
 using FCCH.Common;
 using FCCH.Diagnostics;
 using FCCH.IPC;
+using FCCH.Localization;
 using FCCH.Managers;
 using FCCH.UI;
 using FCCH.GameData;
@@ -49,7 +50,8 @@ namespace FCCH
         private IPCProvider IPC { get; init; }
 
         public static Configuration Configuration { get; private set; } = null!;
-        private const string CommandHelpMessage = "Opens settings.\n- Deposit: da (All) | da1-da5 (Tabs) | ds (Custom) | dd (Dupes) | dc (Crystals)\n- Withdraw: wa (All) | wa1-wa5 (Tabs) | ws (Custom) | wp (Workshop) | wc (Crystals)\n- Gil: gd (Deposit) | gw (Withdraw) - e.g. 5k, 1m, 50%, all";
+        private readonly CommandInfo _command;
+        private int _commandHelpVersion;
 
         public Plugin()
         {
@@ -63,6 +65,8 @@ namespace FCCH
                 () => Configuration.LogToFile,
                 () => Configuration.LogFilePath,
                 Path.Combine(PluginInterface.ConfigDirectory.FullName, "FCCH.log"));
+            Loc.Apply();
+            PluginInterface.LanguageChanged += OnLanguageChanged;
             FCCH.Common.Chat.Init("FCCH", Chat, () => Configuration.QuietMode);
             if (Configuration.GilMode == GilDepositMode.Disabled)
             {
@@ -103,10 +107,9 @@ namespace FCCH
             WindowSystem.AddWindow(InfoWindow);
             WindowSystem.AddWindow(SettingsWindow);
             
-            CommandManager.AddHandler("/fcch", new CommandInfo(OnCommand)
-            {
-                HelpMessage = CommandHelpMessage
-            });
+            _command = new CommandInfo(OnCommand) { HelpMessage = Loc.GameText(nameof(Strings.Command_Help)) };
+            _commandHelpVersion = Loc.Version;
+            CommandManager.AddHandler("/fcch", _command);
 
             PluginInterface.UiBuilder.Draw += DrawUI;
             PluginInterface.UiBuilder.OpenConfigUi += DrawConfig;
@@ -138,6 +141,11 @@ namespace FCCH
         private unsafe void OnUpdate(IFramework framework)
         {
             Log.Tick();
+            if (_commandHelpVersion != Loc.Version)
+            {
+                _command.HelpMessage = Loc.GameText(nameof(Strings.Command_Help));
+                _commandHelpVersion = Loc.Version;
+            }
             OrgService.UpdateSortWatch();
             OrgService.UpdateMergeWatch();
             OverlayManager.Update();
@@ -216,7 +224,7 @@ namespace FCCH
                     ChestHelper.ProcessCommand(() => ChestHelper.WithdrawWorkshopItems());
                     break;
                 case "help":
-                    FCCH.Common.Chat.Reply(CommandHelpMessage);
+                    FCCH.Common.Chat.Reply(Loc.GameText(nameof(Strings.Command_Help)));
                     break;
 
 #if DEBUG
@@ -257,6 +265,13 @@ namespace FCCH
                 case "simchat":
                     Managers.ChatSim.Run(ChestHelper.MoveManager);
                     break;
+                case "dropnext":
+                {
+                    var drops = parts.Length > 1 && int.TryParse(parts[1], out var n) && n >= 1 ? n : 1;
+                    ChestHelper.MoveManager.DropNextSends = drops;
+                    FCCH.Common.Chat.Reply(drops == 1 ? "Dropping the next chest move." : $"Dropping the next {drops} chest moves.");
+                    break;
+                }
                 case "gildebug":
                     GilManager.EnableDebugMode();
                     break;
@@ -277,12 +292,15 @@ namespace FCCH
                     Common.PerfCounter.Enabled = !Common.PerfCounter.Enabled;
                     FCCH.Common.Chat.Reply($"Perf counters: {(Common.PerfCounter.Enabled ? "ON" : "OFF")}");
                     break;
+                case "glossary":
+                    FCCH.Common.Chat.Reply(Glossary.Write());
+                    break;
                 case "whatsnew":
                     InfoWindow.OpenTo(InfoTab.Changelog);
                     break;
 #endif
                 default:
-                    FCCH.Common.Chat.Reply($"Unknown command: {subCommand}. Try /fcch help.");
+                    FCCH.Common.Chat.Reply(Loc.GameFormat(nameof(Strings.Command_Unknown), subCommand));
                     break;
             }
         }
@@ -302,8 +320,11 @@ namespace FCCH
             ChestHelper.IsSettingsVisible = true;
         }
 
+        private static void OnLanguageChanged(string langCode) => Loc.Apply();
+
         public void Dispose()
         {
+            PluginInterface.LanguageChanged -= OnLanguageChanged;
             CommandManager.RemoveHandler("/fcch");
             PluginInterface.UiBuilder.Draw -= DrawUI;
             PluginInterface.UiBuilder.OpenConfigUi -= DrawConfig;

@@ -7,6 +7,7 @@ using Dalamud.Bindings.ImGui;
 using Dalamud.Interface.Colors;
 using FCCH.Managers;
 using FCCH;
+using FCCH.Localization;
 
 namespace FCCH.UI
 {
@@ -16,7 +17,6 @@ namespace FCCH.UI
         private readonly global::FCCH.Managers.CrystalManager _manager;
         private readonly ChestHelper _helper;
 
-        private static readonly string[] ElementNames = { "Fire", "Ice", "Wind", "Earth", "Lightning", "Water" };
         private static readonly string[] ElementIcons = { "\uE0C6", "\uE0C7", "\uE0C9", "\uE0C8", "\uE0CA", "\uE0CB" };
 
         private static readonly uint[][] RowIds = {
@@ -42,18 +42,26 @@ namespace FCCH.UI
 
             if (ImGui.BeginChild("CrystalGlobalBox", new Vector2(0, 0), true))
             {
+                float inner = ImGui.GetContentRegionAvail().X - style.WindowPadding.X * 2;
+                float withdrawalsX = Math.Max(220, style.WindowPadding.X + TextFit.Checkbox(Strings.Crystals_IncludeInDeposits) + style.ItemSpacing.X);
+                bool withdrawalsWrap = withdrawalsX + TextFit.Checkbox(Strings.Crystals_IncludeInWithdrawals) > style.WindowPadding.X + inner;
+                float keepRowWidth = ImGui.CalcTextSize(Strings.Crystals_GlobalKeep).X + 170 + ImGui.CalcTextSize("(0-9999)").X
+                    + TextFit.Button(Strings.Crystals_ResetToGlobal, 0) + style.ItemSpacing.X * 3;
+                bool resetWrap = keepRowWidth > inner;
+                int rows = 2 + (withdrawalsWrap ? 1 : 0) + (resetWrap ? 1 : 0);
+
                 ImGui.PushStyleColor(ImGuiCol.ChildBg, new Vector4(0.15f, 0.15f, 0.15f, 0.5f));
-                if (ImGui.BeginChild("GlobalSettings", new Vector2(0, 70), true))
+                if (ImGui.BeginChild("GlobalSettings", new Vector2(0, rows * ImGui.GetFrameHeightWithSpacing() + style.WindowPadding.Y * 2), true))
                 {
                     bool dep = config.IncludeInDepositAll;
-                    if (ImGui.Checkbox("Include in Deposits", ref dep))
+                    if (ImGui.Checkbox($"{Strings.Crystals_IncludeInDeposits}##includeDeposits", ref dep))
                     {
                         config.IncludeInDepositAll = dep;
                         _configuration.Save();
                     }
-                    ImGui.SameLine(220);
+                    if (!withdrawalsWrap) ImGui.SameLine(withdrawalsX);
                     bool wit = config.IncludeInWithdrawAll;
-                    if (ImGui.Checkbox("Include in Withdrawals", ref wit))
+                    if (ImGui.Checkbox($"{Strings.Crystals_IncludeInWithdrawals}##includeWithdrawals", ref wit))
                     {
                         config.IncludeInWithdrawAll = wit;
                         _configuration.Save();
@@ -62,7 +70,7 @@ namespace FCCH.UI
                     ImGui.Spacing();
 
                     ImGui.AlignTextToFramePadding();
-                    ImGui.Text("Global Keep Amount:");
+                    ImGui.TextUnformatted(Strings.Crystals_GlobalKeep);
                     ImGui.SameLine();
                     int keep = config.GlobalKeepAmount;
                     ImGui.SetNextItemWidth(170);
@@ -73,15 +81,15 @@ namespace FCCH.UI
                     }
                     ImGui.SameLine();
                     ImGui.TextDisabled("(0-9999)");
-                    ImGui.SameLine();
+                    if (!resetWrap) ImGui.SameLine();
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-                    if (ImGui.Button("Reset to Global"))
+                    if (ImGui.Button($"{Strings.Crystals_ResetToGlobal}##resetToGlobal"))
                     {
                         config.CustomKeepAmounts.Clear();
                         _configuration.Save();
                     }
                     ImGui.PopStyleColor();
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip("Reset all crystals to Global Keep Amount");
+                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Crystals_ResetToGlobalHelp);
                 }
                 ImGui.EndChild();
                 ImGui.PopStyleColor();
@@ -90,7 +98,7 @@ namespace FCCH.UI
 
                 if (ImGui.BeginTable("CrystalTable", 4, ImGuiTableFlags.RowBg | ImGuiTableFlags.NoBordersInBody))
                 {
-                    ImGui.TableSetupColumn("Element", ImGuiTableColumnFlags.WidthFixed, 90);
+                    ImGui.TableSetupColumn("Element", ImGuiTableColumnFlags.WidthFixed, ElementColumnWidth());
                     ImGui.TableSetupColumn("Shards", ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn("Crystals", ImGuiTableColumnFlags.WidthStretch);
                     ImGui.TableSetupColumn("Clusters", ImGuiTableColumnFlags.WidthStretch);
@@ -100,16 +108,16 @@ namespace FCCH.UI
 
                     ImGui.PushStyleColor(ImGuiCol.Button, style.Colors[(int)ImGuiCol.FrameBg]);
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-                    if (ImGui.Button("ALL", new Vector2(-1, 0))) ToggleAll();
+                    if (ImGui.Button($"{Strings.Crystals_All}##all", new Vector2(-1, 0))) ToggleAll();
 
                     ImGui.TableNextColumn();
-                    if (ImGui.Button("Shards", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.ShardIds);
+                    if (ImGui.Button($"{Strings.Crystals_Shards}##shards", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.ShardIds);
 
                     ImGui.TableNextColumn();
-                    if (ImGui.Button("Crystals", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.CrystalIds);
+                    if (ImGui.Button($"{Strings.Crystals_Crystals}##crystals", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.CrystalIds);
 
                     ImGui.TableNextColumn();
-                    if (ImGui.Button("Clusters", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.ClusterIds);
+                    if (ImGui.Button($"{Strings.Crystals_Clusters}##clusters", new Vector2(-1, 0))) ToggleCol(global::FCCH.Managers.CrystalManager.ClusterIds);
                     ImGui.PopStyleColor(2);
 
                     for (int r = 0; r < 6; r++)
@@ -119,7 +127,7 @@ namespace FCCH.UI
 
                         ImGui.PushStyleColor(ImGuiCol.Button, style.Colors[(int)ImGuiCol.FrameBg]);
                         ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-                        if (ImGui.Button($"{ElementNames[r]}", new Vector2(-1, 0))) ToggleRow(RowIds[r]);
+                        if (ImGui.Button($"{ElementName(r)}##element{r}", new Vector2(-1, 0))) ToggleRow(RowIds[r]);
                         ImGui.PopStyleColor(2);
 
                         ImGui.TableNextColumn(); DrawCell(RowIds[r][0]);
@@ -131,18 +139,25 @@ namespace FCCH.UI
 
                 ImGui.Spacing();
 
-                string legendText = "Left-click: toggle  |  Right-click: set keep (= global clears)  |  * = override";
+                string legendText = Strings.Crystals_Legend;
                 ImGui.PushStyleColor(ImGuiCol.Text, ImGuiColors.DalamudGrey);
                 float legendWidth = ImGui.CalcTextSize(legendText).X;
-                ImGui.SetCursorPosX((ImGui.GetContentRegionAvail().X - legendWidth) * 0.5f);
-                ImGui.Text(legendText);
+                if (legendWidth <= ImGui.GetContentRegionAvail().X)
+                {
+                    ImGui.SetCursorPosX((ImGui.GetContentRegionAvail().X - legendWidth) * 0.5f);
+                    ImGui.TextUnformatted(legendText);
+                }
+                else
+                {
+                    ImGui.TextWrapped(legendText);
+                }
                 ImGui.PopStyleColor();
 
                 ImGui.Spacing();
                 ImGui.Separator();
                 ImGui.Spacing();
 
-                float btnWidth = 140;
+                float btnWidth = TextFit.Button(Strings.Crystals_Withdraw, TextFit.Button(Strings.Crystals_Deposit, 140));
                 float spacing = style.ItemSpacing.X;
                 float totalGroupWidth = (btnWidth * 2) + spacing;
                 float cursorX = (ImGui.GetContentRegionAvail().X - totalGroupWidth) * 0.5f;
@@ -152,15 +167,33 @@ namespace FCCH.UI
                 if (!gate.CanRun) ImGui.BeginDisabled();
 
                 ImGui.PushStyleColor(ImGuiCol.ButtonHovered, style.Colors[(int)ImGuiCol.TabHovered]);
-                if (ImGui.Button("Deposit Crystals", new Vector2(btnWidth, 0))) _helper.TryStartUserAction(() => _manager.Deposit(true));
+                if (ImGui.Button($"{Strings.Crystals_Deposit}##depositCrystals", new Vector2(btnWidth, 0))) _helper.TryStartUserAction(() => _manager.Deposit(true));
                 ImGui.SameLine();
-                if (ImGui.Button("Withdraw Crystals", new Vector2(btnWidth, 0))) _helper.TryStartUserAction(() => _manager.Withdraw(true));
+                if (ImGui.Button($"{Strings.Crystals_Withdraw}##withdrawCrystals", new Vector2(btnWidth, 0))) _helper.TryStartUserAction(() => _manager.Withdraw(true));
                 ImGui.PopStyleColor();
                 if (!gate.CanRun) ImGui.EndDisabled();
                 if (!gate.CanRun && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(gate.Reason);
 
             }
             ImGui.EndChild();
+        }
+
+        private static string ElementName(int row) => row switch
+        {
+            0 => Strings.Crystals_Fire,
+            1 => Strings.Crystals_Ice,
+            2 => Strings.Crystals_Wind,
+            3 => Strings.Crystals_Earth,
+            4 => Strings.Crystals_Lightning,
+            _ => Strings.Crystals_Water,
+        };
+
+        private static float ElementColumnWidth()
+        {
+            float widest = 0;
+            for (int r = 0; r < 6; r++)
+                widest = Math.Max(widest, ImGui.CalcTextSize(ElementName(r)).X);
+            return Math.Max(90, widest + ImGui.GetStyle().FramePadding.X * 2);
         }
 
         private uint _editingCell;

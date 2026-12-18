@@ -6,6 +6,7 @@ using Lumina.Excel.Sheets;
 using FCCH.Common;
 using FCCH.Models;
 using FCCH.Diagnostics;
+using FCCH.Localization;
 
 namespace FCCH.Managers.Organizer
 {
@@ -29,13 +30,13 @@ namespace FCCH.Managers.Organizer
 
             if (request.Mode == OrgOperationMode.Sort && request.SourceTab != request.DestTab)
             {
-                result.StatusMessage = "Sort mode requires source and destination to be the same tab.";
+                result.StatusMessage = Strings.Org_SortSameTab;
                 return result;
             }
 
             if (request.SourceTab == request.DestTab && request.Mode != OrgOperationMode.Sort)
             {
-                result.StatusMessage = "Source and destination cannot be the same for Move operations.";
+                result.StatusMessage = Strings.Org_MoveSameTab;
                 return result;
             }
 
@@ -50,7 +51,7 @@ namespace FCCH.Managers.Organizer
 
             if (sourceItems.Count == 0)
             {
-                result.StatusMessage = "No items match the current filter.";
+                result.StatusMessage = Strings.Org_NoMatch;
                 return result;
             }
 
@@ -166,9 +167,9 @@ namespace FCCH.Managers.Organizer
             {
                 var issues = new List<string>();
                 if (!result.PlayerBufferOK)
-                    issues.Add($"Need {result.StackCount} player slots, have {result.PlayerFreeSlots}");
+                    issues.Add(Loc.Format(nameof(Strings.Org_NeedPlayerSlots), result.StackCount, result.PlayerFreeSlots));
                 if (!result.DestCapacityOK)
-                    issues.Add($"Need {result.NetSlotsNeeded} dest slots, have {result.DestFreeSlots}");
+                    issues.Add(Loc.Format(nameof(Strings.Org_NeedDestSlots), result.NetSlotsNeeded, result.DestFreeSlots));
                 result.StatusMessage = string.Join("; ", issues);
             }
 
