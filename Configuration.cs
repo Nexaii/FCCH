@@ -3,7 +3,7 @@ using Dalamud.Game.ClientState.Keys;
 using Dalamud.Plugin;
 using System;
 using System.Collections.Generic;
-using System.Linq;
+using Newtonsoft.Json;
 
 namespace FCCH
 {
@@ -66,6 +66,7 @@ namespace FCCH
         public float ToolbarPosX { get; set; } = -1f;
         public float ToolbarPosY { get; set; } = -1f;
         public bool ToolbarSnapToGrid { get; set; } = false;
+        [JsonProperty(ObjectCreationHandling = ObjectCreationHandling.Replace)]
         public List<ToolbarButtonConfig> ToolbarButtons { get; set; } = CreateDefaultToolbarButtons();
 
         public bool LogToFile { get; set; } = false;
@@ -86,7 +87,15 @@ namespace FCCH
         public uint GilAlwaysKeep { get; set; } = 0;
         public uint GilMinimumDeposit { get; set; } = 0;
         public bool GilDepositOnChestOpen { get; set; } = false;
-        
+
+        public bool ManualDepositEnabled { get; set; } = false;
+        public bool ManualDepositSkipConfirm { get; set; } = false;
+        public GilDepositMode ManualDepositMode { get; set; } = GilDepositMode.Custom;
+        public int ManualDepositPercentage { get; set; } = 25;
+        public uint ManualDepositFixedAmount { get; set; } = 0;
+        public int ManualDepositLastPercent { get; set; } = 0;
+        public string ManualDepositLastInput { get; set; } = "";
+
         public CrystalConfig CrystalConfig { get; set; } = new();
 
 
@@ -111,34 +120,53 @@ namespace FCCH
             this.PluginInterface!.SavePluginConfig(this);
         }
 
+        private static readonly ToolbarButtonId[] DefaultToolbarOrder =
+        [
+            ToolbarButtonId.Settings, ToolbarButtonId.Deposit, ToolbarButtonId.DepositCustom,
+            ToolbarButtonId.DepositDuplicates, ToolbarButtonId.Crystals, ToolbarButtonId.DepositGil,
+            ToolbarButtonId.Withdraw, ToolbarButtonId.WithdrawCustom, ToolbarButtonId.WithdrawWorkshop,
+            ToolbarButtonId.Sort,
+        ];
+
         public bool EnsureToolbarButtons()
         {
-            var defaults = CreateDefaultToolbarButtons();
-            var validIds = new HashSet<ToolbarButtonId>(defaults.Select(x => x.Id));
-            var seen = new HashSet<ToolbarButtonId>();
-            var normalized = new List<ToolbarButtonConfig>();
             ToolbarButtons ??= new List<ToolbarButtonConfig>();
+            if (ToolbarButtonsMatchDefaults()) return false;
 
+            var normalized = new List<ToolbarButtonConfig>(DefaultToolbarOrder.Length);
             foreach (var button in ToolbarButtons)
             {
-                if (!validIds.Contains(button.Id)) continue;
-                if (!seen.Add(button.Id)) continue;
+                if (Array.IndexOf(DefaultToolbarOrder, button.Id) < 0) continue;
+                if (normalized.Exists(b => b.Id == button.Id)) continue;
                 normalized.Add(button);
             }
 
-            foreach (var button in defaults)
+            for (var i = 0; i < DefaultToolbarOrder.Length; i++)
             {
-                if (seen.Add(button.Id))
-                    normalized.Add(button);
+                var id = DefaultToolbarOrder[i];
+                if (normalized.Exists(b => b.Id == id)) continue;
+                var neighbor = i == 0 ? -1 : normalized.FindIndex(b => b.Id == DefaultToolbarOrder[i - 1]);
+                var at = i == 0 ? 0 : neighbor < 0 ? normalized.Count : neighbor + 1;
+                normalized.Insert(at, new ToolbarButtonConfig { Id = id, IsVisible = true });
             }
 
-            var changed = normalized.Count != ToolbarButtons.Count
-                || normalized.Where((button, index) => button.Id != ToolbarButtons[index].Id || button.IsVisible != ToolbarButtons[index].IsVisible).Any();
+            ToolbarButtons = normalized;
+            return true;
+        }
 
-            if (changed)
-                ToolbarButtons = normalized;
-
-            return changed;
+        private bool ToolbarButtonsMatchDefaults()
+        {
+            if (ToolbarButtons.Count != DefaultToolbarOrder.Length) return false;
+            foreach (var id in DefaultToolbarOrder)
+            {
+                var count = 0;
+                foreach (var button in ToolbarButtons)
+                {
+                    if (button.Id == id) count++;
+                }
+                if (count != 1) return false;
+            }
+            return true;
         }
 
         public void ResetToolbarButtons()
@@ -148,18 +176,10 @@ namespace FCCH
 
         public static List<ToolbarButtonConfig> CreateDefaultToolbarButtons()
         {
-            return new List<ToolbarButtonConfig>
-            {
-                new() { Id = ToolbarButtonId.Settings, IsVisible = true },
-                new() { Id = ToolbarButtonId.Deposit, IsVisible = true },
-                new() { Id = ToolbarButtonId.DepositCustom, IsVisible = true },
-                new() { Id = ToolbarButtonId.DepositDuplicates, IsVisible = true },
-                new() { Id = ToolbarButtonId.Crystals, IsVisible = true },
-                new() { Id = ToolbarButtonId.Withdraw, IsVisible = true },
-                new() { Id = ToolbarButtonId.WithdrawCustom, IsVisible = true },
-                new() { Id = ToolbarButtonId.WithdrawWorkshop, IsVisible = true },
-                new() { Id = ToolbarButtonId.Sort, IsVisible = true },
-            };
+            var buttons = new List<ToolbarButtonConfig>(DefaultToolbarOrder.Length);
+            foreach (var id in DefaultToolbarOrder)
+                buttons.Add(new ToolbarButtonConfig { Id = id, IsVisible = true });
+            return buttons;
         }
     }
 
@@ -179,7 +199,8 @@ namespace FCCH
         Withdraw = 5,
         WithdrawCustom = 6,
         WithdrawWorkshop = 7,
-        Sort = 8
+        Sort = 8,
+        DepositGil = 9
     }
 
     public class WithdrawItem
@@ -242,7 +263,8 @@ namespace FCCH
     {
         Disabled = 0,
         Percentage = 1,
-        FixedAmount = 2
+        FixedAmount = 2,
+        Custom = 3
     }
 
     public class CrystalConfig

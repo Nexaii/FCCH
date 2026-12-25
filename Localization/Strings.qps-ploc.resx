@@ -131,13 +131,28 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
     <value>[Gîl ··]</value>
   </data>
   <data name="General_GilDepositOnChestOpen" xml:space="preserve">
-    <value>[Dépôßît ôn çhéßt ôpén ········]</value>
+    <value>[Âütô Dépôßît ·····]</value>
   </data>
   <data name="General_GilDepositOnChestOpenHelp" xml:space="preserve">
-    <value>[Môvéß gîl wîth nô ôthér âçtîôn frôm ÿôü. ················]</value>
+    <value>[Dépôßîtß gîl éâçh tîmé ÿôü ôpén thé çômpânÿ çhéßt, wîth nô ôthér âçtîôn frôm ÿôü. ································]</value>
+  </data>
+  <data name="General_ManualDeposit" xml:space="preserve">
+    <value>[Gîl Büttôn ····]</value>
+  </data>
+  <data name="General_ManualDepositHelp" xml:space="preserve">
+    <value>[Âddß â Gîl büttôn tô thé çhéßt tôôlbâr, âftér Çrÿßtâlß. Léft çlîçk dépôßîtß âß ßét bélôw; rîght çlîçk ôpénß â bôx tô wîthdrâw. ··················································]</value>
+  </data>
+  <data name="General_ManualDepositAmountHelp" xml:space="preserve">
+    <value>[Çüßtôm ôpénß â bôx ôn éâçh léft çlîçk: tÿpé ân âmôünt, ôr pîçk 100%, 50% ôr 25%. Pérçéntâgé ând Fîxéd Âmôünt dépôßît thé ßâmé âmôünt ôn évérÿ léft çlîçk. ·····························································]</value>
+  </data>
+  <data name="General_ManualDepositSkipConfirm" xml:space="preserve">
+    <value>[Skîp Çônfîrm ·····]</value>
+  </data>
+  <data name="General_ManualDepositSkipConfirmHelp" xml:space="preserve">
+    <value>[Dépôßîtß ôn â léft çlîçk wîth nô Çônfîrm Dépôßît wîndôw. "Dôn't ßhôw thîß âgâîn" în thât wîndôw tîçkß thîß; üntîçk ît tô gét thé wîndôw bâçk. ························································]</value>
   </data>
   <data name="General_GilAmount" xml:space="preserve">
-    <value>[Âmôünt ··]</value>
+    <value>[Tÿpé ··]</value>
   </data>
   <data name="General_GilModePercentage" xml:space="preserve">
     <value>[Pérçéntâgé ····]</value>
@@ -145,8 +160,11 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
   <data name="General_GilModeFixedAmount" xml:space="preserve">
     <value>[Fîxéd Âmôünt ·····]</value>
   </data>
+  <data name="General_GilModeCustom" xml:space="preserve">
+    <value>[Çüßtôm ··]</value>
+  </data>
   <data name="General_GilExtraToDeposit" xml:space="preserve">
-    <value>[Éxtrâ tô dépôßît ······]</value>
+    <value>[Dépôßît ···]</value>
   </data>
   <data name="General_GilExtraPercentageHelp" xml:space="preserve">
     <value>[Shâré ôf thé gîl âbôvé Âlwâÿß Kéép thât gôéß în thé çhéßt. ·······················]</value>
@@ -164,7 +182,7 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
     <value>[Âlwâÿß Kéép ····]</value>
   </data>
   <data name="General_GilAlwaysKeepHelp" xml:space="preserve">
-    <value>[Gîl képt în ÿôür ôwn învéntôrÿ, névér dépôßîtéd. Âlßô lîmîtß /fççh gd. 0 dîßâbléß ît. ··································]</value>
+    <value>[Âlwâÿß rétâîn ât léâßt thîß müçh gîl. Âpplîéß tô évérÿ gîl dépôßît: Âütô Dépôßît, thé Gîl büttôn, /fççh gd ând ôthér plügînß. 0 türnß ît ôff. ························································]</value>
   </data>
   <data name="General_GilPreviewNotLoggedIn" xml:space="preserve">
     <value>[Nôt lôggéd în. ······]</value>
@@ -183,6 +201,12 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
   </data>
   <data name="General_GilPreviewDeposits" xml:space="preserve">
     <value>[Dépôßîtß {0:N0}. Yôü kéép {1:N0}. ········]</value>
+  </data>
+  <data name="General_ManualDepositPreview" xml:space="preserve">
+    <value>[Éâçh léft çlîçk dépôßîtß {0:N0}. Yôü kéép {1:N0}. ···············]</value>
+  </data>
+  <data name="General_ManualDepositPreviewChoose" xml:space="preserve">
+    <value>[Éâçh léft çlîçk ôpénß â bôx: tÿpé ân âmôünt, ôr pîçk 100%, 50% ôr 25%. ····························]</value>
   </data>
   <data name="General_Timing" xml:space="preserve">
     <value>[Tîmîng ··]</value>
@@ -238,6 +262,9 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
   <data name="General_ToolbarButtonHidden" xml:space="preserve">
     <value>[Hîddén frôm tôôlbâr ········]</value>
   </data>
+  <data name="General_ToolbarButtonOnOffInGil" xml:space="preserve">
+    <value>[ôn/ôff wîth Gîl Büttôn ·········]</value>
+  </data>
   <data name="General_Window" xml:space="preserve">
     <value>[Wîndôw ··]</value>
   </data>
@@ -261,6 +288,22 @@ Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···········�
   </data>
   <data name="Toolbar_Deposit" xml:space="preserve">
     <value>[Dépôßît ···]</value>
+  </data>
+  <data name="Toolbar_DepositGil" xml:space="preserve">
+    <value>[Gîl ··]</value>
+  </data>
+  <data name="Toolbar_DepositGilHint" xml:space="preserve">
+    <value>[Éx: 15k, 1.5m ·····]</value>
+  </data>
+  <data name="Toolbar_DepositGilAmount" xml:space="preserve">
+    <value>[Gîl
+Léft Çlîçk: Dépôßît {0:N0}
+Rîght Çlîçk: Wîthdrâw ··················]</value>
+  </data>
+  <data name="Toolbar_GilTooltip" xml:space="preserve">
+    <value>[Gîl
+Léft Çlîçk: Dépôßît
+Rîght Çlîçk: Wîthdrâw ··················]</value>
   </data>
   <data name="Toolbar_DepositCustom" xml:space="preserve">
     <value>[Dépôßît Çüßtôm Lîßt ········]</value>
@@ -374,6 +417,9 @@ Rîght Çlîçk: Wîthdrâw ····················]</value>
   <data name="Toolbar_ConfirmDepositTab" xml:space="preserve">
     <value>[Dépôßît élîgîblé îtémß tô Tâb {0}? ············]</value>
   </data>
+  <data name="Toolbar_ConfirmDepositGil" xml:space="preserve">
+    <value>[Dépôßît {0:N0} gîl? ·····]</value>
+  </data>
   <data name="Toolbar_ConfirmWithdrawAll" xml:space="preserve">
     <value>[Wîthdrâw ÂLL îtémß? ········]</value>
   </data>
@@ -409,6 +455,9 @@ Rîght Çlîçk: Wîthdrâw ····················]</value>
   </data>
   <data name="Gate_Scanning" xml:space="preserve">
     <value>[FÇÇH îß ßçânnîng thé çômpânÿ çhéßt. ··············]</value>
+  </data>
+  <data name="Gate_GilMoving" xml:space="preserve">
+    <value>[FÇÇH îß môvîng gîl. ········]</value>
   </data>
   <data name="Menu_AddToCustom" xml:space="preserve">
     <value>[Âdd tô Çüßtôm Lîßt ·······]</value>
@@ -1195,6 +1244,9 @@ Dépôßît ând wîthdrâw wîll ßkîp évérÿ ôné ôf thém üntîl ÿôü
   </data>
   <data name="Chat_SkippedGw" xml:space="preserve">
     <value>[Skîppéd gw (gîl). ·······]</value>
+  </data>
+  <data name="Chat_GilWithdrawNoRank" xml:space="preserve">
+    <value>[Yôür FÇ rânk çânnôt wîthdrâw gîl. ·············]</value>
   </data>
   <data name="Chat_OpenChestForGilDeposit" xml:space="preserve">
     <value>[Öpén thé FÇ çhéßt tô dépôßît gîl. ·············]</value>

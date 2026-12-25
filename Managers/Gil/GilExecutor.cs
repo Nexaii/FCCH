@@ -126,13 +126,13 @@ namespace FCCH.Managers.Gil
             Log.Verbose($"Queued withdrawal of {finalAmount:N0} Gil.");
         }
 
-        internal static uint CalculateAutoAmount(Configuration configuration, uint playerGil)
+        internal static uint CalculateAmount(GilDepositMode mode, int percentage, uint fixedAmount, uint alwaysKeep, uint playerGil)
         {
-            long extraGil = Math.Max(0L, (long)playerGil - configuration.GilAlwaysKeep);
+            long extraGil = Math.Max(0L, (long)playerGil - alwaysKeep);
 
-            long amount = configuration.GilMode == GilDepositMode.Percentage
-                ? extraGil * Math.Clamp(configuration.GilPercentage, 1, 100) / 100
-                : configuration.GilFixedAmount;
+            long amount = mode == GilDepositMode.Percentage
+                ? extraGil * Math.Clamp(percentage, 1, 100) / 100
+                : fixedAmount;
 
             return amount <= 0 ? 0u : (uint)amount;
         }
@@ -142,7 +142,7 @@ namespace FCCH.Managers.Gil
             if (_configuration.GilMode == GilDepositMode.Disabled) return;
 
             uint playerGil = GilValidator.GetPlayerGil();
-            uint amount = CalculateAutoAmount(_configuration, playerGil);
+            uint amount = CalculateAmount(_configuration.GilMode, _configuration.GilPercentage, _configuration.GilFixedAmount, _configuration.GilAlwaysKeep, playerGil);
             if (amount == 0) return;
 
             if (_configuration.GilMinimumDeposit > 0)

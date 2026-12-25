@@ -2,12 +2,18 @@ namespace FCCH.Common
 {
     public static class Changelog
     {
-        public const int Revision = 5;
+        public const int Revision = 6;
 
         public readonly record struct Version(string Label, string Date, string[] Lines);
 
         public static readonly Version[] Versions =
         {
+            new("2.8.0.0", "2026-12-24",
+            [
+                "Gil button on the chest toolbar. Left click deposits, right click withdraws. Turn it on in Settings > General > Gil.",
+                "Deposit on chest open is now Auto Deposit.",
+                "The toolbar keeps your button order after a reload.",
+            ]),
             new("2.7.0.0", "2026-12-17",
             [
                 "Simplified Chinese. Pick it in Settings > General > Language, or leave Automatic to follow Dalamud.",

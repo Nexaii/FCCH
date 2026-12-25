@@ -214,6 +214,8 @@ namespace FCCH.Managers.Gil
 
         public void AutoDeposit() => _executor.AutoDeposit();
 
+        public bool HasPendingTransaction => _pendingTransaction != null;
+
         public void CancelPendingTransaction()
         {
             _pendingTransaction = null;
@@ -301,7 +303,7 @@ namespace FCCH.Managers.Gil
             _executor.ExecuteWithdraw(amount);
         }
 
-        private bool TryParseAmount(string input, uint playerGil, uint fcGil, bool isDeposit, out uint amount, out string error)
+        internal bool TryParseAmount(string input, uint playerGil, uint fcGil, bool isDeposit, out uint amount, out string error)
         {
             amount = 0;
             error = "";

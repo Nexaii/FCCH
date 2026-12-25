@@ -34,6 +34,7 @@ namespace FCCH.UI
         private readonly Loc.Cached<string> _automaticLabel = new();
         private readonly Loc.Cached<string> _soundPathHint = new();
         private readonly Loc.Cached<uint, uint> _gilPreview = new();
+        private readonly Loc.Cached<uint, uint> _manualPreview = new();
         private readonly Loc.Cached<int, int> _toolbarButtonsHeader = new();
         private float _labelWidth;
         private readonly IFontHandle _namesFont;
@@ -230,6 +231,7 @@ namespace FCCH.UI
                     _configuration.CustomSoundPath = "";
                     _configuration.DisableAskDepositAll = false;
                     _configuration.DisableAskWithdrawAll = false;
+                    _configuration.ManualDepositSkipConfirm = false;
                     _configuration.LowerQualityOnDeposit = false;
                     _configuration.LeaveOneItemPerStack = false;
                     _configuration.ToolbarLocked = true;
@@ -407,12 +409,28 @@ namespace FCCH.UI
         }
 
         private static readonly GilDepositMode[] GilModes = { GilDepositMode.Percentage, GilDepositMode.FixedAmount };
+        private static readonly GilDepositMode[] ManualGilModes = { GilDepositMode.Custom, GilDepositMode.Percentage, GilDepositMode.FixedAmount };
 
-        private static string GilModeName(GilDepositMode mode)
-            => mode == GilDepositMode.FixedAmount ? Strings.General_GilModeFixedAmount : Strings.General_GilModePercentage;
+        private static string GilModeName(GilDepositMode mode) => mode switch
+        {
+            GilDepositMode.FixedAmount => Strings.General_GilModeFixedAmount,
+            GilDepositMode.Custom => Strings.General_GilModeCustom,
+            _ => Strings.General_GilModePercentage,
+        };
 
         private void DrawGilRows()
         {
+            if (BeginRows("gilKeepRows"))
+            {
+                DrawSettingRow(Strings.General_GilAlwaysKeep, () =>
+                {
+                    DrawGilAmountInput("##gilKeep", _configuration.GilAlwaysKeep, v => _configuration.GilAlwaysKeep = v);
+                    DrawHelpMarker(Strings.General_GilAlwaysKeepHelp);
+                });
+                ImGui.EndTable();
+            }
+            ImGui.Separator();
+
             if (!BeginRows("gilRows")) return;
 
             DrawSettingRow(Strings.General_GilDepositOnChestOpen, () =>
@@ -426,68 +444,125 @@ namespace FCCH.UI
                 DrawHelpMarker(Strings.General_GilDepositOnChestOpenHelp);
             });
 
-            DrawGilAlwaysKeepRow();
-
             if (_configuration.GilDepositOnChestOpen)
-                DrawGilDepositRows();
+                DrawGilDepositRows(GilModes, _configuration.GilMode, v => _configuration.GilMode = v,
+                    _configuration.GilPercentage, v => _configuration.GilPercentage = v,
+                    "##gilFixed", _configuration.GilFixedAmount, v => _configuration.GilFixedAmount = v, null, minimumMove: true);
 
             ImGui.EndTable();
 
             if (_configuration.GilDepositOnChestOpen)
-                DrawNoteBox("GilPreview", GilPreviewText());
+                DrawNoteBox("GilPreview", GilPreviewText(_gilPreview, nameof(Strings.General_GilPreviewDeposits), _configuration.GilMode,
+                    _configuration.GilPercentage, _configuration.GilFixedAmount, _configuration.GilMinimumDeposit));
+
+            ImGui.Separator();
+            DrawManualDepositRows();
         }
 
-        private void DrawGilDepositRows()
+        private void DrawManualDepositRows()
         {
+            if (!BeginRows("manualGilRows")) return;
+
+            DrawSettingRow(Strings.General_ManualDeposit, () =>
+            {
+                bool enabled = _configuration.ManualDepositEnabled;
+                if (ImGui.Checkbox("##manualDeposit", ref enabled))
+                {
+                    _configuration.ManualDepositEnabled = enabled;
+                    _configuration.Save();
+                }
+                DrawHelpMarker(Strings.General_ManualDepositHelp);
+            });
+
+            if (_configuration.ManualDepositEnabled)
+            {
+                DrawGilDepositRows(ManualGilModes, _configuration.ManualDepositMode, v => _configuration.ManualDepositMode = v,
+                    _configuration.ManualDepositPercentage, v => _configuration.ManualDepositPercentage = v,
+                    "##manualFixed", _configuration.ManualDepositFixedAmount, v => _configuration.ManualDepositFixedAmount = v,
+                    Strings.General_ManualDepositAmountHelp, minimumMove: false);
+                if (_configuration.ManualDepositMode != GilDepositMode.Custom)
+                    DrawSettingRow(Strings.General_ManualDepositSkipConfirm, () =>
+                    {
+                        bool skip = _configuration.ManualDepositSkipConfirm;
+                        if (ImGui.Checkbox("##manualSkipConfirm", ref skip))
+                        {
+                            _configuration.ManualDepositSkipConfirm = skip;
+                            _configuration.Save();
+                        }
+                        DrawHelpMarker(Strings.General_ManualDepositSkipConfirmHelp);
+                    }, indent: true);
+            }
+
+            ImGui.EndTable();
+
+            if (!_configuration.ManualDepositEnabled) return;
+            DrawNoteBox("ManualGilPreview", _configuration.ManualDepositMode == GilDepositMode.Custom
+                ? Strings.General_ManualDepositPreviewChoose
+                : GilPreviewText(_manualPreview, nameof(Strings.General_ManualDepositPreview), _configuration.ManualDepositMode,
+                    _configuration.ManualDepositPercentage, _configuration.ManualDepositFixedAmount, 0));
+        }
+
+        private void DrawGilDepositRows(GilDepositMode[] modes, GilDepositMode mode, System.Action<GilDepositMode> setMode,
+            int percentage, System.Action<int> setPercentage, string fixedId, uint fixedAmount, System.Action<uint> setFixed,
+            string? amountHelp, bool minimumMove)
+        {
+            ImGui.PushID(fixedId);
             DrawSettingRow(Strings.General_GilAmount, () =>
             {
-                var widestMode = System.Math.Max(ImGui.CalcTextSize(Strings.General_GilModePercentage).X, ImGui.CalcTextSize(Strings.General_GilModeFixedAmount).X);
+                var widestMode = 0f;
+                foreach (var option in modes)
+                    widestMode = System.Math.Max(widestMode, ImGui.CalcTextSize(GilModeName(option)).X);
                 ImGui.SetNextItemWidth(System.Math.Max(180, widestMode + ImGui.GetStyle().FramePadding.X * 2 + ImGui.GetFrameHeight()));
-                if (ImGui.BeginCombo("##gilMode", GilModeName(_configuration.GilMode)))
+                if (ImGui.BeginCombo("##gilMode", GilModeName(mode)))
                 {
-                    foreach (var mode in GilModes)
+                    foreach (var option in modes)
                     {
-                        if (ImGui.Selectable(GilModeName(mode), _configuration.GilMode == mode))
+                        if (ImGui.Selectable(GilModeName(option), mode == option))
                         {
-                            _configuration.GilMode = mode;
+                            setMode(option);
                             _configuration.Save();
                         }
                     }
                     ImGui.EndCombo();
                 }
-            });
+                if (amountHelp != null) DrawHelpMarker(amountHelp);
+            }, indent: true);
 
-            if (_configuration.GilMode == GilDepositMode.Percentage)
+            if (mode == GilDepositMode.Percentage)
             {
                 DrawSettingRow(Strings.General_GilExtraToDeposit, () =>
                 {
-                    int percentage = _configuration.GilPercentage;
+                    int value = percentage;
                     ImGui.SetNextItemWidth(180);
-                    if (ImGui.SliderInt("##gilPct", ref percentage, 1, 100, "%d%%"))
+                    if (ImGui.SliderInt("##gilPct", ref value, 1, 100, "%d%%"))
                     {
-                        _configuration.GilPercentage = System.Math.Clamp(percentage, 1, 100);
+                        setPercentage(System.Math.Clamp(value, 1, 100));
                         _configuration.Save();
                     }
                     DrawHelpMarker(Strings.General_GilExtraPercentageHelp);
-                });
+                }, indent: true);
             }
-            else
+            else if (mode == GilDepositMode.FixedAmount)
             {
                 DrawSettingRow(Strings.General_GilExtraToDeposit, () =>
                 {
-                    DrawGilAmountInput("##gilFixed", _configuration.GilFixedAmount, v => _configuration.GilFixedAmount = v);
+                    DrawGilAmountInput(fixedId, fixedAmount, setFixed);
                     DrawHelpMarker(Strings.General_GilExtraFixedHelp);
-                });
+                }, indent: true);
             }
 
-            DrawSettingRow(Strings.General_GilMinimumMove, () =>
+            if (minimumMove)
             {
-                DrawGilAmountInput("##gilMinimum", _configuration.GilMinimumDeposit, v => _configuration.GilMinimumDeposit = v);
-                DrawHelpMarker(Strings.General_GilMinimumMoveHelp);
-            });
+                DrawSettingRow(Strings.General_GilMinimumMove, () =>
+                {
+                    DrawGilAmountInput("##gilMinimum", _configuration.GilMinimumDeposit, v => _configuration.GilMinimumDeposit = v);
+                    DrawHelpMarker(Strings.General_GilMinimumMoveHelp);
+                }, indent: true);
+            }
+            ImGui.PopID();
         }
 
-        private string GilPreviewText()
+        private string GilPreviewText(Loc.Cached<uint, uint> cache, string depositsKey, GilDepositMode mode, int percentage, uint fixedAmount, uint minimum)
         {
             if (!Plugin.ClientState.IsLoggedIn)
                 return Strings.General_GilPreviewNotLoggedIn;
@@ -500,27 +575,19 @@ namespace FCCH.UI
             if (access != Constants.FCPermissions.FullAccess && access != Constants.FCPermissions.DepositOnly)
                 return Strings.General_GilPreviewNoRank;
 
-            if (playerGil <= _configuration.GilAlwaysKeep)
-                return _gilPreview.Get(nameof(Strings.General_GilPreviewKept), playerGil, _configuration.GilAlwaysKeep);
+            uint alwaysKeep = _configuration.GilAlwaysKeep;
+            if (playerGil <= alwaysKeep)
+                return cache.Get(nameof(Strings.General_GilPreviewKept), playerGil, alwaysKeep);
 
-            uint requested = GilExecutor.CalculateAutoAmount(_configuration, playerGil);
-            var preview = GilValidator.ValidateDeposit(requested, playerGil, GilValidator.GetFCGilHeader(), _configuration.GilAlwaysKeep);
+            uint requested = GilExecutor.CalculateAmount(mode, percentage, fixedAmount, alwaysKeep, playerGil);
+            var preview = GilValidator.ValidateDeposit(requested, playerGil, GilValidator.GetFCGilHeader(), alwaysKeep);
             if (!preview.IsValid)
-                return _gilPreview.Get(preview.ErrorKey, preview.ErrorArg0, preview.ErrorArg1);
+                return cache.Get(preview.ErrorKey, preview.ErrorArg0, preview.ErrorArg1);
 
-            if (preview.AdjustedAmount < _configuration.GilMinimumDeposit)
-                return _gilPreview.Get(nameof(Strings.General_GilPreviewBelowMinimum), _configuration.GilMinimumDeposit, 0u);
+            if (preview.AdjustedAmount < minimum)
+                return cache.Get(nameof(Strings.General_GilPreviewBelowMinimum), minimum, 0u);
 
-            return _gilPreview.Get(nameof(Strings.General_GilPreviewDeposits), preview.AdjustedAmount, playerGil - preview.AdjustedAmount);
-        }
-
-        private void DrawGilAlwaysKeepRow()
-        {
-            DrawSettingRow(Strings.General_GilAlwaysKeep, () =>
-            {
-                DrawGilAmountInput("##gilKeep", _configuration.GilAlwaysKeep, v => _configuration.GilAlwaysKeep = v);
-                DrawHelpMarker(Strings.General_GilAlwaysKeepHelp);
-            });
+            return cache.Get(depositsKey, preview.AdjustedAmount, playerGil - preview.AdjustedAmount);
         }
 
         private string GilFieldText(string id, uint value)
@@ -540,14 +607,12 @@ namespace FCCH.UI
             {
                 _activeGilField = id;
                 _gilFieldBuffer = KeepGilChars(text, allowSeparator: true);
-            }
-            if (ImGui.IsItemDeactivatedAfterEdit())
-            {
                 ulong.TryParse(KeepGilChars(text, allowSeparator: false), out ulong value);
                 set((uint)System.Math.Min(value, GilValidator.MaxGil));
                 _configuration.Save();
-                _activeGilField = string.Empty;
             }
+            if (ImGui.IsItemDeactivated())
+                _activeGilField = string.Empty;
         }
 
         private static string KeepGilChars(string text, bool allowSeparator)
@@ -645,12 +710,14 @@ namespace FCCH.UI
             return true;
         }
 
-        private static void DrawSettingRow(string label, System.Action drawControl)
+        private static void DrawSettingRow(string label, System.Action drawControl, bool indent = false)
         {
             ImGui.TableNextRow();
             ImGui.TableNextColumn();
+            if (indent) ImGui.Indent();
             ImGui.AlignTextToFramePadding();
             ImGui.TextUnformatted(label);
+            if (indent) ImGui.Unindent();
             ImGui.TableNextColumn();
             drawControl();
         }
@@ -659,15 +726,22 @@ namespace FCCH.UI
         {
             System.ReadOnlySpan<string> labels =
             [
-                Strings.General_CompletionSound, Strings.General_CustomSoundPath, Strings.General_GilDepositOnChestOpen,
-                Strings.General_GilAlwaysKeep, Strings.General_GilAmount, Strings.General_GilExtraToDeposit,
-                Strings.General_GilMinimumMove, Strings.General_Language, Strings.General_DepositDelay,
+                Strings.General_CompletionSound, Strings.General_CustomSoundPath, Strings.General_GilAlwaysKeep,
+                Strings.General_GilDepositOnChestOpen, Strings.General_ManualDeposit, Strings.General_Language, Strings.General_DepositDelay,
                 Strings.General_WithdrawDelay, Strings.General_LockToolbarPosition, Strings.General_SnapToChest,
                 Strings.General_SnapToGrid, Strings.General_LockToChest,
+            ];
+            System.ReadOnlySpan<string> indented =
+            [
+                Strings.General_GilAmount, Strings.General_GilExtraToDeposit,
+                Strings.General_GilMinimumMove, Strings.General_ManualDepositSkipConfirm,
             ];
             var widest = TextFit.Checkbox(Strings.General_FastMoveEnabled) + HelpMarkerWidth();
             foreach (var label in labels)
                 widest = System.Math.Max(widest, ImGui.CalcTextSize(label).X);
+            var indent = ImGui.GetStyle().IndentSpacing;
+            foreach (var label in indented)
+                widest = System.Math.Max(widest, ImGui.CalcTextSize(label).X + indent);
             return widest;
         }
 
@@ -739,7 +813,8 @@ namespace FCCH.UI
             if (_configuration.EnsureToolbarButtons())
                 _configuration.Save();
 
-            var visibleButtons = CountVisibleToolbarButtons();
+            var visibleButtons = CountVisibleToolbarButtons(includeCoin: true);
+            var visibleOthers = CountVisibleToolbarButtons(includeCoin: false);
             var totalButtons = _configuration.ToolbarButtons.Count;
             var header = _toolbarButtonsHeader.Get(nameof(Strings.General_ToolbarButtons), visibleButtons, totalButtons);
             if (!ImGui.CollapsingHeader($"{header}###{nameof(Strings.General_ToolbarButtons)}"))
@@ -766,11 +841,16 @@ namespace FCCH.UI
                 _toolbarButtonDrag.DrawButtonDummy(button, _configuration.ToolbarButtons, i, _ => _configuration.Save());
 
                 ImGui.TableNextColumn();
-                DrawToolbarButtonToggle(button, visibleButtons);
+                DrawToolbarButtonToggle(button, visibleOthers);
 
                 ImGui.TableNextColumn();
                 ImGui.AlignTextToFramePadding();
                 ImGui.TextUnformatted(GetToolbarButtonLabel(button.Id));
+                if (button.Id == ToolbarButtonId.DepositGil)
+                {
+                    ImGui.SameLine();
+                    ImGui.TextDisabled(Strings.General_ToolbarButtonOnOffInGil);
+                }
 
                 ImGui.PopID();
             }
@@ -794,6 +874,8 @@ namespace FCCH.UI
             foreach (var button in _configuration.ToolbarButtons)
             {
                 var labelWidth = ImGui.CalcTextSize(GetToolbarButtonLabel(button.Id)).X;
+                if (button.Id == ToolbarButtonId.DepositGil)
+                    labelWidth += ImGui.GetStyle().ItemSpacing.X + ImGui.CalcTextSize(Strings.General_ToolbarButtonOnOffInGil).X;
                 if (labelWidth > maxLabelWidth) maxLabelWidth = labelWidth;
             }
 
@@ -801,11 +883,13 @@ namespace FCCH.UI
             return 44f + maxLabelWidth + style.CellPadding.X * 4f + 4f;
         }
 
-        private void DrawToolbarButtonToggle(ToolbarButtonConfig button, int visibleCount)
+        private void DrawToolbarButtonToggle(ToolbarButtonConfig button, int visibleOthers)
         {
-            var visible = button.IsVisible;
-            var mustKeepVisible = visible && visibleCount <= 1;
-            if (mustKeepVisible) ImGui.BeginDisabled();
+            var coin = button.Id == ToolbarButtonId.DepositGil;
+            var visible = coin ? _configuration.ManualDepositEnabled : button.IsVisible;
+            var mustKeepVisible = !coin && visible && visibleOthers <= 1;
+            var locked = coin || mustKeepVisible;
+            if (locked) ImGui.BeginDisabled();
 
             ImGui.PushFont(UiBuilder.IconFont);
             ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
@@ -820,17 +904,21 @@ namespace FCCH.UI
             ImGui.PopStyleColor(2);
             ImGui.PopFont();
 
-            if (mustKeepVisible) ImGui.EndDisabled();
+            if (locked) ImGui.EndDisabled();
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 ImGui.SetTooltip(mustKeepVisible ? Strings.General_ToolbarButtonMustShow : visible ? Strings.General_ToolbarButtonShown : Strings.General_ToolbarButtonHidden);
         }
 
-        private int CountVisibleToolbarButtons()
+        private int CountVisibleToolbarButtons(bool includeCoin)
         {
             var count = 0;
             foreach (var button in _configuration.ToolbarButtons)
             {
-                if (button.IsVisible) count++;
+                if (button.Id == ToolbarButtonId.DepositGil)
+                {
+                    if (includeCoin && _configuration.ManualDepositEnabled) count++;
+                }
+                else if (button.IsVisible) count++;
             }
             return count;
         }
@@ -848,6 +936,7 @@ namespace FCCH.UI
                 ToolbarButtonId.WithdrawCustom => Strings.Toolbar_WithdrawCustom,
                 ToolbarButtonId.WithdrawWorkshop => Strings.Toolbar_WithdrawWorkshop,
                 ToolbarButtonId.Sort => Strings.Toolbar_Sort,
+                ToolbarButtonId.DepositGil => Strings.Toolbar_DepositGil,
                 _ => id.ToString()
             };
         }

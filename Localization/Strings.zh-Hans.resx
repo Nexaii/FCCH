@@ -131,13 +131,28 @@
     <value>金币</value>
   </data>
   <data name="General_GilDepositOnChestOpen" xml:space="preserve">
-    <value>打开仓库时存入金币</value>
+    <value>自动存入</value>
   </data>
   <data name="General_GilDepositOnChestOpenHelp" xml:space="preserve">
-    <value>无需其他操作即会移动金币。</value>
+    <value>每次打开部队储物柜时存入金币，无需其他操作。</value>
+  </data>
+  <data name="General_ManualDeposit" xml:space="preserve">
+    <value>金币按钮</value>
+  </data>
+  <data name="General_ManualDepositHelp" xml:space="preserve">
+    <value>在储物柜工具栏的「水晶」之后添加「金币」按钮。左键按下方的设置存入金币；右键打开输入框取回金币。</value>
+  </data>
+  <data name="General_ManualDepositAmountHelp" xml:space="preserve">
+    <value>「自定义」在每次左键点击时打开输入框：输入金额，或选择 100%、50% 或 25%。「百分比」和「固定金额」每次左键点击都存入相同金额。</value>
+  </data>
+  <data name="General_ManualDepositSkipConfirm" xml:space="preserve">
+    <value>跳过确认</value>
+  </data>
+  <data name="General_ManualDepositSkipConfirmHelp" xml:space="preserve">
+    <value>左键点击即存入，不弹出「确认存入」窗口。在该窗口勾选「不再显示」会勾选此项；取消勾选即可恢复该窗口。</value>
   </data>
   <data name="General_GilAmount" xml:space="preserve">
-    <value>金额方式</value>
+    <value>类型</value>
   </data>
   <data name="General_GilModePercentage" xml:space="preserve">
     <value>百分比</value>
@@ -145,8 +160,11 @@
   <data name="General_GilModeFixedAmount" xml:space="preserve">
     <value>固定金额</value>
   </data>
+  <data name="General_GilModeCustom" xml:space="preserve">
+    <value>自定义</value>
+  </data>
   <data name="General_GilExtraToDeposit" xml:space="preserve">
-    <value>额外存入</value>
+    <value>存入</value>
   </data>
   <data name="General_GilExtraPercentageHelp" xml:space="preserve">
     <value>超出「始终保留」部分中存入仓库的比例。</value>
@@ -164,7 +182,7 @@
     <value>始终保留</value>
   </data>
   <data name="General_GilAlwaysKeepHelp" xml:space="preserve">
-    <value>保留在你自己背包里、从不存入的金币。同时限制 /fcch gd。0 为关闭。</value>
+    <value>始终保留至少这么多金币。适用于所有金币存入：「自动存入」、「金币」按钮、/fcch gd 和其他插件。0 为关闭。</value>
   </data>
   <data name="General_GilPreviewNotLoggedIn" xml:space="preserve">
     <value>未登录角色。</value>
@@ -183,6 +201,12 @@
   </data>
   <data name="General_GilPreviewDeposits" xml:space="preserve">
     <value>存入 {0:N0}，你保留 {1:N0}。</value>
+  </data>
+  <data name="General_ManualDepositPreview" xml:space="preserve">
+    <value>每次左键点击存入 {0:N0}，你保留 {1:N0}。</value>
+  </data>
+  <data name="General_ManualDepositPreviewChoose" xml:space="preserve">
+    <value>每次左键点击打开输入框：输入金额，或选择 100%、50% 或 25%。</value>
   </data>
   <data name="General_Timing" xml:space="preserve">
     <value>时序</value>
@@ -238,6 +262,9 @@
   <data name="General_ToolbarButtonHidden" xml:space="preserve">
     <value>从工具栏中隐藏</value>
   </data>
+  <data name="General_ToolbarButtonOnOffInGil" xml:space="preserve">
+    <value>由「金币按钮」开关</value>
+  </data>
   <data name="General_Window" xml:space="preserve">
     <value>窗口</value>
   </data>
@@ -261,6 +288,22 @@
   </data>
   <data name="Toolbar_Deposit" xml:space="preserve">
     <value>存入</value>
+  </data>
+  <data name="Toolbar_DepositGil" xml:space="preserve">
+    <value>金币</value>
+  </data>
+  <data name="Toolbar_DepositGilHint" xml:space="preserve">
+    <value>例：1.5万、15k</value>
+  </data>
+  <data name="Toolbar_DepositGilAmount" xml:space="preserve">
+    <value>金币
+左键：存入 {0:N0}
+右键：取回</value>
+  </data>
+  <data name="Toolbar_GilTooltip" xml:space="preserve">
+    <value>金币
+左键：存入
+右键：取回</value>
   </data>
   <data name="Toolbar_DepositCustom" xml:space="preserve">
     <value>存入自定义列表</value>
@@ -374,6 +417,9 @@
   <data name="Toolbar_ConfirmDepositTab" xml:space="preserve">
     <value>将符合条件的道具存入第{0}页？</value>
   </data>
+  <data name="Toolbar_ConfirmDepositGil" xml:space="preserve">
+    <value>存入 {0:N0} 金币？</value>
+  </data>
   <data name="Toolbar_ConfirmWithdrawAll" xml:space="preserve">
     <value>取回全部道具？</value>
   </data>
@@ -409,6 +455,9 @@
   </data>
   <data name="Gate_Scanning" xml:space="preserve">
     <value>FCCH 正在扫描部队储物柜。</value>
+  </data>
+  <data name="Gate_GilMoving" xml:space="preserve">
+    <value>FCCH 正在移动金币。</value>
   </data>
   <data name="Menu_AddToCustom" xml:space="preserve">
     <value>添加到自定义列表</value>
@@ -1195,6 +1244,9 @@
   </data>
   <data name="Chat_SkippedGw" xml:space="preserve">
     <value>已跳过 gw（金币）。</value>
+  </data>
+  <data name="Chat_GilWithdrawNoRank" xml:space="preserve">
+    <value>你的部队阶级无权取回金币。</value>
   </data>
   <data name="Chat_OpenChestForGilDeposit" xml:space="preserve">
     <value>请打开部队储物柜以存入金币。</value>
