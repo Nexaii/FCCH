@@ -109,7 +109,7 @@ namespace FCCH.UI
                     }
                     if (status == OrgJobStatus.Running) ImGui.EndDisabled();
                     ImGui.PopStyleColor(2);
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_MoveHelp);
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_MoveHelp);
 
                     ImGui.TableNextColumn();
                     Vector4 sortBg = isSort ? style.Colors[(int)ImGuiCol.TabActive] : style.Colors[(int)ImGuiCol.FrameBg];
@@ -123,7 +123,7 @@ namespace FCCH.UI
                     }
                     if (status == OrgJobStatus.Running) ImGui.EndDisabled();
                     ImGui.PopStyleColor(2);
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_SortHelp);
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(status == OrgJobStatus.Running ? Strings.Org_InProgress : Strings.Org_SortHelp);
 
                     ImGui.EndTable();
                 }
@@ -161,7 +161,7 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_TabHelp);
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_TabHelp);
                         ImGui.TableNextColumn();
                         ImGui.TableNextColumn();
                     }
@@ -195,7 +195,7 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_FromHelp);
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_FromHelp);
 
                         ImGui.TableNextColumn();
                         ImGui.AlignTextToFramePadding();
@@ -217,7 +217,7 @@ namespace FCCH.UI
                             }
                             ImGui.EndCombo();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_ToHelp);
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_ToHelp);
                     }
                     ImGui.EndTable();
                 }
@@ -269,7 +269,7 @@ namespace FCCH.UI
                             }
                             SyncAndInvalidate();
                         }
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(_includeTooltip.Get(nameof(Strings.Org_Include), label));
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(_includeTooltip.Get(nameof(Strings.Org_Include), label));
                     }
                     ImGui.EndTable();
                 }
@@ -310,14 +310,14 @@ namespace FCCH.UI
                         }
                         ImGui.EndCombo();
                     }
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_SortOrderHelp);
+                    if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_SortOrderHelp);
 
                     ImGui.TableNextColumn();
                     if (ImGui.Checkbox($"{Strings.Org_Reverse}##reverse", ref _sortDescending))
                     {
                         SyncAndInvalidate();
                     }
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_ReverseHelp);
+                    if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_ReverseHelp);
 
                     ImGui.EndTable();
                 }
@@ -403,10 +403,10 @@ namespace FCCH.UI
                         var pColor = check.PlayerBufferOK ? new Vector4(0.5f, 0.8f, 0.5f, 1.0f) : new Vector4(0.8f, 0.5f, 0.5f, 1.0f);
                         var dColor = check.DestCapacityOK ? new Vector4(0.5f, 0.8f, 0.5f, 1.0f) : new Vector4(0.8f, 0.5f, 0.5f, 1.0f);
                         ImGui.TextColored(pColor, _playerSlots.Get(nameof(Strings.Org_PlayerSlots), check.PlayerFreeSlots));
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_PlayerSlotsHelp);
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_PlayerSlotsHelp);
                         ImGui.SameLine();
                         ImGui.TextColored(dColor, _destSlots.Get(nameof(Strings.Org_DestSlots), check.DestFreeSlots));
-                        if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Org_DestSlotsHelp);
+                        if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Org_DestSlotsHelp);
                     }
                 }
                 else if (check != null)
@@ -454,11 +454,11 @@ namespace FCCH.UI
                 if (conflict || blocked) ImGui.EndDisabled();
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
                 {
-                    if (conflict) ImGui.SetTooltip(Strings.Org_SameTabHelp);
-                    else if (blocked) ImGui.SetTooltip(gate.Reason);
-                    else if (isRunning) ImGui.SetTooltip(Strings.Org_CancelHelp);
-                    else if (canRun) ImGui.SetTooltip(Strings.Org_ExecuteHelp);
-                    else ImGui.SetTooltip(Strings.Org_CheckHelp);
+                    if (conflict) TextFit.ShowTooltip(Strings.Org_SameTabHelp);
+                    else if (blocked) TextFit.ShowTooltip(gate.Reason);
+                    else if (isRunning) TextFit.ShowTooltip(Strings.Org_CancelHelp);
+                    else if (canRun) TextFit.ShowTooltip(Strings.Org_ExecuteHelp);
+                    else TextFit.ShowTooltip(Strings.Org_CheckHelp);
                 }
 
                 ImGui.EndTable();

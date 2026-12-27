@@ -1,0 +1,29 @@
+en	term	source	banned	except
+company chest|company chests|fc chest|fc chests	gesellschaftstruhe|truhe	EObjName 2000470; Addon 2891	kiste	
+free company|free companies|fc	gesellschaft	Addon 646		
+company workshop	werkstätte	Addon 2122	werkstatt	
+gil	gil	Addon 2883		
+shard|shards	scherbe	Item 2	splitter	
+crystal|crystals	kristall	Item 8; Addon 524		
+cluster|clusters	polykristall	Item 14	cluster	
+fire	feuer	Addon 243		
+ice	eis	Addon 248		
+wind	wind	Addon 246		
+earth	erd	Addon 247; Item 5		
+lightning	blitz	Addon 245		
+water	wasser	Addon 12506		
+materia	materia	Addon 481		
+dye|dyes	farbstoff	ItemUICategory 55		
+medicine|medicines	arznei	ItemUICategory 44		
+meal|meals	gericht	ItemUICategory 46		
+gardening	gartenbau	ItemUICategory 82		
+housing	mobiliar	ItemUICategory 57; Addon 575		
+equipment	ausrüstung	Addon 11333		
+materials	material	Addon 14273		
+deposit|deposits|deposited|depositing	hinterleg	Addon 923	einzahl	Ignore_ModeBoth
+withdraw|withdraws|withdrew|withdrawn|withdrawing	entnehm|entnomm|entnimm	Addon 922	abheb	Ignore_ModeBoth
+item|items	gegenst	Addon 2378; Addon 3579	artikel	
+category|categories	kategorie	Addon 1485; Addon 1493		
+retainer|retainers	gehilfe	Addon 97		
+tab|tabs	reiter	Addon 8491; dalamud_de.json DalamudSettingInstallerOpenDefault		Import_WrongTab
+stack|stacks	stapel	Addon 772; Addon 7874		

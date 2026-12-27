@@ -14,1472 +14,1949 @@
   </resheader>
   <data name="Settings_Title" xml:space="preserve">
     <value>FCCH 设置</value>
+    <comment>en:c9f467a3</comment>
   </data>
   <data name="Settings_TabGeneral" xml:space="preserve">
     <value>常规</value>
+    <comment>en:c910d474</comment>
   </data>
   <data name="Settings_TabCrystals" xml:space="preserve">
     <value>水晶</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Settings_TabCustom" xml:space="preserve">
     <value>自定义</value>
+    <comment>en:494ca78f</comment>
   </data>
   <data name="Settings_TabIgnore" xml:space="preserve">
     <value>忽略</value>
+    <comment>en:fce77c34</comment>
   </data>
   <data name="Settings_TabOrganizer" xml:space="preserve">
     <value>整理</value>
+    <comment>en:715a9cc0</comment>
   </data>
   <data name="Settings_TabWorkshop" xml:space="preserve">
     <value>工房</value>
+    <comment>en:c0086f23</comment>
   </data>
   <data name="Settings_SupportTooltip" xml:space="preserve">
     <value>支持插件</value>
+    <comment>en:21410158</comment>
   </data>
   <data name="Settings_ReportTooltip" xml:space="preserve">
     <value>报告问题</value>
+    <comment>en:635ae219</comment>
   </data>
   <data name="Settings_InfoTooltip" xml:space="preserve">
     <value>更新日志、日志和致谢</value>
+    <comment>en:b9a2b156</comment>
   </data>
   <data name="Settings_OrientationTooltip" xml:space="preserve">
     <value>切换相对部队储物柜的方向</value>
+    <comment>en:7e9c2def</comment>
   </data>
   <data name="General_Language" xml:space="preserve">
     <value>语言</value>
+    <comment>en:a4fe6526</comment>
   </data>
   <data name="General_LanguageAutomatic" xml:space="preserve">
     <value>自动【{0}】</value>
+    <comment>en:12d5ff57</comment>
   </data>
   <data name="General_LanguageHelp" xml:space="preserve">
     <value>FCCH 支持时跟随 Dalamud 的语言，否则使用英语。</value>
+    <comment>en:ecdc2ef9</comment>
   </data>
   <data name="General_Audio" xml:space="preserve">
     <value>音频</value>
+    <comment>en:bc1b8890</comment>
   </data>
   <data name="General_CompletionSound" xml:space="preserve">
     <value>完成提示音</value>
+    <comment>en:953df398</comment>
   </data>
   <data name="General_CustomSoundPath" xml:space="preserve">
     <value>自定义音效路径</value>
+    <comment>en:eae7063f</comment>
   </data>
   <data name="General_CustomSoundPathHint" xml:space="preserve">
     <value>默认：{0}</value>
+    <comment>en:c1c39da2</comment>
   </data>
   <data name="General_BehaviorRules" xml:space="preserve">
     <value>行为规则</value>
+    <comment>en:bdfadbcf</comment>
   </data>
   <data name="General_CompactItemNames" xml:space="preserve">
     <value>精简道具名称</value>
+    <comment>en:3f6b3d13</comment>
   </data>
   <data name="General_CompactItemNamesHelp" xml:space="preserve">
     <value>在自定义、忽略和整理列表中缩短受支持的道具名称。</value>
+    <comment>en:978942d7</comment>
   </data>
   <data name="General_ItemContextMenu" xml:space="preserve">
     <value>道具右键菜单</value>
+    <comment>en:9d258e61</comment>
   </data>
   <data name="General_ItemContextMenuHelp" xml:space="preserve">
     <value>在受支持的道具右键菜单中添加 FCCH 选项。</value>
+    <comment>en:2b5e19e4</comment>
   </data>
   <data name="General_LeaveOnePerStack" xml:space="preserve">
     <value>每堆各留一个</value>
+    <comment>en:0e1f8589</comment>
   </data>
   <data name="General_LeaveOnePerStackHelp" xml:space="preserve">
     <value>取回时始终在部队储物柜中至少保留 1 个。</value>
+    <comment>en:a3334da5</comment>
   </data>
   <data name="General_LowerQualityOnDeposit" xml:space="preserve">
     <value>存入时降级品质</value>
+    <comment>en:8509a4cd</comment>
   </data>
   <data name="General_LowerQualityOnDepositHelp" xml:space="preserve">
     <value>存入前自动将优质道具转为普通品质。</value>
+    <comment>en:d08cb904</comment>
   </data>
   <data name="General_QuietChat" xml:space="preserve">
     <value>安静聊天栏</value>
+    <comment>en:07c0ba62</comment>
   </data>
   <data name="General_QuietChatHelp" xml:space="preserve">
     <value>聊天栏只显示警告和错误。</value>
+    <comment>en:75afad92</comment>
   </data>
   <data name="General_SearchBar" xml:space="preserve">
     <value>搜索栏</value>
+    <comment>en:814d53df</comment>
   </data>
   <data name="General_SearchBarHelp" xml:space="preserve">
     <value>在部队储物柜标题上显示搜索栏。按 Ctrl+F 聚焦。</value>
+    <comment>en:0f02bf93</comment>
   </data>
   <data name="General_SkipDepositConfirm" xml:space="preserve">
     <value>跳过存入确认</value>
+    <comment>en:2d6cee67</comment>
   </data>
   <data name="General_SkipWithdrawConfirm" xml:space="preserve">
     <value>跳过取回确认</value>
+    <comment>en:3b6ed493</comment>
   </data>
   <data name="General_FastMove" xml:space="preserve">
     <value>快速移动</value>
+    <comment>en:c651c656</comment>
   </data>
   <data name="General_FastMoveEnabled" xml:space="preserve">
     <value>启用</value>
+    <comment>en:92c1cdfd</comment>
   </data>
   <data name="General_FastMoveHelp" xml:space="preserve">
     <value>修饰键 + 右键点击道具或水晶，即可存入或取回。
 按住 1-5 可存入指定页。</value>
+    <comment>en:5d1b11ac</comment>
   </data>
   <data name="General_FastMoveRightClick" xml:space="preserve">
     <value>+ 右键</value>
+    <comment>en:2e174260</comment>
   </data>
   <data name="General_FastMoveConflictNote" xml:space="preserve">
     <value>可能与其他插件冲突；若误触发请更换修饰键或禁用另一插件。</value>
+    <comment>en:702185d3</comment>
   </data>
   <data name="General_Gil" xml:space="preserve">
     <value>金币</value>
+    <comment>en:1c41c2a1</comment>
   </data>
   <data name="General_GilDepositOnChestOpen" xml:space="preserve">
     <value>自动存入</value>
+    <comment>en:b4277b3b</comment>
   </data>
   <data name="General_GilDepositOnChestOpenHelp" xml:space="preserve">
     <value>每次打开部队储物柜时存入金币，无需其他操作。</value>
+    <comment>en:d7f4d917</comment>
   </data>
   <data name="General_ManualDeposit" xml:space="preserve">
     <value>金币按钮</value>
+    <comment>en:c45c2982</comment>
   </data>
   <data name="General_ManualDepositHelp" xml:space="preserve">
     <value>在储物柜工具栏的「水晶」之后添加「金币」按钮。左键按下方的设置存入金币；右键打开输入框取回金币。</value>
+    <comment>en:9eed8670</comment>
   </data>
   <data name="General_ManualDepositAmountHelp" xml:space="preserve">
     <value>「自定义」在每次左键点击时打开输入框：输入金额，或选择 100%、50% 或 25%。「百分比」和「固定金额」每次左键点击都存入相同金额。</value>
+    <comment>en:9530510e</comment>
   </data>
   <data name="General_ManualDepositSkipConfirm" xml:space="preserve">
     <value>跳过确认</value>
+    <comment>en:76bf44ed</comment>
   </data>
   <data name="General_ManualDepositSkipConfirmHelp" xml:space="preserve">
     <value>左键点击即存入，不弹出「确认存入」窗口。在该窗口勾选「不再显示」会勾选此项；取消勾选即可恢复该窗口。</value>
+    <comment>en:c6e42938</comment>
   </data>
   <data name="General_GilAmount" xml:space="preserve">
     <value>类型</value>
+    <comment>en:baaddf70</comment>
   </data>
   <data name="General_GilModePercentage" xml:space="preserve">
     <value>百分比</value>
+    <comment>en:379db318</comment>
   </data>
   <data name="General_GilModeFixedAmount" xml:space="preserve">
     <value>固定金额</value>
+    <comment>en:bf62a73a</comment>
   </data>
   <data name="General_GilModeCustom" xml:space="preserve">
     <value>自定义</value>
+    <comment>en:494ca78f</comment>
   </data>
   <data name="General_GilExtraToDeposit" xml:space="preserve">
     <value>存入</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="General_GilExtraPercentageHelp" xml:space="preserve">
     <value>超出「始终保留」部分中存入仓库的比例。</value>
+    <comment>en:163865c2</comment>
   </data>
   <data name="General_GilExtraFixedHelp" xml:space="preserve">
     <value>每次存入的金币数，不会低于「始终保留」。</value>
+    <comment>en:93492cad</comment>
   </data>
   <data name="General_GilMinimumMove" xml:space="preserve">
     <value>最小移动量</value>
+    <comment>en:f792169c</comment>
   </data>
   <data name="General_GilMinimumMoveHelp" xml:space="preserve">
     <value>若移动量低于此值则跳过存入。0 为关闭。</value>
+    <comment>en:803c62c0</comment>
   </data>
   <data name="General_GilAlwaysKeep" xml:space="preserve">
     <value>始终保留</value>
+    <comment>en:b8c1bf1e</comment>
   </data>
   <data name="General_GilAlwaysKeepHelp" xml:space="preserve">
     <value>始终保留至少这么多金币。适用于所有金币存入：「自动存入」、「金币」按钮、/fcch gd 和其他插件。0 为关闭。</value>
+    <comment>en:02b991ac</comment>
   </data>
   <data name="General_GilPreviewNotLoggedIn" xml:space="preserve">
     <value>未登录角色。</value>
+    <comment>en:e8f6fcd8</comment>
   </data>
   <data name="General_GilPreviewNoGil" xml:space="preserve">
     <value>你没有金币，不会发生移动。</value>
+    <comment>en:63d78afb</comment>
   </data>
   <data name="General_GilPreviewNoRank" xml:space="preserve">
     <value>你的部队阶级无权存入金币，不会发生移动。</value>
+    <comment>en:e4a3ff8b</comment>
   </data>
   <data name="General_GilPreviewKept" xml:space="preserve">
     <value>你有 {0:N0}，「始终保留」为 {1:N0}，不会发生移动。</value>
+    <comment>en:70988c2f</comment>
   </data>
   <data name="General_GilPreviewBelowMinimum" xml:space="preserve">
     <value>低于 {0:N0} 最小值，不发生移动。</value>
+    <comment>en:dd2c0782</comment>
   </data>
   <data name="General_GilPreviewDeposits" xml:space="preserve">
     <value>存入 {0:N0}，你保留 {1:N0}。</value>
+    <comment>en:0b8ea5af</comment>
   </data>
   <data name="General_ManualDepositPreview" xml:space="preserve">
     <value>每次左键点击存入 {0:N0}，你保留 {1:N0}。</value>
+    <comment>en:5104c9da</comment>
   </data>
   <data name="General_ManualDepositPreviewChoose" xml:space="preserve">
     <value>每次左键点击打开输入框：输入金额，或选择 100%、50% 或 25%。</value>
+    <comment>en:ee45742e</comment>
   </data>
   <data name="General_Timing" xml:space="preserve">
     <value>时序</value>
+    <comment>en:fc4e8425</comment>
   </data>
   <data name="General_TimingWarning" xml:space="preserve">
     <value>延迟过低在慢速网络下可能不同步。</value>
+    <comment>en:3d3486fd</comment>
   </data>
   <data name="General_DepositDelay" xml:space="preserve">
     <value>存入延迟</value>
+    <comment>en:db865985</comment>
   </data>
   <data name="General_WithdrawDelay" xml:space="preserve">
     <value>取回延迟</value>
+    <comment>en:35485e87</comment>
   </data>
   <data name="General_Toolbar" xml:space="preserve">
     <value>工具栏</value>
+    <comment>en:451aa51a</comment>
   </data>
   <data name="General_LockToolbarPosition" xml:space="preserve">
     <value>锁定工具栏位置</value>
+    <comment>en:a5db69c5</comment>
   </data>
   <data name="General_LockToolbarPositionHelp" xml:space="preserve">
     <value>锁定时，工具栏固定在当前位置。解锁后可自由拖动。</value>
+    <comment>en:fc1c03ae</comment>
   </data>
   <data name="General_SnapToChest" xml:space="preserve">
     <value>吸附到仓库</value>
+    <comment>en:64e636d9</comment>
   </data>
   <data name="General_Snap" xml:space="preserve">
     <value>吸附</value>
+    <comment>en:98df9a59</comment>
   </data>
   <data name="General_ToolbarSnapHelp" xml:space="preserve">
     <value>将工具栏重置回部队储物柜上方的附着位置。</value>
+    <comment>en:0d4e1eff</comment>
   </data>
   <data name="General_SnapToGrid" xml:space="preserve">
     <value>吸附网格</value>
+    <comment>en:4be534f1</comment>
   </data>
   <data name="General_SnapToGridHelp" xml:space="preserve">
     <value>解锁时，拖动工具栏会按 10px 网格吸附。</value>
+    <comment>en:fe6333a0</comment>
   </data>
   <data name="General_ToolbarButtons" xml:space="preserve">
     <value>工具栏按钮（显示 {0} / {1}）</value>
+    <comment>en:ca5d9de4</comment>
   </data>
   <data name="General_ToolbarButtonsReset" xml:space="preserve">
     <value>重置</value>
+    <comment>en:daee7606</comment>
   </data>
   <data name="General_ToolbarButtonsResetHelp" xml:space="preserve">
     <value>恢复默认的工具栏按钮顺序和显示状态。</value>
+    <comment>en:257c650a</comment>
   </data>
   <data name="General_ToolbarButtonMustShow" xml:space="preserve">
     <value>至少要保留一个工具栏按钮可见。</value>
+    <comment>en:235132ff</comment>
   </data>
   <data name="General_ToolbarButtonShown" xml:space="preserve">
     <value>在工具栏中显示</value>
+    <comment>en:0bded14d</comment>
   </data>
   <data name="General_ToolbarButtonHidden" xml:space="preserve">
     <value>从工具栏中隐藏</value>
+    <comment>en:9eab8bd7</comment>
   </data>
   <data name="General_ToolbarButtonOnOffInGil" xml:space="preserve">
     <value>由「金币按钮」开关</value>
+    <comment>en:fd4705e7</comment>
   </data>
   <data name="General_Window" xml:space="preserve">
     <value>窗口</value>
+    <comment>en:19734a1b</comment>
   </data>
   <data name="General_LockToChest" xml:space="preserve">
     <value>锁定到仓库</value>
+    <comment>en:f5676ea6</comment>
   </data>
   <data name="General_LockToChestHelp" xml:space="preserve">
     <value>锁定时，设置窗口附着在部队储物柜旁。解锁后可自由拖动。</value>
+    <comment>en:27ebbefc</comment>
   </data>
   <data name="General_WindowSnapHelp" xml:space="preserve">
     <value>将设置窗口重新附着到部队储物柜旁的位置。</value>
+    <comment>en:927ebc18</comment>
   </data>
   <data name="General_ResetToDefaults" xml:space="preserve">
     <value>恢复默认</value>
+    <comment>en:0953e0d5</comment>
   </data>
   <data name="General_ResetToDefaultsHelp" xml:space="preserve">
     <value>将所有常规设置恢复为默认值。</value>
+    <comment>en:281cac00</comment>
   </data>
   <data name="Toolbar_Settings" xml:space="preserve">
     <value>设置</value>
+    <comment>en:74a883a0</comment>
   </data>
   <data name="Toolbar_Deposit" xml:space="preserve">
     <value>存入</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="Toolbar_DepositGil" xml:space="preserve">
     <value>金币</value>
+    <comment>en:1c41c2a1</comment>
   </data>
   <data name="Toolbar_DepositGilHint" xml:space="preserve">
     <value>例：1.5万、15k</value>
+    <comment>en:0f61f3d5</comment>
   </data>
   <data name="Toolbar_DepositGilAmount" xml:space="preserve">
     <value>金币
 左键：存入 {0:N0}
 右键：取回</value>
+    <comment>en:e9d17d40</comment>
   </data>
   <data name="Toolbar_GilTooltip" xml:space="preserve">
     <value>金币
 左键：存入
 右键：取回</value>
+    <comment>en:b5d7b6ac</comment>
   </data>
   <data name="Toolbar_DepositCustom" xml:space="preserve">
     <value>存入自定义列表</value>
+    <comment>en:1f809068</comment>
   </data>
   <data name="Toolbar_DepositDuplicates" xml:space="preserve">
     <value>存入同类合并</value>
+    <comment>en:73ef95b5</comment>
   </data>
   <data name="Toolbar_Crystals" xml:space="preserve">
     <value>水晶</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Toolbar_Withdraw" xml:space="preserve">
     <value>取回</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Toolbar_WithdrawCustom" xml:space="preserve">
     <value>取回自定义列表</value>
+    <comment>en:0b22c25c</comment>
   </data>
   <data name="Toolbar_WithdrawWorkshop" xml:space="preserve">
     <value>取回工房列表</value>
+    <comment>en:81322706</comment>
   </data>
   <data name="Toolbar_Sort" xml:space="preserve">
     <value>排序 / 合并</value>
+    <comment>en:95747f66</comment>
   </data>
   <data name="Gil_AmountZero" xml:space="preserve">
     <value>金额必须大于 0。</value>
+    <comment>en:1b3a03cb</comment>
   </data>
   <data name="Gil_BelowAlwaysKeep" xml:space="preserve">
     <value>你的金币（{0:N0}）低于「始终保留」阈值（{1:N0}），已阻止存入。</value>
+    <comment>en:8b734ddf</comment>
   </data>
   <data name="Gil_NothingAboveAlwaysKeep" xml:space="preserve">
     <value>扣除「始终保留」后没有可存入的金币。</value>
+    <comment>en:d6bf746d</comment>
   </data>
   <data name="Gil_ChestFull" xml:space="preserve">
     <value>部队储物柜的金币已达上限。</value>
+    <comment>en:b6185e1a</comment>
   </data>
   <data name="Gil_ChestNotLoaded" xml:space="preserve">
     <value>部队金币尚未完全加载，请重试。</value>
+    <comment>en:4aa655fe</comment>
   </data>
   <data name="Gil_ChestEmpty" xml:space="preserve">
     <value>部队储物柜没有可取回的金币。</value>
+    <comment>en:5691f6de</comment>
   </data>
   <data name="Gil_InventoryFull" xml:space="preserve">
     <value>你的金币已达上限。</value>
+    <comment>en:d934a4d3</comment>
   </data>
   <data name="Toolbar_DepositTooltip" xml:space="preserve">
     <value>存入
 点击查看分页选项</value>
+    <comment>en:0c284caa</comment>
   </data>
   <data name="Toolbar_WithdrawTooltip" xml:space="preserve">
     <value>取回
 点击查看分页选项</value>
+    <comment>en:4b2c219c</comment>
   </data>
   <data name="Toolbar_CrystalsTooltip" xml:space="preserve">
     <value>水晶
 左键：存入
 右键：取回</value>
+    <comment>en:fa57eb85</comment>
   </data>
   <data name="Toolbar_SortNoTab" xml:space="preserve">
     <value>打开一个道具页以排序或合并。跨页移动请使用整理功能。</value>
+    <comment>en:ac2944bc</comment>
   </data>
   <data name="Toolbar_SortTab" xml:space="preserve">
     <value>排序或合并第{0}页。跨页移动请使用整理功能。</value>
+    <comment>en:df94c037</comment>
   </data>
   <data name="Toolbar_DepositAll" xml:space="preserve">
     <value>存入全部</value>
+    <comment>en:bb839f09</comment>
   </data>
   <data name="Toolbar_DepositTab" xml:space="preserve">
     <value>存入第{0}页</value>
+    <comment>en:de5619b6</comment>
   </data>
   <data name="Toolbar_WithdrawAll" xml:space="preserve">
     <value>取回全部</value>
+    <comment>en:3c4343f1</comment>
   </data>
   <data name="Toolbar_WithdrawTab" xml:space="preserve">
     <value>取回第{0}页</value>
+    <comment>en:11d71958</comment>
   </data>
   <data name="Toolbar_SortByCategory" xml:space="preserve">
     <value>按分类排序</value>
+    <comment>en:b348f0b6</comment>
   </data>
   <data name="Toolbar_SortById" xml:space="preserve">
     <value>按 ID 排序</value>
+    <comment>en:9772cef8</comment>
   </data>
   <data name="Toolbar_SortByName" xml:space="preserve">
     <value>按名称排序</value>
+    <comment>en:774bd994</comment>
   </data>
   <data name="Toolbar_SortByQuantity" xml:space="preserve">
     <value>按数量排序</value>
+    <comment>en:95ecdf1b</comment>
   </data>
   <data name="Toolbar_MergeStacks" xml:space="preserve">
     <value>合并堆叠</value>
+    <comment>en:76598311</comment>
   </data>
   <data name="Toolbar_ConfirmDepositTitle" xml:space="preserve">
     <value>确认存入</value>
+    <comment>en:ed829888</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawTitle" xml:space="preserve">
     <value>确认取回</value>
+    <comment>en:ef864f48</comment>
   </data>
   <data name="Toolbar_ConfirmDepositCustom" xml:space="preserve">
     <value>存入自定义列表？</value>
+    <comment>en:be68b610</comment>
   </data>
   <data name="Toolbar_ConfirmDepositDuplicates" xml:space="preserve">
     <value>存入所有同类道具？</value>
+    <comment>en:1bfbefdb</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawCustom" xml:space="preserve">
     <value>取回自定义列表？</value>
+    <comment>en:8da29532</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawWorkshop" xml:space="preserve">
     <value>取回工房列表？</value>
+    <comment>en:53dc340c</comment>
   </data>
   <data name="Toolbar_ConfirmDepositAll" xml:space="preserve">
     <value>存入全部允许的道具？</value>
+    <comment>en:8031ca5c</comment>
   </data>
   <data name="Toolbar_ConfirmDepositTab" xml:space="preserve">
     <value>将符合条件的道具存入第{0}页？</value>
+    <comment>en:bc36ef89</comment>
   </data>
   <data name="Toolbar_ConfirmDepositGil" xml:space="preserve">
     <value>存入 {0:N0} 金币？</value>
+    <comment>en:f765f744</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawAll" xml:space="preserve">
     <value>取回全部道具？</value>
+    <comment>en:6a279daf</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawTab" xml:space="preserve">
     <value>从第{0}页取回全部道具？</value>
+    <comment>en:b8bc0ea9</comment>
   </data>
   <data name="Toolbar_DontShowAgain" xml:space="preserve">
     <value>不再显示</value>
+    <comment>en:497a0f94</comment>
   </data>
   <data name="Common_Yes" xml:space="preserve">
     <value>是</value>
+    <comment>en:85a39ab3</comment>
   </data>
   <data name="Common_No" xml:space="preserve">
     <value>否</value>
+    <comment>en:1ea442a1</comment>
   </data>
   <data name="Toolbar_Processing" xml:space="preserve">
     <value>处理中……</value>
+    <comment>en:f40a853e</comment>
   </data>
   <data name="Toolbar_Stop" xml:space="preserve">
     <value>停止</value>
+    <comment>en:cae7d57b</comment>
   </data>
   <data name="Gate_Unavailable" xml:space="preserve">
     <value>FCCH 无法运行：未登录或没有部队。</value>
+    <comment>en:c6e23856</comment>
   </data>
   <data name="Gate_WaitingForChest" xml:space="preserve">
     <value>FCCH 正在等待部队储物柜打开。</value>
+    <comment>en:9476f95e</comment>
   </data>
   <data name="Gate_OrganizerRunning" xml:space="preserve">
     <value>FCCH 正在执行整理任务。</value>
+    <comment>en:0367066b</comment>
   </data>
   <data name="Gate_Moving" xml:space="preserve">
     <value>FCCH 正在移动道具。</value>
+    <comment>en:e34b2564</comment>
   </data>
   <data name="Gate_Scanning" xml:space="preserve">
     <value>FCCH 正在扫描部队储物柜。</value>
+    <comment>en:029cd21e</comment>
   </data>
   <data name="Gate_GilMoving" xml:space="preserve">
     <value>FCCH 正在移动金币。</value>
+    <comment>en:eccb5fcc</comment>
   </data>
   <data name="Menu_AddToCustom" xml:space="preserve">
     <value>添加到自定义列表</value>
+    <comment>en:7efa0f4d</comment>
   </data>
   <data name="Menu_RemoveFromCustom" xml:space="preserve">
     <value>从自定义列表移除</value>
+    <comment>en:f8ab077b</comment>
   </data>
   <data name="Menu_AddToIgnore" xml:space="preserve">
     <value>添加到忽略列表</value>
+    <comment>en:ea9f97d4</comment>
   </data>
   <data name="Menu_RemoveFromIgnore" xml:space="preserve">
     <value>从忽略列表移除</value>
+    <comment>en:3b9795db</comment>
   </data>
   <data name="Info_TabChangelog" xml:space="preserve">
     <value>更新日志</value>
+    <comment>en:ead07c84</comment>
   </data>
   <data name="Info_TabLogs" xml:space="preserve">
     <value>日志</value>
+    <comment>en:ea2100dc</comment>
   </data>
   <data name="Info_TabCredits" xml:space="preserve">
     <value>致谢</value>
+    <comment>en:2a6b24ad</comment>
   </data>
   <data name="Info_Page" xml:space="preserve">
     <value>第 {0} / {1} 页</value>
+    <comment>en:da914a2a</comment>
   </data>
   <data name="Credits_Inspiration" xml:space="preserve">
     <value>灵感来源</value>
+    <comment>en:de74ac72</comment>
   </data>
   <data name="Credits_Contributors" xml:space="preserve">
     <value>贡献者</value>
+    <comment>en:350ad433</comment>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
     <value>取消</value>
+    <comment>en:19766ed6</comment>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>保存</value>
+    <comment>en:1509f561</comment>
   </data>
   <data name="List_Count" xml:space="preserve">
     <value>道具：{0:N0}</value>
+    <comment>en:a916b2c0</comment>
   </data>
   <data name="List_CountFiltered" xml:space="preserve">
     <value>道具：{0:N0} / {1:N0}</value>
+    <comment>en:fc826396</comment>
   </data>
   <data name="List_InList" xml:space="preserve">
     <value>已在列表</value>
+    <comment>en:43c5d9b6</comment>
   </data>
   <data name="List_Undo" xml:space="preserve">
     <value>撤销</value>
+    <comment>en:a8283ade</comment>
   </data>
   <data name="List_UndoCount" xml:space="preserve">
     <value>撤销（{0}）</value>
+    <comment>en:ed62fd43</comment>
   </data>
   <data name="List_ClearList" xml:space="preserve">
     <value>清空列表</value>
+    <comment>en:a2a6ef65</comment>
   </data>
   <data name="List_AddAll" xml:space="preserve">
     <value>全部添加 {0:N0}</value>
+    <comment>en:d688172a</comment>
   </data>
   <data name="List_FilterHint" xml:space="preserve">
     <value>筛选你的列表……</value>
+    <comment>en:5e7869bb</comment>
   </data>
   <data name="List_NoResults" xml:space="preserve">
     <value>未找到结果</value>
+    <comment>en:7d7e3605</comment>
   </data>
   <data name="List_NoMatch" xml:space="preserve">
     <value>你的列表中没有与「{0}」匹配的道具。请用上方的搜索框添加。</value>
+    <comment>en:187d324d</comment>
   </data>
   <data name="List_Remove" xml:space="preserve">
     <value>移除</value>
+    <comment>en:c3812fc4</comment>
   </data>
   <data name="List_HeaderItem" xml:space="preserve">
     <value>道具</value>
+    <comment>en:652bcc3a</comment>
   </data>
   <data name="List_HeaderMode" xml:space="preserve">
     <value>模式</value>
+    <comment>en:5e23ec6a</comment>
   </data>
   <data name="List_LoadPreset" xml:space="preserve">
     <value>载入预设……</value>
+    <comment>en:4d3878e7</comment>
   </data>
   <data name="List_DeletePreset" xml:space="preserve">
     <value>删除预设</value>
+    <comment>en:7ca52557</comment>
   </data>
   <data name="List_Export" xml:space="preserve">
     <value>导出</value>
+    <comment>en:36648955</comment>
   </data>
   <data name="List_ExportHelp" xml:space="preserve">
     <value>导出到剪贴板</value>
+    <comment>en:3ca0b570</comment>
   </data>
   <data name="List_Import" xml:space="preserve">
     <value>导入</value>
+    <comment>en:2cff9baa</comment>
   </data>
   <data name="List_EnterPresetName" xml:space="preserve">
     <value>输入预设名称：</value>
+    <comment>en:5576ed4a</comment>
   </data>
   <data name="List_ConfirmSetAll" xml:space="preserve">
     <value>将显示的 {0:N0} 个道具全部设为{1}？</value>
+    <comment>en:63529555</comment>
   </data>
   <data name="List_ConfirmSetButton" xml:space="preserve">
     <value>设置 {0:N0} 个</value>
+    <comment>en:74c76e73</comment>
   </data>
   <data name="List_UndoClear" xml:space="preserve">
     <value>清空列表（{0:N0} 个道具）</value>
+    <comment>en:a6ee1a9b</comment>
   </data>
   <data name="List_UndoPaint" xml:space="preserve">
     <value>批量设置 {0:N0} 个道具</value>
+    <comment>en:1e219a1b</comment>
   </data>
   <data name="List_UndoSetMany" xml:space="preserve">
     <value>将 {0:N0} 个道具设为{1}</value>
+    <comment>en:8c373dca</comment>
   </data>
   <data name="List_UndoSetOne" xml:space="preserve">
     <value>将 {0} 设为{1}</value>
+    <comment>en:4f1ae846</comment>
   </data>
   <data name="List_UndoRemove" xml:space="preserve">
     <value>移除 {0}</value>
+    <comment>en:dfbfd0da</comment>
   </data>
   <data name="Bulk_SetAll" xml:space="preserve">
     <value>将全部 {0:N0} 个道具设为{1}</value>
+    <comment>en:5355c0d7</comment>
   </data>
   <data name="Bulk_SetAllShown" xml:space="preserve">
     <value>将显示的 {0:N0} 个道具全部设为{1}</value>
+    <comment>en:b3a1baf3</comment>
   </data>
   <data name="Bulk_Mixed" xml:space="preserve">
     <value>{0:N0} 个道具，状态混合。全部设为{1}。</value>
+    <comment>en:e152e543</comment>
   </data>
   <data name="Bulk_MixedShown" xml:space="preserve">
     <value>显示的 {0:N0} 个道具，状态混合。全部设为{1}。</value>
+    <comment>en:0f6f0d3e</comment>
   </data>
   <data name="Custom_Empty" xml:space="preserve">
     <value>自定义列表中没有道具。请用上方的搜索框添加。</value>
+    <comment>en:b22bc953</comment>
   </data>
   <data name="Custom_HeaderQty" xml:space="preserve">
     <value>数量</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Custom_HeaderHave" xml:space="preserve">
     <value>持有</value>
+    <comment>en:c6bef7a2</comment>
   </data>
   <data name="Custom_HeaderMax" xml:space="preserve">
     <value>最大</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_QtyMax" xml:space="preserve">
     <value>最大</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_TargetMax" xml:space="preserve">
     <value>最大</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_TargetSetQuantity" xml:space="preserve">
     <value>指定数量</value>
+    <comment>en:e2c55c20</comment>
   </data>
   <data name="Custom_ModeWithdraw" xml:space="preserve">
     <value>取回</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Custom_ModeDeposit" xml:space="preserve">
     <value>存入</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="Custom_ModeBoth" xml:space="preserve">
     <value>双向</value>
+    <comment>en:b6c1d862</comment>
   </data>
   <data name="Custom_ModeTooltipWithdraw" xml:space="preserve">
     <value>取回
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:1349f9c0</comment>
   </data>
   <data name="Custom_ModeTooltipDeposit" xml:space="preserve">
     <value>存入
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:e7a782ac</comment>
   </data>
   <data name="Custom_ModeTooltipBoth" xml:space="preserve">
     <value>双向
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:16263bab</comment>
   </data>
   <data name="Custom_MaxTooltip" xml:space="preserve">
     <value>始终使用最大可用数量
 上下拖动可应用到更多行</value>
+    <comment>en:a239cf0d</comment>
   </data>
   <data name="Custom_HaveSplit" xml:space="preserve">
     <value>仓库：{0}
 背包：{1}</value>
+    <comment>en:56a755ea</comment>
   </data>
   <data name="Custom_SearchHint" xml:space="preserve">
     <value>搜索道具或分类……</value>
+    <comment>en:dd925f35</comment>
   </data>
   <data name="Custom_SavePresetHelp" xml:space="preserve">
     <value>将当前列表保存为预设</value>
+    <comment>en:ebbf8fa0</comment>
   </data>
   <data name="Custom_ImportHelp" xml:space="preserve">
     <value>导入 FCCH 字符串、Artisan 列表或 Teamcraft 文本列表（不支持网址）</value>
+    <comment>en:aa43bf36</comment>
   </data>
   <data name="Custom_SavePresetTitle" xml:space="preserve">
     <value>保存自定义预设</value>
+    <comment>en:955ce620</comment>
   </data>
   <data name="Custom_ConfirmCategoryTitle" xml:space="preserve">
     <value>添加分类</value>
+    <comment>en:aafdf428</comment>
   </data>
   <data name="Custom_ConfirmCategory" xml:space="preserve">
     <value>将{1}中的全部 {0:N0} 个道具添加到自定义列表？
 
 它们将设为取回，数量 1。</value>
+    <comment>en:634e5c18</comment>
   </data>
   <data name="Custom_ConfirmCategoryButton" xml:space="preserve">
     <value>添加 {0:N0} 个</value>
+    <comment>en:01eb1c78</comment>
   </data>
   <data name="Custom_ConfirmModeTitle" xml:space="preserve">
     <value>设置模式</value>
+    <comment>en:d0585562</comment>
   </data>
   <data name="Custom_ConfirmMaxTitle" xml:space="preserve">
     <value>设置最大</value>
+    <comment>en:1be9490c</comment>
   </data>
   <data name="Custom_ConfirmClearTitle" xml:space="preserve">
     <value>清空自定义列表</value>
+    <comment>en:56515f80</comment>
   </data>
   <data name="Custom_ConfirmClear" xml:space="preserve">
     <value>从自定义列表移除全部 {0} 个道具？</value>
+    <comment>en:991ad4cf</comment>
   </data>
   <data name="Custom_UndoAddCategory" xml:space="preserve">
     <value>从{1}添加 {0:N0} 个道具</value>
+    <comment>en:65b1d6a5</comment>
   </data>
   <data name="Custom_UndoSetQuantity" xml:space="preserve">
     <value>将 {0} 设为 {1:N0}</value>
+    <comment>en:0e62a1ee</comment>
   </data>
   <data name="Custom_UndoImport" xml:space="preserve">
     <value>导入 {0:N0} 个道具</value>
+    <comment>en:fbd65711</comment>
   </data>
   <data name="Ignore_Empty" xml:space="preserve">
     <value>忽略列表中没有道具。请用上方的搜索框添加。</value>
+    <comment>en:16bbb35e</comment>
   </data>
   <data name="Ignore_ModeBoth" xml:space="preserve">
     <value>跳过存入和取回</value>
+    <comment>en:1122f896</comment>
   </data>
   <data name="Ignore_ModeDeposit" xml:space="preserve">
     <value>跳过存入</value>
+    <comment>en:8cd7ab52</comment>
   </data>
   <data name="Ignore_ModeWithdraw" xml:space="preserve">
     <value>跳过取回</value>
+    <comment>en:9179a8df</comment>
   </data>
   <data name="Ignore_ModeNone" xml:space="preserve">
     <value>未忽略</value>
+    <comment>en:87524e45</comment>
   </data>
   <data name="Ignore_ModeTooltipBoth" xml:space="preserve">
     <value>跳过存入和取回
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:12549ba9</comment>
   </data>
   <data name="Ignore_ModeTooltipDeposit" xml:space="preserve">
     <value>跳过存入
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:c71006f6</comment>
   </data>
   <data name="Ignore_ModeTooltipWithdraw" xml:space="preserve">
     <value>跳过取回
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:c2eae512</comment>
   </data>
   <data name="Ignore_ModeTooltipNone" xml:space="preserve">
     <value>未忽略
 点击切换模式
 上下拖动可应用到更多行</value>
+    <comment>en:83a4bff6</comment>
   </data>
   <data name="Ignore_ConfirmModeBoth" xml:space="preserve">
     <value>将显示的 {0:N0} 个道具全部设为跳过存入和取回？
 
 存入和取回都会跳过它们。</value>
+    <comment>en:b6c8c7b8</comment>
   </data>
   <data name="Ignore_ConfirmModeDeposit" xml:space="preserve">
     <value>将显示的 {0:N0} 个道具全部设为跳过存入？
 
 存入会跳过它们。</value>
+    <comment>en:4319cf64</comment>
   </data>
   <data name="Ignore_ConfirmModeWithdraw" xml:space="preserve">
     <value>将显示的 {0:N0} 个道具全部设为跳过取回？
 
 取回会跳过它们。</value>
+    <comment>en:c7acbbbf</comment>
   </data>
   <data name="Ignore_SearchHint" xml:space="preserve">
     <value>搜索要忽略的道具或分类……</value>
+    <comment>en:0d0eaf0b</comment>
   </data>
   <data name="Ignore_SavePresetHelp" xml:space="preserve">
     <value>将当前忽略列表保存为预设</value>
+    <comment>en:bb433f35</comment>
   </data>
   <data name="Ignore_SavePresetTitle" xml:space="preserve">
     <value>保存忽略预设</value>
+    <comment>en:d694bc3a</comment>
   </data>
   <data name="Ignore_ConfirmCategoryTitle" xml:space="preserve">
     <value>忽略分类</value>
+    <comment>en:e2b6d3a0</comment>
   </data>
   <data name="Ignore_ConfirmCategory" xml:space="preserve">
     <value>忽略{1}中的全部 {0:N0} 个道具？
 
 在你将它们从此列表移除之前，存入和取回都会跳过它们。</value>
+    <comment>en:178bd8ea</comment>
   </data>
   <data name="Ignore_ConfirmCategoryButton" xml:space="preserve">
     <value>忽略 {0:N0} 个</value>
+    <comment>en:2045383a</comment>
   </data>
   <data name="Ignore_ConfirmModeTitle" xml:space="preserve">
     <value>设置忽略模式</value>
+    <comment>en:d5b6b0ea</comment>
   </data>
   <data name="Ignore_ConfirmClearTitle" xml:space="preserve">
     <value>清空忽略列表</value>
+    <comment>en:eba6128b</comment>
   </data>
   <data name="Ignore_ConfirmClear" xml:space="preserve">
     <value>从忽略列表移除全部 {0} 个道具？</value>
+    <comment>en:e2a85867</comment>
   </data>
   <data name="Ignore_UndoAddCategory" xml:space="preserve">
     <value>从{1}忽略 {0:N0} 个道具</value>
+    <comment>en:47770251</comment>
   </data>
   <data name="Crystals_IncludeInDeposits" xml:space="preserve">
     <value>包含在存入中</value>
+    <comment>en:0cdc86be</comment>
   </data>
   <data name="Crystals_IncludeInWithdrawals" xml:space="preserve">
     <value>包含在取回中</value>
+    <comment>en:a54736ee</comment>
   </data>
   <data name="Crystals_GlobalKeep" xml:space="preserve">
     <value>全局保留数量：</value>
+    <comment>en:79fa79b8</comment>
   </data>
   <data name="Crystals_ResetToGlobal" xml:space="preserve">
     <value>重置为全局</value>
+    <comment>en:0623ae6a</comment>
   </data>
   <data name="Crystals_ResetToGlobalHelp" xml:space="preserve">
     <value>将所有水晶重置为全局保留数量</value>
+    <comment>en:cb07ce87</comment>
   </data>
   <data name="Crystals_All" xml:space="preserve">
     <value>全部</value>
+    <comment>en:b5c7aed7</comment>
   </data>
   <data name="Crystals_Shards" xml:space="preserve">
     <value>碎晶</value>
+    <comment>en:6fa80e72</comment>
   </data>
   <data name="Crystals_Crystals" xml:space="preserve">
     <value>水晶</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Crystals_Clusters" xml:space="preserve">
     <value>晶簇</value>
+    <comment>en:92d5e4c5</comment>
   </data>
   <data name="Crystals_Fire" xml:space="preserve">
     <value>火</value>
+    <comment>en:c141faa8</comment>
   </data>
   <data name="Crystals_Ice" xml:space="preserve">
     <value>冰</value>
+    <comment>en:2a1a6355</comment>
   </data>
   <data name="Crystals_Wind" xml:space="preserve">
     <value>风</value>
+    <comment>en:d151346f</comment>
   </data>
   <data name="Crystals_Earth" xml:space="preserve">
     <value>土</value>
+    <comment>en:b7c9b5cc</comment>
   </data>
   <data name="Crystals_Lightning" xml:space="preserve">
     <value>雷</value>
+    <comment>en:41e68f2c</comment>
   </data>
   <data name="Crystals_Water" xml:space="preserve">
     <value>水</value>
+    <comment>en:7ca7dea9</comment>
   </data>
   <data name="Crystals_Legend" xml:space="preserve">
     <value>左键：开关  |  右键：设置保留（= 全局则清除）  |  * = 单独设置</value>
+    <comment>en:6da6a66e</comment>
   </data>
   <data name="Crystals_Deposit" xml:space="preserve">
     <value>存入水晶</value>
+    <comment>en:adfef678</comment>
   </data>
   <data name="Crystals_Withdraw" xml:space="preserve">
     <value>取回水晶</value>
+    <comment>en:6d48b912</comment>
   </data>
   <data name="List_ImportHelp" xml:space="preserve">
     <value>从剪贴板导入</value>
+    <comment>en:d4f151cd</comment>
   </data>
   <data name="Org_Move" xml:space="preserve">
     <value>移动</value>
+    <comment>en:6ecc3df6</comment>
   </data>
   <data name="Org_Sort" xml:space="preserve">
     <value>排序</value>
+    <comment>en:bec69036</comment>
   </data>
   <data name="Org_InProgress" xml:space="preserve">
     <value>操作进行中</value>
+    <comment>en:e48fedcd</comment>
   </data>
   <data name="Org_MoveHelp" xml:space="preserve">
     <value>在页之间转移道具</value>
+    <comment>en:9f8326be</comment>
   </data>
   <data name="Org_SortHelp" xml:space="preserve">
     <value>在页内重新排列道具</value>
+    <comment>en:3e2fa488</comment>
   </data>
   <data name="Org_TransferSettings" xml:space="preserve">
     <value>转移设置</value>
+    <comment>en:dc84f4f4</comment>
   </data>
   <data name="Org_TabLabel" xml:space="preserve">
     <value>页：</value>
+    <comment>en:e76128b8</comment>
   </data>
   <data name="Org_From" xml:space="preserve">
     <value>从：</value>
+    <comment>en:dc45d36f</comment>
   </data>
   <data name="Org_To" xml:space="preserve">
     <value>到：</value>
+    <comment>en:2b5fc5c9</comment>
   </data>
   <data name="Org_TabHelp" xml:space="preserve">
     <value>要整理道具的页</value>
+    <comment>en:ee9a4a66</comment>
   </data>
   <data name="Org_FromHelp" xml:space="preserve">
     <value>取出道具的来源页</value>
+    <comment>en:3ab3ca27</comment>
   </data>
   <data name="Org_ToHelp" xml:space="preserve">
     <value>放入道具的目标页</value>
+    <comment>en:811a29d0</comment>
   </data>
   <data name="Org_Filter" xml:space="preserve">
     <value>筛选</value>
+    <comment>en:638e249f</comment>
   </data>
   <data name="Org_Include" xml:space="preserve">
     <value>包含{0}</value>
+    <comment>en:81769250</comment>
   </data>
   <data name="Org_SortOrder" xml:space="preserve">
     <value>排序方式</value>
+    <comment>en:e604fe94</comment>
   </data>
   <data name="Org_SortCategory" xml:space="preserve">
     <value>分类</value>
+    <comment>en:292c06f0</comment>
   </data>
   <data name="Org_SortId" xml:space="preserve">
     <value>ID</value>
+    <comment>en:3843971d</comment>
   </data>
   <data name="Org_SortName" xml:space="preserve">
     <value>名称</value>
+    <comment>en:dcd1d522</comment>
   </data>
   <data name="Org_SortQty" xml:space="preserve">
     <value>数量</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Org_SortOrderHelp" xml:space="preserve">
     <value>道具的排序方式</value>
+    <comment>en:17cbc83f</comment>
   </data>
   <data name="Org_Reverse" xml:space="preserve">
     <value>倒序</value>
+    <comment>en:fae1c6f1</comment>
   </data>
   <data name="Org_ReverseHelp" xml:space="preserve">
     <value>反转排序顺序</value>
+    <comment>en:5e93e56e</comment>
   </data>
   <data name="Org_Preview" xml:space="preserve">
     <value>预览（{0} 个道具）</value>
+    <comment>en:5660ee6b</comment>
   </data>
   <data name="Org_HeaderItemName" xml:space="preserve">
     <value>道具名称</value>
+    <comment>en:06d4918f</comment>
   </data>
   <data name="Org_HeaderQty" xml:space="preserve">
     <value>数量</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Org_HeaderCategory" xml:space="preserve">
     <value>分类</value>
+    <comment>en:292c06f0</comment>
   </data>
   <data name="Org_WillMerge" xml:space="preserve">
     <value>将与已有堆叠合并</value>
+    <comment>en:bf5b119d</comment>
   </data>
   <data name="Org_ClickCheck" xml:space="preserve">
     <value>点击「检查」以预览……</value>
+    <comment>en:0a78f7e8</comment>
   </data>
   <data name="Org_StatusSorting" xml:space="preserve">
     <value>状态：排序中……</value>
+    <comment>en:e74c5978</comment>
   </data>
   <data name="Org_StatusRunning" xml:space="preserve">
     <value>状态：进行中（{0}/{1}）</value>
+    <comment>en:f086c859</comment>
   </data>
   <data name="Org_StatusCompleted" xml:space="preserve">
     <value>状态：已完成！</value>
+    <comment>en:238a0a2a</comment>
   </data>
   <data name="Org_Status" xml:space="preserve">
     <value>状态：{0}</value>
+    <comment>en:390591ea</comment>
   </data>
   <data name="Org_StatusReady" xml:space="preserve">
     <value>状态：就绪（{0} 个道具）</value>
+    <comment>en:e329f32b</comment>
   </data>
   <data name="Org_PlayerSlots" xml:space="preserve">
     <value>| 背包：{0}</value>
+    <comment>en:ee2fd82d</comment>
   </data>
   <data name="Org_PlayerSlotsHelp" xml:space="preserve">
     <value>玩家背包的空位</value>
+    <comment>en:df644e13</comment>
   </data>
   <data name="Org_DestSlots" xml:space="preserve">
     <value>| 目标：{0}</value>
+    <comment>en:ff0bc93a</comment>
   </data>
   <data name="Org_DestSlotsHelp" xml:space="preserve">
     <value>目标处的空位</value>
+    <comment>en:05201e57</comment>
   </data>
   <data name="Org_StatusNotChecked" xml:space="preserve">
     <value>状态：未检查</value>
+    <comment>en:26c1f045</comment>
   </data>
   <data name="Org_Cancel" xml:space="preserve">
     <value>取消</value>
+    <comment>en:19766ed6</comment>
   </data>
   <data name="Org_Check" xml:space="preserve">
     <value>检查</value>
+    <comment>en:9d60841e</comment>
   </data>
   <data name="Org_MoveItems" xml:space="preserve">
     <value>移动道具</value>
+    <comment>en:536bc547</comment>
   </data>
   <data name="Org_SortItems" xml:space="preserve">
     <value>排序道具</value>
+    <comment>en:41e38107</comment>
   </data>
   <data name="Org_SameTabHelp" xml:space="preserve">
     <value>来源和目标不能相同</value>
+    <comment>en:4bf4a8b4</comment>
   </data>
   <data name="Org_CancelHelp" xml:space="preserve">
     <value>取消当前操作</value>
+    <comment>en:898afd0d</comment>
   </data>
   <data name="Org_ExecuteHelp" xml:space="preserve">
     <value>执行操作</value>
+    <comment>en:2d795329</comment>
   </data>
   <data name="Org_CheckHelp" xml:space="preserve">
     <value>检查操作是否可行</value>
+    <comment>en:b415a098</comment>
   </data>
   <data name="Org_FilterAllItems" xml:space="preserve">
     <value>全部道具</value>
+    <comment>en:477730fc</comment>
   </data>
   <data name="Org_FilterMedMeals" xml:space="preserve">
     <value>药品/食物</value>
+    <comment>en:df6f4b8e</comment>
   </data>
   <data name="Org_CategoryEquipment" xml:space="preserve">
     <value>装备</value>
+    <comment>en:7f2465ac</comment>
   </data>
   <data name="Org_CategoryMedicineMeals" xml:space="preserve">
     <value>药品/食物</value>
+    <comment>en:fb645f58</comment>
   </data>
   <data name="Org_CategoryMaterials" xml:space="preserve">
     <value>素材</value>
+    <comment>en:fd10a146</comment>
   </data>
   <data name="Org_CategoryMateria" xml:space="preserve">
     <value>魔晶石</value>
+    <comment>en:b237127a</comment>
   </data>
   <data name="Org_CategoryRegistrable" xml:space="preserve">
     <value>可登记</value>
+    <comment>en:c10768e2</comment>
   </data>
   <data name="Org_CategoryDye" xml:space="preserve">
     <value>染剂</value>
+    <comment>en:5930c048</comment>
   </data>
   <data name="Org_CategoryHousing" xml:space="preserve">
     <value>房屋</value>
+    <comment>en:76f5ad67</comment>
   </data>
   <data name="Org_CategoryGardening" xml:space="preserve">
     <value>园艺</value>
+    <comment>en:0fe4b0b9</comment>
   </data>
   <data name="Org_CategoryMisc" xml:space="preserve">
     <value>其他</value>
+    <comment>en:048cb0a3</comment>
   </data>
   <data name="Org_CategoryUnknown" xml:space="preserve">
     <value>未知</value>
+    <comment>en:b764cdc0</comment>
   </data>
   <data name="Org_PlayerInventory" xml:space="preserve">
     <value>玩家背包</value>
+    <comment>en:76e5b833</comment>
   </data>
   <data name="Org_Tab" xml:space="preserve">
     <value>第{0}页</value>
+    <comment>en:675919b9</comment>
   </data>
   <data name="Org_NoModifyAccess" xml:space="preserve">
     <value>你没有该页的修改权限。</value>
+    <comment>en:2c33ed66</comment>
   </data>
   <data name="Org_SortItemTabsOnly" xml:space="preserve">
     <value>只能对道具页排序。</value>
+    <comment>en:2570124a</comment>
   </data>
   <data name="Org_NoMatch" xml:space="preserve">
     <value>没有道具符合当前筛选。</value>
+    <comment>en:c6fe484d</comment>
   </data>
   <data name="Org_SortSameTab" xml:space="preserve">
     <value>排序模式要求来源和目标为同一页。</value>
+    <comment>en:3fce45b0</comment>
   </data>
   <data name="Org_MoveSameTab" xml:space="preserve">
     <value>移动操作的来源和目标不能相同。</value>
+    <comment>en:704172b3</comment>
   </data>
   <data name="Org_NeedPlayerSlots" xml:space="preserve">
     <value>需要背包空位 {0} 个，现有 {1} 个</value>
+    <comment>en:32fb5bd2</comment>
   </data>
   <data name="Org_NeedDestSlots" xml:space="preserve">
     <value>需要目标空位 {0} 个，现有 {1} 个</value>
+    <comment>en:ee5b5949</comment>
   </data>
   <data name="Org_ChestClosed" xml:space="preserve">
     <value>部队储物柜意外关闭。</value>
+    <comment>en:b431edae</comment>
   </data>
   <data name="Org_VerifyFailed" xml:space="preserve">
     <value>校验失败：Item#{0}：预期 {1}，实际 {2}</value>
+    <comment>en:c5f8ee47</comment>
   </data>
   <data name="Org_JobRunning" xml:space="preserve">
     <value>已有任务在运行。</value>
+    <comment>en:959a58b0</comment>
   </data>
   <data name="Org_CheckInvalid" xml:space="preserve">
     <value>检查未通过：{0}</value>
+    <comment>en:ec98adc5</comment>
   </data>
   <data name="Workshop_Header" xml:space="preserve">
     <value>项目（{0}）| 材料：{1}，缺少 {2}</value>
+    <comment>en:5da004c6</comment>
   </data>
   <data name="Workshop_NoProjects" xml:space="preserve">
     <value>没有工房项目。</value>
+    <comment>en:a5fdd1c2</comment>
   </data>
   <data name="Workshop_UseSearch" xml:space="preserve">
     <value>请用下方的搜索添加。</value>
+    <comment>en:a9aee307</comment>
   </data>
   <data name="Workshop_TotalMaterials" xml:space="preserve">
     <value>所需材料总计（{0}）</value>
+    <comment>en:996c8720</comment>
   </data>
   <data name="Workshop_NoMaterials" xml:space="preserve">
     <value>不需要材料。</value>
+    <comment>en:f7c85720</comment>
   </data>
   <data name="Workshop_HeaderMaterial" xml:space="preserve">
     <value>材料</value>
+    <comment>en:616cb218</comment>
   </data>
   <data name="Workshop_HeaderNeed" xml:space="preserve">
     <value>需要</value>
+    <comment>en:4c2bc9a0</comment>
   </data>
   <data name="Workshop_HeaderHave" xml:space="preserve">
     <value>持有</value>
+    <comment>en:c6bef7a2</comment>
   </data>
   <data name="Workshop_HeaderDiff" xml:space="preserve">
     <value>差额</value>
+    <comment>en:7ecf4628</comment>
   </data>
   <data name="Workshop_Withdraw" xml:space="preserve">
     <value>取回</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Workshop_WithdrawHelp" xml:space="preserve">
     <value>取回这些项目的全部材料</value>
+    <comment>en:62b3a5ab</comment>
   </data>
   <data name="Workshop_Clear" xml:space="preserve">
     <value>清空</value>
+    <comment>en:83b12c22</comment>
   </data>
   <data name="Workshop_ClearHelp" xml:space="preserve">
     <value>清空项目列表</value>
+    <comment>en:d6f3429c</comment>
   </data>
   <data name="Workshop_WsQueue" xml:space="preserve">
     <value>WS 队列</value>
+    <comment>en:141e2ce2</comment>
   </data>
   <data name="Workshop_WsQueueHelp" xml:space="preserve">
     <value>将项目加入 Workshoppa 队列</value>
+    <comment>en:1debc551</comment>
   </data>
   <data name="Workshop_WsClear" xml:space="preserve">
     <value>WS 清空</value>
+    <comment>en:b18645a9</comment>
   </data>
   <data name="Workshop_WsClearHelp" xml:space="preserve">
     <value>清空 Workshoppa 的队列</value>
+    <comment>en:b5971a81</comment>
   </data>
   <data name="Workshop_SearchHint" xml:space="preserve">
     <value>搜索工房项目……</value>
+    <comment>en:353b756a</comment>
   </data>
   <data name="Workshop_NoProjectsFound" xml:space="preserve">
     <value>未找到项目</value>
+    <comment>en:960acc93</comment>
   </data>
   <data name="Workshop_Refresh" xml:space="preserve">
     <value>刷新</value>
+    <comment>en:0e916101</comment>
   </data>
   <data name="Workshop_RefreshHelp" xml:space="preserve">
     <value>刷新仓库数据</value>
+    <comment>en:abb5dcc4</comment>
   </data>
   <data name="Workshop_RefreshHelpClosed" xml:space="preserve">
     <value>刷新仓库数据
 打开部队储物柜以更新。</value>
+    <comment>en:bc0f4f6d</comment>
   </data>
   <data name="Workshop_Ready" xml:space="preserve">
     <value>就绪</value>
+    <comment>en:565339bc</comment>
   </data>
   <data name="Workshop_MaxCraftable" xml:space="preserve">
     <value>最大可制作数</value>
+    <comment>en:a56001e9</comment>
   </data>
   <data name="Workshop_SavePresetHelp" xml:space="preserve">
     <value>将当前项目保存为预设</value>
+    <comment>en:9d7f704e</comment>
   </data>
   <data name="Workshop_SavePresetTitle" xml:space="preserve">
     <value>保存工房预设</value>
+    <comment>en:a5b063a9</comment>
   </data>
   <data name="Org_MergeItemTabsOnly" xml:space="preserve">
     <value>只能对道具页合并。</value>
+    <comment>en:52432b72</comment>
   </data>
   <data name="Chat_TabRange" xml:space="preserve">
     <value>页数必须为 1-5。</value>
+    <comment>en:4529e0df</comment>
   </data>
   <data name="Chat_TabLocked" xml:space="preserve">
     <value>第{0}页尚未解锁。</value>
+    <comment>en:77e6df11</comment>
   </data>
   <data name="Chat_TabNoWithdrawPermission" xml:space="preserve">
     <value>第{0}页：没有取回权限。</value>
+    <comment>en:796d2080</comment>
   </data>
   <data name="Chat_TabNoDepositPermission" xml:space="preserve">
     <value>第{0}页：没有存入权限。</value>
+    <comment>en:418b64ff</comment>
   </data>
   <data name="Chat_TabNoWithdrawAccess" xml:space="preserve">
     <value>第{0}页：无法取回。</value>
+    <comment>en:4b466371</comment>
   </data>
   <data name="Chat_TabNotDepositable" xml:space="preserve">
     <value>第{0}页：无法存入（权限 / 不可用）。</value>
+    <comment>en:67c04751</comment>
   </data>
   <data name="Chat_NothingToDeposit" xml:space="preserve">
     <value>没有可存入的道具。</value>
+    <comment>en:8cc21f35</comment>
   </data>
   <data name="Chat_NothingToWithdraw" xml:space="preserve">
     <value>没有可取回的道具。</value>
+    <comment>en:b6e953ed</comment>
   </data>
   <data name="Chat_NothingToDepositTab" xml:space="preserve">
     <value>没有可存入第{0}页的道具。</value>
+    <comment>en:a6152627</comment>
   </data>
   <data name="Chat_NoItemsToDeposit" xml:space="preserve">
     <value>没有要存入的道具。</value>
+    <comment>en:1f608520</comment>
   </data>
   <data name="Chat_NoItemsToWithdraw" xml:space="preserve">
     <value>没有要取回的道具。</value>
+    <comment>en:0a56f258</comment>
   </data>
   <data name="Chat_NoItemsToDepositTab" xml:space="preserve">
     <value>没有要存入第{0}页的道具。</value>
+    <comment>en:c8edf108</comment>
   </data>
   <data name="Chat_NoItemsToWithdrawTab" xml:space="preserve">
     <value>第{0}页没有要取回的道具。</value>
+    <comment>en:b6c421cd</comment>
   </data>
   <data name="Chat_NoDuplicates" xml:space="preserve">
     <value>没有可存入的同类道具。</value>
+    <comment>en:2a281ef6</comment>
   </data>
   <data name="Chat_NoMaterials" xml:space="preserve">
     <value>没有找到要取回的材料。</value>
+    <comment>en:1cdd44cb</comment>
   </data>
   <data name="Chat_NoRequestedItems" xml:space="preserve">
     <value>没有要存入的指定道具。</value>
+    <comment>en:24767812</comment>
   </data>
   <data name="Chat_NoCustomToDeposit" xml:space="preserve">
     <value>没有要存入的自定义道具。</value>
+    <comment>en:a13a96f6</comment>
   </data>
   <data name="Chat_NoCustomToWithdraw" xml:space="preserve">
     <value>没有要取回的自定义道具。</value>
+    <comment>en:7e39c44c</comment>
   </data>
   <data name="Chat_CustomDepositEmpty" xml:space="preserve">
     <value>自定义存入列表为空。</value>
+    <comment>en:f894628f</comment>
   </data>
   <data name="Chat_CustomWithdrawEmpty" xml:space="preserve">
     <value>自定义取回列表为空。</value>
+    <comment>en:27c6009d</comment>
   </data>
   <data name="Chat_WorkshopEmpty" xml:space="preserve">
     <value>工房列表为空。</value>
+    <comment>en:23365cff</comment>
   </data>
   <data name="Chat_Stopped" xml:space="preserve">
     <value>已停止。</value>
+    <comment>en:f8ec77e7</comment>
   </data>
   <data name="Chat_StoppedChestClosed" xml:space="preserve">
     <value>已停止 · 部队储物柜已关闭。</value>
+    <comment>en:6163bbc9</comment>
   </data>
   <data name="Chat_StoppedStuck" xml:space="preserve">
     <value>已停止 · 游戏未确认上一次仓库移动。</value>
+    <comment>en:47cb6c13</comment>
   </data>
   <data name="Chat_StoppedRefusals" xml:space="preserve">
     <value>{0}被拒绝 {1} 次后已停止（权限 / 已满 / 堆叠上限）。</value>
+    <comment>en:f5ba103f</comment>
   </data>
   <data name="Chat_ChestTimeout" xml:space="preserve">
     <value>FCCH：仓库未能及时打开，命令已取消。</value>
+    <comment>en:1fd5086c</comment>
   </data>
   <data name="Chat_NoChestNearby" xml:space="preserve">
     <value>附近找不到「部队储物柜」。</value>
+    <comment>en:ad8e7dd9</comment>
   </data>
   <data name="Chat_IndexTimeout" xml:space="preserve">
     <value>索引超时，请重试。</value>
+    <comment>en:1d1bb71c</comment>
   </data>
   <data name="Chat_FastMoveNoTab" xml:space="preserve">
     <value>快速移动：请打开一页，或按住 1-5 选择页。</value>
+    <comment>en:c8f6f1ec</comment>
   </data>
   <data name="Chat_AddedToCustom" xml:space="preserve">
     <value>已将 {0} 添加到自定义列表。</value>
+    <comment>en:c37bc5d3</comment>
   </data>
   <data name="Chat_AddedToIgnore" xml:space="preserve">
     <value>已将 {0} 添加到忽略列表。</value>
+    <comment>en:675e4193</comment>
   </data>
   <data name="Chat_RemovedFromCustom" xml:space="preserve">
     <value>已将 {0} 从自定义列表移除。</value>
+    <comment>en:b52fa8f8</comment>
   </data>
   <data name="Chat_RemovedFromIgnore" xml:space="preserve">
     <value>已将 {0} 从忽略列表移除。</value>
+    <comment>en:14c8da51</comment>
   </data>
   <data name="Chat_CrystalsOnly" xml:space="preserve">
     <value>第6页：仅限水晶。</value>
+    <comment>en:a8d6aa35</comment>
   </data>
   <data name="Chat_NotCrystal" xml:space="preserve">
     <value>不是水晶。</value>
+    <comment>en:7453bd82</comment>
   </data>
   <data name="Chat_NoCrystalDeposit" xml:space="preserve">
     <value>没有水晶页的存入权限。</value>
+    <comment>en:f627a565</comment>
   </data>
   <data name="Chat_NoCrystalWithdraw" xml:space="preserve">
     <value>没有水晶页的取回权限。</value>
+    <comment>en:e4b89d21</comment>
   </data>
   <data name="Chat_CrystalNothingToDeposit" xml:space="preserve">
     <value>没有可存入的（已达保留量 / 无 / 已满）。</value>
+    <comment>en:70e057ed</comment>
   </data>
   <data name="Chat_CrystalNothingToWithdraw" xml:space="preserve">
     <value>没有可取回的（已达 9999 / 为空）。</value>
+    <comment>en:68d5bf52</comment>
   </data>
   <data name="Chat_SkippedDc" xml:space="preserve">
     <value>已跳过 dc（水晶）。</value>
+    <comment>en:af169630</comment>
   </data>
   <data name="Chat_SkippedWc" xml:space="preserve">
     <value>已跳过 wc（水晶）。</value>
+    <comment>en:00fcbbec</comment>
   </data>
   <data name="Chat_SkippedGd" xml:space="preserve">
     <value>已跳过 gd（金币）。</value>
+    <comment>en:48127d99</comment>
   </data>
   <data name="Chat_SkippedGw" xml:space="preserve">
     <value>已跳过 gw（金币）。</value>
+    <comment>en:4231b458</comment>
   </data>
   <data name="Chat_GilWithdrawNoRank" xml:space="preserve">
     <value>你的部队阶级无权取回金币。</value>
+    <comment>en:6d1a07ce</comment>
   </data>
   <data name="Chat_OpenChestForGilDeposit" xml:space="preserve">
     <value>请打开部队储物柜以存入金币。</value>
+    <comment>en:f35029ff</comment>
   </data>
   <data name="Chat_OpenChestForGilWithdraw" xml:space="preserve">
     <value>请打开部队储物柜以取回金币。</value>
+    <comment>en:4e8ec419</comment>
   </data>
   <data name="Chat_NoGilToDeposit" xml:space="preserve">
     <value>没有可存入的金币（受限制）。</value>
+    <comment>en:4bd91b3b</comment>
   </data>
   <data name="Chat_NoGilToWithdraw" xml:space="preserve">
     <value>没有可取回的金币（受限制）。</value>
+    <comment>en:44fb2800</comment>
   </data>
   <data name="Chat_GilDeposited" xml:space="preserve">
     <value>已存入 {0:N0} 金币。</value>
+    <comment>en:b8936f84</comment>
   </data>
   <data name="Chat_GilDepositedClamped" xml:space="preserve">
     <value>已存入 {0:N0} 金币（请求 {1:N0}，已按上限调整）。</value>
+    <comment>en:991e64cd</comment>
   </data>
   <data name="Chat_GilWithdrew" xml:space="preserve">
     <value>已取回 {0:N0} 金币。</value>
+    <comment>en:715019c8</comment>
   </data>
   <data name="Chat_GilWithdrewClamped" xml:space="preserve">
     <value>已取回 {0:N0} 金币（请求 {1:N0}，已按上限调整）。</value>
+    <comment>en:4fdd3de2</comment>
   </data>
   <data name="Chat_GilTimeout" xml:space="preserve">
     <value>未移动 · 金币转移超时。</value>
+    <comment>en:5649ce24</comment>
   </data>
   <data name="Chat_GdUsage" xml:space="preserve">
     <value>用法：/fcch gd &lt;金额&gt; · 15k、5m、50%、all</value>
+    <comment>en:446f1cba</comment>
   </data>
   <data name="Chat_GwUsage" xml:space="preserve">
     <value>用法：/fcch gw &lt;金额&gt; · 15k、5m、50%、all</value>
+    <comment>en:282934c0</comment>
   </data>
   <data name="Chat_GilAmountRequired" xml:space="preserve">
     <value>需要输入金额。</value>
+    <comment>en:e0e10c4d</comment>
   </data>
   <data name="Chat_GilAtAlwaysKeep" xml:space="preserve">
     <value>你的金币（{0:N0}）不高于「始终保留」（{1:N0}）。</value>
+    <comment>en:135075f7</comment>
   </data>
   <data name="Chat_GilInvalidFormat" xml:space="preserve">
     <value>格式无效。可用：15000、15k、15.1k、15m、50% 或 all。</value>
+    <comment>en:231b949b</comment>
   </data>
   <data name="Chat_GilParseFailed" xml:space="preserve">
     <value>无法解析数值。</value>
+    <comment>en:85336712</comment>
   </data>
   <data name="Chat_GilPercentRange" xml:space="preserve">
     <value>百分比必须在 1 到 100 之间。</value>
+    <comment>en:a470dc36</comment>
   </data>
   <data name="Chat_GilPercentRoundsToZero" xml:space="preserve">
     <value>{1:N0} 金币的 {0:N0}% 向下取整后为零。</value>
+    <comment>en:d52a6f55</comment>
   </data>
   <data name="Chat_GilNotWhole" xml:space="preserve">
     <value>结果 {0:N2} 不是整数。如需精确金额（如 {1:N0}），请直接输入数值。</value>
+    <comment>en:69ac4d05</comment>
   </data>
   <data name="Chat_GilAmountRange" xml:space="preserve">
     <value>金额必须在 1 到 {0:N0} 之间。</value>
+    <comment>en:27dbd7b2</comment>
   </data>
   <data name="Chat_TabSorted" xml:space="preserve">
     <value>该页已排好序。</value>
+    <comment>en:676e7f42</comment>
   </data>
   <data name="Chat_SortAborted" xml:space="preserve">
     <value>已中止 · 排序需要 {0} 次移动（上限 {1}）。</value>
+    <comment>en:04d0e7ac</comment>
   </data>
   <data name="Chat_SortIncomplete" xml:space="preserve">
     <value>未能完全排序（冲突或权限不足）。</value>
+    <comment>en:ffd96711</comment>
   </data>
   <data name="Chat_Sorted" xml:space="preserve">
     <value>已排序{0} · {1} 次移动。</value>
+    <comment>en:1660362f</comment>
   </data>
   <data name="Chat_StacksMerged" xml:space="preserve">
     <value>堆叠已合并。</value>
+    <comment>en:c4e5295e</comment>
   </data>
   <data name="Chat_MergeAborted" xml:space="preserve">
     <value>已中止 · 合并需要 {0} 次移动（上限 {1}）。</value>
+    <comment>en:20577a3f</comment>
   </data>
   <data name="Chat_MergeIncomplete" xml:space="preserve">
     <value>未能完全合并（冲突或权限不足）。</value>
+    <comment>en:76be5e47</comment>
   </data>
   <data name="Chat_Merged" xml:space="preserve">
     <value>已合并{0} · {1} 次移动。</value>
+    <comment>en:8b68a8f7</comment>
   </data>
   <data name="Chat_OrgMoved" xml:space="preserve">
     <value>已将 {0} 个道具移到{1}。</value>
+    <comment>en:52db000a</comment>
   </data>
   <data name="Chat_OrgCompleted" xml:space="preserve">
     <value>整理任务已完成。</value>
+    <comment>en:593dd432</comment>
   </data>
   <data name="Move_NothingMoved" xml:space="preserve">
     <value>未移动任何道具</value>
+    <comment>en:3401fb63</comment>
   </data>
   <data name="Move_Moved" xml:space="preserve">
     <value>已移动 {0}/{1}</value>
+    <comment>en:6819e905</comment>
   </data>
   <data name="Move_Refused" xml:space="preserve">
     <value>{0} 个被拒绝</value>
+    <comment>en:99959f9d</comment>
   </data>
   <data name="Move_Blocked" xml:space="preserve">
     <value>{0} 个已跳过（被阻止）</value>
+    <comment>en:f99394e2</comment>
   </data>
   <data name="Move_NotMoved" xml:space="preserve">
     <value>{0}未移动</value>
+    <comment>en:2b13a449</comment>
   </data>
   <data name="Move_DidNotFit" xml:space="preserve">
     <value>{0}放不下（{1}）</value>
+    <comment>en:62ee31ac</comment>
   </data>
   <data name="Move_StacksFull" xml:space="preserve">
     <value>堆叠已满</value>
+    <comment>en:1b334486</comment>
   </data>
   <data name="Move_InventoryFull" xml:space="preserve">
     <value>背包已满</value>
+    <comment>en:52819356</comment>
   </data>
   <data name="Move_NamesTwo" xml:space="preserve">
     <value>{0}和{1}</value>
+    <comment>en:cc245b68</comment>
   </data>
   <data name="Move_NamesMore" xml:space="preserve">
     <value>{0}、{1} +{2}</value>
+    <comment>en:c7ebbae7</comment>
   </data>
   <data name="Move_Separator" xml:space="preserve">
     <value> · </value>
+    <comment>en:588da410</comment>
   </data>
   <data name="Move_End" xml:space="preserve">
     <value>。</value>
+    <comment>en:cdb4ee2a</comment>
   </data>
   <data name="Import_EmptyClipboard" xml:space="preserve">
     <value>剪贴板为空。</value>
+    <comment>en:c295a530</comment>
   </data>
   <data name="Import_WrongTab" xml:space="preserve">
     <value>剪贴板中是其他页的数据（不是{0}）。</value>
+    <comment>en:a1941b18</comment>
   </data>
   <data name="Import_InvalidFormat" xml:space="preserve">
     <value>剪贴板中没有有效的 FCCH 导出数据。</value>
+    <comment>en:031b3e3f</comment>
   </data>
   <data name="Import_ParseError" xml:space="preserve">
     <value>无法解析导出数据，数据可能已损坏。</value>
+    <comment>en:86d42cb7</comment>
   </data>
   <data name="Import_MalformedTeamcraft" xml:space="preserve">
     <value>剪贴板内容像是 Teamcraft 列表，但无法读取。</value>
+    <comment>en:3f69295b</comment>
   </data>
   <data name="Import_TeamcraftUrl" xml:space="preserve">
     <value>请粘贴 Teamcraft 文本列表，而不是网址。</value>
+    <comment>en:62cf6d77</comment>
   </data>
   <data name="Import_EmptyArtisan" xml:space="preserve">
     <value>剪贴板是 Artisan 列表，但没有可制作的道具。</value>
+    <comment>en:966690a8</comment>
   </data>
   <data name="Import_Unknown" xml:space="preserve">
     <value>未知错误。</value>
+    <comment>en:8cc08731</comment>
   </data>
   <data name="Chat_CategoryAlreadyInList" xml:space="preserve">
     <value>{1}的全部 {0:N0} 个已在列表中。</value>
+    <comment>en:0ea5a7a0</comment>
   </data>
   <data name="Chat_CategoryAddedDupes" xml:space="preserve">
     <value>已从{1}添加 +{0:N0}（{2:N0} 个重复）。</value>
+    <comment>en:617e3b4f</comment>
   </data>
   <data name="Chat_CategoryAdded" xml:space="preserve">
     <value>已从{1}添加 +{0:N0}。</value>
+    <comment>en:de9f2ca8</comment>
   </data>
   <data name="Chat_CategoryAlreadyIgnored" xml:space="preserve">
     <value>{1}的全部 {0:N0} 个已被忽略。</value>
+    <comment>en:75bac2fb</comment>
   </data>
   <data name="Chat_CategoryIgnoringDupes" xml:space="preserve">
     <value>已从{1}忽略 +{0:N0}（{2:N0} 个重复）。</value>
+    <comment>en:82a9f852</comment>
   </data>
   <data name="Chat_CategoryIgnoring" xml:space="preserve">
     <value>已从{1}忽略 +{0:N0}。</value>
+    <comment>en:f8ed76a8</comment>
   </data>
   <data name="Chat_CustomCopied" xml:space="preserve">
     <value>已将自定义列表复制到剪贴板。</value>
+    <comment>en:2178645c</comment>
   </data>
   <data name="Chat_CustomExportFailed" xml:space="preserve">
     <value>自定义列表导出失败。</value>
+    <comment>en:57aa1220</comment>
   </data>
   <data name="Chat_ImportNothing" xml:space="preserve">
     <value>没有可导入的内容，所有道具都被跳过。</value>
+    <comment>en:7869b430</comment>
   </data>
   <data name="Chat_Imported" xml:space="preserve">
     <value>已导入 {0:N0} 个</value>
+    <comment>en:cce7a64e</comment>
   </data>
   <data name="Chat_ImportSkipped" xml:space="preserve">
     <value>{0:N0} 个已跳过（无法存入仓库）</value>
+    <comment>en:19cc82a2</comment>
   </data>
   <data name="Chat_ImportNotFound" xml:space="preserve">
     <value>未找到：{0}</value>
+    <comment>en:9ccf63df</comment>
   </data>
   <data name="Chat_NamesTwo" xml:space="preserve">
     <value>{0}和{1}</value>
+    <comment>en:8bfee721</comment>
   </data>
   <data name="Chat_NamesThree" xml:space="preserve">
     <value>{0}、{1}和{2}</value>
+    <comment>en:d528eb4c</comment>
   </data>
   <data name="Chat_NamesMore" xml:space="preserve">
     <value>{0}、{1}及其他 {2:N0} 项</value>
+    <comment>en:58053229</comment>
   </data>
   <data name="Chat_IgnoreCopied" xml:space="preserve">
     <value>已将忽略列表复制到剪贴板。</value>
+    <comment>en:287ecaeb</comment>
   </data>
   <data name="Chat_IgnoreExportFailed" xml:space="preserve">
     <value>忽略列表导出失败。</value>
+    <comment>en:db2c048d</comment>
   </data>
   <data name="Chat_IgnoreImported" xml:space="preserve">
     <value>已导入 {0} 个道具到忽略列表。</value>
+    <comment>en:146fb91f</comment>
   </data>
   <data name="Chat_IgnoreImportSkipped" xml:space="preserve">
     <value>已跳过 {0} 个无法存入部队储物柜的道具。</value>
+    <comment>en:2eb02e75</comment>
   </data>
   <data name="Chat_WsQueued" xml:space="preserve">
     <value>已将 {0} 个项目加入 Workshoppa 队列。</value>
+    <comment>en:254c9920</comment>
   </data>
   <data name="Chat_WsQueueFailed" xml:space="preserve">
     <value>无法加入队列，Workshoppa 是否正忙？</value>
+    <comment>en:a510382b</comment>
   </data>
   <data name="Chat_WsCleared" xml:space="preserve">
     <value>Workshoppa 队列已清空。</value>
+    <comment>en:4cb71557</comment>
   </data>
   <data name="Chat_WsClearFailed" xml:space="preserve">
     <value>无法清空，Workshoppa 是否正忙？</value>
+    <comment>en:e1aabda7</comment>
   </data>
   <data name="Chat_WorkshopCopied" xml:space="preserve">
     <value>已将 {0} 个工房项目复制到剪贴板。</value>
+    <comment>en:c0badc83</comment>
   </data>
   <data name="Chat_WorkshopExportFailed" xml:space="preserve">
     <value>工房项目导出失败。</value>
+    <comment>en:eec14b36</comment>
   </data>
   <data name="Chat_WorkshopImported" xml:space="preserve">
     <value>已导入 {0} 个工房项目。</value>
+    <comment>en:5a733467</comment>
   </data>
   <data name="Command_Help" xml:space="preserve">
     <value>打开设置。
 - 存入：da（全部）| da1-da5（各页）| ds（自定义）| dd（同类）| dc（水晶）
 - 取回：wa（全部）| wa1-wa5（各页）| ws（自定义）| wp（工房）| wc（水晶）
 - 金币：gd（存入）| gw（取回），如 5k、1m、50%、all</value>
+    <comment>en:ebe13e56</comment>
   </data>
   <data name="Command_Unknown" xml:space="preserve">
     <value>未知命令：{0}。请尝试 /fcch help。</value>
+    <comment>en:15bfbee0</comment>
   </data>
   </root>

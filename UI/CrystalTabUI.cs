@@ -89,7 +89,7 @@ namespace FCCH.UI
                         _configuration.Save();
                     }
                     ImGui.PopStyleColor();
-                    if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Crystals_ResetToGlobalHelp);
+                    if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Crystals_ResetToGlobalHelp);
                 }
                 ImGui.EndChild();
                 ImGui.PopStyleColor();
@@ -172,7 +172,7 @@ namespace FCCH.UI
                 if (ImGui.Button($"{Strings.Crystals_Withdraw}##withdrawCrystals", new Vector2(btnWidth, 0))) _helper.TryStartUserAction(() => _manager.Withdraw(true));
                 ImGui.PopStyleColor();
                 if (!gate.CanRun) ImGui.EndDisabled();
-                if (!gate.CanRun && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(gate.Reason);
+                if (!gate.CanRun && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(gate.Reason);
 
             }
             ImGui.EndChild();

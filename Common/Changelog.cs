@@ -8,6 +8,11 @@ namespace FCCH.Common
 
         public static readonly Version[] Versions =
         {
+            new("2.9.0.0", "2026-12-27",
+            [
+                "German. Pick it in Settings > General > Language, or leave Automatic to follow Dalamud.",
+                "Long tooltips wrap.",
+            ]),
             new("2.8.0.0", "2026-12-24",
             [
                 "Gil button on the chest toolbar. Left click deposits, right click withdraws. Turn it on in Settings > General > Gil.",

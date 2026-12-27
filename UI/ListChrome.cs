@@ -78,7 +78,7 @@ namespace FCCH.UI
             }
 
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(undo.Tooltip());
+                TextFit.ShowTooltip(undo.Tooltip());
 
             return pressed;
         }

@@ -25,7 +25,7 @@ namespace FCCH.Managers.Gil
 
         private const int PendingTransactionTimeoutMs = 5000;
 
-        private static readonly Regex AmountPattern = new(@"^([\d,]+(?:\.\d{1,2})?)([km%])?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
+        private static readonly Regex AmountPattern = new(@"^((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d{1,2})?)([km%])?$", RegexOptions.IgnoreCase | RegexOptions.Compiled);
 
         public GilManager(Configuration configuration, ChestManager chestManager, MoveManager moveManager)
         {

@@ -34,11 +34,11 @@ namespace FCCH.UI
                 return;
 
             if (name.ShowTooltip && !string.IsNullOrWhiteSpace(extraTooltip))
-                ImGui.SetTooltip($"{name.FullName}\n{extraTooltip}");
+                TextFit.ShowTooltip($"{name.FullName}\n{extraTooltip}");
             else if (name.ShowTooltip)
-                ImGui.SetTooltip(name.FullName);
-            else
-                ImGui.SetTooltip(extraTooltip);
+                TextFit.ShowTooltip(name.FullName);
+            else if (!string.IsNullOrWhiteSpace(extraTooltip))
+                TextFit.ShowTooltip(extraTooltip);
         }
     }
 }

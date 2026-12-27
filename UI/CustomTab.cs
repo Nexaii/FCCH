@@ -219,14 +219,14 @@ namespace FCCH.UI
             if (ImGui.IsItemClicked())
                 RequestHeaderMode();
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, GetModeLabel(NextHeaderMode()), _headerModeMixed));
+                TextFit.ShowTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, GetModeLabel(NextHeaderMode()), _headerModeMixed));
 
             ImGui.TableSetColumnIndex(4);
             ImGui.TableHeader(Strings.Custom_HeaderMax);
             if (ImGui.IsItemClicked())
                 RequestHeaderMax();
             if (ImGui.IsItemHovered())
-                ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, MaxTargetLabel(NextHeaderMax()), _headerMaxMixed));
+                TextFit.ShowTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, MaxTargetLabel(NextHeaderMax()), _headerMaxMixed));
 
             ImGui.TableSetColumnIndex(5);
             ImGui.TableHeader("");
@@ -642,13 +642,13 @@ namespace FCCH.UI
 
             if (item.Mode == CustomItemMode.Both)
             {
-                ImGui.SetTooltip(_haveTooltip.Get(nameof(Strings.Custom_HaveSplit), chestHave, inventoryHave));
+                TextFit.ShowTooltip(_haveTooltip.Get(nameof(Strings.Custom_HaveSplit), chestHave, inventoryHave));
                 return;
             }
 
             var exact = (item.Mode == CustomItemMode.Deposit ? inventoryHave : chestHave).ToString(CultureInfo.InvariantCulture);
             if (text != exact)
-                ImGui.SetTooltip(exact);
+                TextFit.ShowTooltip(exact);
         }
 
         private void DrawModeButton(WithdrawItem item, int visibleRow)
@@ -839,7 +839,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Custom_SavePresetHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Custom_SavePresetHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -856,7 +856,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_DeletePreset);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_DeletePreset);
 
             ImGui.SameLine(0, 15);
 
@@ -873,7 +873,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ExportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_ExportHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -902,7 +902,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Custom_ImportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Custom_ImportHelp);
         }
 
         private static string BuildImportReport(int imported, int skipped, List<string> unmatched)

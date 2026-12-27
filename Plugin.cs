@@ -292,9 +292,6 @@ namespace FCCH
                     Common.PerfCounter.Enabled = !Common.PerfCounter.Enabled;
                     FCCH.Common.Chat.Reply($"Perf counters: {(Common.PerfCounter.Enabled ? "ON" : "OFF")}");
                     break;
-                case "glossary":
-                    FCCH.Common.Chat.Reply(Glossary.Write());
-                    break;
                 case "whatsnew":
                     InfoWindow.OpenTo(InfoTab.Changelog);
                     break;

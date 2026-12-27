@@ -70,7 +70,7 @@ namespace FCCH.UI
             _donateButton = new TitleBarButton
             {
                 Icon = FontAwesomeIcon.Heart,
-                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_SupportTooltip),
+                ShowTooltip = () => TextFit.ShowTooltip(Strings.Settings_SupportTooltip),
                 Priority = int.MinValue,
                 IconOffset = new Vector2(1.5f, 1),
                 Click = _ => InfoWindow.OpenLink(InfoWindow.SupportUrl),
@@ -80,7 +80,7 @@ namespace FCCH.UI
             _reportButton = new TitleBarButton
             {
                 Icon = FontAwesomeIcon.Bug,
-                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_ReportTooltip),
+                ShowTooltip = () => TextFit.ShowTooltip(Strings.Settings_ReportTooltip),
                 Priority = 1,
                 IconOffset = new Vector2(1.5f, 1),
                 Click = _ => InfoWindow.OpenLink(InfoWindow.IssuesUrl),
@@ -90,7 +90,7 @@ namespace FCCH.UI
             _infoButton = new TitleBarButton
             {
                 Icon = FontAwesomeIcon.InfoCircle,
-                ShowTooltip = () => ImGui.SetTooltip(Strings.Settings_InfoTooltip),
+                ShowTooltip = () => TextFit.ShowTooltip(Strings.Settings_InfoTooltip),
                 Priority = 2,
                 IconOffset = new Vector2(1.5f, 1),
                 Click = _ => _infoWindow.Toggle(),
@@ -288,7 +288,7 @@ namespace FCCH.UI
                 }
                 ImGui.PopFont(); 
                 
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Settings_OrientationTooltip);
+                if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Settings_OrientationTooltip);
                 
                 ImGui.EndTabBar();
             }

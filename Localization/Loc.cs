@@ -16,6 +16,7 @@ namespace FCCH.Localization
         [
             English,
             new("zh", "zh-Hans", "简体中文", "简中", "中文 (Simplified)", false),
+            new("de", "de", "Deutsch", "DE", "Deutsch", true),
 #if DEBUG
             new("qps-ploc", "qps-ploc", "Pseudo", "QPS", "Pseudo", true),
 #endif

@@ -316,7 +316,7 @@ namespace FCCH.UI
             ImGui.PopStyleColor();
             ImGui.PopFont();
 
-            if (!string.IsNullOrEmpty(tooltip) && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(tooltip);
+            if (!string.IsNullOrEmpty(tooltip) && ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(tooltip);
 
             if (clicked && onClick != null) onClick();
             return clicked;
@@ -351,7 +351,7 @@ namespace FCCH.UI
             ImGui.PopStyleColor(2);
             ImGui.PopFont();
 
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(ActionTooltip(Strings.Toolbar_CrystalsTooltip, gate));
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(ActionTooltip(Strings.Toolbar_CrystalsTooltip, gate));
         }
 
         private void DrawSplitButtonWithDropdown(
@@ -506,7 +506,7 @@ namespace FCCH.UI
                 _lastGilAction = 2;
                 OpenGilBox(buttonPos, withdraw: true);
             }
-            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(tooltip);
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(tooltip);
             DrawDropdownSubmenu(GilBoxPopupId, _gilBoxAnchor, ref _gilBoxOpen, _drawGilBox);
             if (busy) ImGui.EndDisabled();
         }

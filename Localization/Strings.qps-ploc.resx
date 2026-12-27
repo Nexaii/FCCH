@@ -13,1476 +13,1950 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Settings_Title" xml:space="preserve">
-    <value>[FÇÇH Séttîngß ·····]</value>
+    <value>[FCCH-Einstellungen]</value>
+    <comment>en:c9f467a3</comment>
   </data>
   <data name="Settings_TabGeneral" xml:space="preserve">
-    <value>[Générâl ···]</value>
+    <value>[Allgemein]</value>
+    <comment>en:c910d474</comment>
   </data>
   <data name="Settings_TabCrystals" xml:space="preserve">
-    <value>[Çrÿßtâlß ···]</value>
+    <value>[Kristalle]</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Settings_TabCustom" xml:space="preserve">
-    <value>[Çüßtôm ··]</value>
+    <value>[Eigene Liste]</value>
+    <comment>en:494ca78f</comment>
   </data>
   <data name="Settings_TabIgnore" xml:space="preserve">
-    <value>[Îgnôré ··]</value>
+    <value>[Ignorierliste]</value>
+    <comment>en:fce77c34</comment>
   </data>
   <data name="Settings_TabOrganizer" xml:space="preserve">
-    <value>[Örgânîzér ····]</value>
+    <value>[Ordnen]</value>
+    <comment>en:715a9cc0</comment>
   </data>
   <data name="Settings_TabWorkshop" xml:space="preserve">
-    <value>[Wôrkßhôp ···]</value>
+    <value>[Werkstätte]</value>
+    <comment>en:c0086f23</comment>
   </data>
   <data name="Settings_SupportTooltip" xml:space="preserve">
-    <value>[Süppôrt Plügîn ······]</value>
+    <value>[Plugin unterstützen]</value>
+    <comment>en:21410158</comment>
   </data>
   <data name="Settings_ReportTooltip" xml:space="preserve">
-    <value>[Répôrt ân îßßüé ······]</value>
+    <value>[Problem melden]</value>
+    <comment>en:635ae219</comment>
   </data>
   <data name="Settings_InfoTooltip" xml:space="preserve">
-    <value>[Çhângélôg, lôgß, ând çrédîtß ···········]</value>
+    <value>[Changelog, Protokoll und Credits]</value>
+    <comment>en:b9a2b156</comment>
   </data>
   <data name="Settings_OrientationTooltip" xml:space="preserve">
-    <value>[Swîtçh ôrîéntâtîôn rélâtîvé tô FÇ Çhéßt ················]</value>
+    <value>[Listen auf die andere Seite der Gesellschaftstruhe legen]</value>
+    <comment>en:7e9c2def</comment>
   </data>
   <data name="General_Language" xml:space="preserve">
-    <value>[Lângüâgé ···]</value>
+    <value>[Sprache]</value>
+    <comment>en:a4fe6526</comment>
   </data>
   <data name="General_LanguageAutomatic" xml:space="preserve">
-    <value>[Âütômâtîç [{0}] ·····]</value>
+    <value>[Automatisch [{0}]]</value>
+    <comment>en:12d5ff57</comment>
   </data>
   <data name="General_LanguageHelp" xml:space="preserve">
-    <value>[Fôllôwß Dâlâmüd'ß lângüâgé whén FÇÇH hâß ît, ôthérwîßé Énglîßh. ·························]</value>
+    <value>[Folgt der Sprache von Dalamud, wenn FCCH sie anbietet, sonst Englisch.]</value>
+    <comment>en:ecdc2ef9</comment>
   </data>
   <data name="General_Audio" xml:space="preserve">
-    <value>[Âüdîô ··]</value>
+    <value>[Ton]</value>
+    <comment>en:bc1b8890</comment>
   </data>
   <data name="General_CompletionSound" xml:space="preserve">
-    <value>[Çômplétîôn Sôünd ······]</value>
+    <value>[Ton bei Abschluss]</value>
+    <comment>en:953df398</comment>
   </data>
   <data name="General_CustomSoundPath" xml:space="preserve">
-    <value>[Çüßtôm Sôünd Pâth ·······]</value>
+    <value>[Eigene Tondatei]</value>
+    <comment>en:eae7063f</comment>
   </data>
   <data name="General_CustomSoundPathHint" xml:space="preserve">
-    <value>[Défâült: {0} ····]</value>
+    <value>[Standard: {0}]</value>
+    <comment>en:c1c39da2</comment>
   </data>
   <data name="General_BehaviorRules" xml:space="preserve">
-    <value>[Béhâvîôr Rüléß ······]</value>
+    <value>[Verhalten]</value>
+    <comment>en:bdfadbcf</comment>
   </data>
   <data name="General_CompactItemNames" xml:space="preserve">
-    <value>[Çômpâçt Îtém Nâméß ·······]</value>
+    <value>[Kurze Gegenstandsnamen]</value>
+    <comment>en:3f6b3d13</comment>
   </data>
   <data name="General_CompactItemNamesHelp" xml:space="preserve">
-    <value>[Shôrtén ßüppôrtéd îtém nâméß în Çüßtôm, Îgnôré, ând Örgânîzér lîßtß. ···························]</value>
+    <value>[Kürzt unterstützte Gegenstandsnamen in »Eigene Liste«, »Ignorierliste« und »Ordnen«.]</value>
+    <comment>en:978942d7</comment>
   </data>
   <data name="General_ItemContextMenu" xml:space="preserve">
-    <value>[Îtém Çôntéxt Ménü ·······]</value>
+    <value>[Kontextmenü für Gegenstände]</value>
+    <comment>en:9d258e61</comment>
   </data>
   <data name="General_ItemContextMenuHelp" xml:space="preserve">
-    <value>[Âdd FÇÇH éntrîéß tô ßüppôrtéd îtém rîght-çlîçk ménüß. ·····················]</value>
+    <value>[Fügt dem Rechtsklickmenü unterstützter Gegenstände FCCH-Einträge hinzu.]</value>
+    <comment>en:2b5e19e4</comment>
   </data>
   <data name="General_LeaveOnePerStack" xml:space="preserve">
-    <value>[Léâvé Öné pér Stâçk ········]</value>
+    <value>[Einen pro Stapel lassen]</value>
+    <comment>en:0e1f8589</comment>
   </data>
   <data name="General_LeaveOnePerStackHelp" xml:space="preserve">
-    <value>[Âlwâÿß léâvé ât léâßt 1 îtém în thé FÇ Çhéßt whén wîthdrâwîng. ·························]</value>
+    <value>[Lässt beim Entnehmen immer mindestens 1 Gegenstand in der Gesellschaftstruhe.]</value>
+    <comment>en:a3334da5</comment>
   </data>
   <data name="General_LowerQualityOnDeposit" xml:space="preserve">
-    <value>[Lôwér Qüâlîtÿ ôn Dépôßît ··········]</value>
+    <value>[Beim Hinterlegen in NQ umwandeln]</value>
+    <comment>en:8509a4cd</comment>
   </data>
   <data name="General_LowerQualityOnDepositHelp" xml:space="preserve">
-    <value>[Âütômâtîçâllÿ çônvért HQ îtémß tô NQ béfôré dépôßîtîng. ······················]</value>
+    <value>[Wandelt HQ-Gegenstände vor dem Hinterlegen automatisch in NQ um.]</value>
+    <comment>en:d08cb904</comment>
   </data>
   <data name="General_QuietChat" xml:space="preserve">
-    <value>[Qüîét Çhât ····]</value>
+    <value>[Weniger Chatmeldungen]</value>
+    <comment>en:07c0ba62</comment>
   </data>
   <data name="General_QuietChatHelp" xml:space="preserve">
-    <value>[Önlÿ wârnîngß ând érrôrß âré ßhôwn în çhât. ·················]</value>
+    <value>[Im Chat erscheinen nur Warnungen und Fehler.]</value>
+    <comment>en:75afad92</comment>
   </data>
   <data name="General_SearchBar" xml:space="preserve">
-    <value>[Séârçh Bâr ····]</value>
+    <value>[Suchleiste]</value>
+    <comment>en:814d53df</comment>
   </data>
   <data name="General_SearchBarHelp" xml:space="preserve">
-    <value>[Shôw thé ßéârçh bâr ôvérlâÿ ôn thé FÇ Çhéßt héâdér. Préßß Çtrl+F tô fôçüß ît. ·······························]</value>
+    <value>[Zeigt die Suchleiste oben im Fenster der Gesellschaftstruhe. Mit Strg+F springst du hinein.]</value>
+    <comment>en:0f02bf93</comment>
   </data>
   <data name="General_SkipDepositConfirm" xml:space="preserve">
-    <value>[Skîp Dépôßît Çônfîrm ········]</value>
+    <value>[Hinterlegen ohne Rückfrage]</value>
+    <comment>en:2d6cee67</comment>
   </data>
   <data name="General_SkipWithdrawConfirm" xml:space="preserve">
-    <value>[Skîp Wîthdrâw Çônfîrm ········]</value>
+    <value>[Entnehmen ohne Rückfrage]</value>
+    <comment>en:3b6ed493</comment>
   </data>
   <data name="General_FastMove" xml:space="preserve">
-    <value>[Fâßt Môvé ····]</value>
+    <value>[Schnell verschieben]</value>
+    <comment>en:c651c656</comment>
   </data>
   <data name="General_FastMoveEnabled" xml:space="preserve">
-    <value>[Énâbléd ···]</value>
+    <value>[Aktiviert]</value>
+    <comment>en:92c1cdfd</comment>
   </data>
   <data name="General_FastMoveHelp" xml:space="preserve">
-    <value>[Môdîfîér + rîght-çlîçk ân îtém, ôr çrÿßtâlß, tô dépôßît/wîthdrâw frôm çhéßt.
-Hôld 1-5 tô dépôßît întô â ßpéçîfîç tâb. ···············································]</value>
+    <value>[Zusatztaste + Rechtsklick auf einen Gegenstand oder Kristall hinterlegt ihn in der Truhe oder entnimmt ihn daraus.
+Halte 1 bis 5, um in einem bestimmten Reiter zu hinterlegen.]</value>
+    <comment>en:5d1b11ac</comment>
   </data>
   <data name="General_FastMoveRightClick" xml:space="preserve">
-    <value>[+ Rîght-Çlîçk ·····]</value>
+    <value>[+ Rechtsklick]</value>
+    <comment>en:2e174260</comment>
   </data>
   <data name="General_FastMoveConflictNote" xml:space="preserve">
-    <value>[Mâÿ çônflîçt wîth ôthér plügînß. Îf ît mîßfîréß, çhângé thé môdîfîér, ôr dîßâblé thé ôthér plügîn. ·······································]</value>
+    <value>[Kann mit anderen Plugins kollidieren. Wenn der Rechtsklick falsch auslöst, wähle eine andere Zusatztaste oder deaktiviere das andere Plugin.]</value>
+    <comment>en:702185d3</comment>
   </data>
   <data name="General_Gil" xml:space="preserve">
-    <value>[Gîl ··]</value>
+    <value>[Gil]</value>
+    <comment>en:1c41c2a1</comment>
   </data>
   <data name="General_GilDepositOnChestOpen" xml:space="preserve">
-    <value>[Âütô Dépôßît ·····]</value>
+    <value>[Automatisch hinterlegen]</value>
+    <comment>en:b4277b3b</comment>
   </data>
   <data name="General_GilDepositOnChestOpenHelp" xml:space="preserve">
-    <value>[Dépôßîtß gîl éâçh tîmé ÿôü ôpén thé çômpânÿ çhéßt, wîth nô ôthér âçtîôn frôm ÿôü. ································]</value>
+    <value>[Hinterlegt Gil bei jedem Öffnen der Gesellschaftstruhe, ohne dass du etwas tun musst.]</value>
+    <comment>en:d7f4d917</comment>
   </data>
   <data name="General_ManualDeposit" xml:space="preserve">
-    <value>[Gîl Büttôn ····]</value>
+    <value>[Gil-Button]</value>
+    <comment>en:c45c2982</comment>
   </data>
   <data name="General_ManualDepositHelp" xml:space="preserve">
-    <value>[Âddß â Gîl büttôn tô thé çhéßt tôôlbâr, âftér Çrÿßtâlß. Léft çlîçk dépôßîtß âß ßét bélôw; rîght çlîçk ôpénß â bôx tô wîthdrâw. ··················································]</value>
+    <value>[Fügt der Werkzeugleiste der Truhe nach »Kristalle« einen Gil-Button hinzu. Linksklick hinterlegt wie unten eingestellt, Rechtsklick öffnet ein Feld zum Entnehmen.]</value>
+    <comment>en:9eed8670</comment>
   </data>
   <data name="General_ManualDepositAmountHelp" xml:space="preserve">
-    <value>[Çüßtôm ôpénß â bôx ôn éâçh léft çlîçk: tÿpé ân âmôünt, ôr pîçk 100%, 50% ôr 25%. Pérçéntâgé ând Fîxéd Âmôünt dépôßît thé ßâmé âmôünt ôn évérÿ léft çlîçk. ·····························································]</value>
+    <value>[»Eigener Betrag« öffnet bei jedem Linksklick ein Feld: Gib einen Betrag ein oder wähle 100%, 50% oder 25%. »Prozentsatz« und »Fester Betrag« hinterlegen bei jedem Linksklick denselben Betrag.]</value>
+    <comment>en:9530510e</comment>
   </data>
   <data name="General_ManualDepositSkipConfirm" xml:space="preserve">
-    <value>[Skîp Çônfîrm ·····]</value>
+    <value>[Ohne Rückfrage]</value>
+    <comment>en:76bf44ed</comment>
   </data>
   <data name="General_ManualDepositSkipConfirmHelp" xml:space="preserve">
-    <value>[Dépôßîtß ôn â léft çlîçk wîth nô Çônfîrm Dépôßît wîndôw. "Dôn't ßhôw thîß âgâîn" în thât wîndôw tîçkß thîß; üntîçk ît tô gét thé wîndôw bâçk. ························································]</value>
+    <value>[Hinterlegt per Linksklick ohne das Fenster »Hinterlegen bestätigen«. »Nicht mehr anzeigen« in diesem Fenster setzt diesen Haken. Entferne ihn, um das Fenster zurückzuholen.]</value>
+    <comment>en:c6e42938</comment>
   </data>
   <data name="General_GilAmount" xml:space="preserve">
-    <value>[Tÿpé ··]</value>
+    <value>[Modus]</value>
+    <comment>en:baaddf70</comment>
   </data>
   <data name="General_GilModePercentage" xml:space="preserve">
-    <value>[Pérçéntâgé ····]</value>
+    <value>[Prozentsatz]</value>
+    <comment>en:379db318</comment>
   </data>
   <data name="General_GilModeFixedAmount" xml:space="preserve">
-    <value>[Fîxéd Âmôünt ·····]</value>
+    <value>[Fester Betrag]</value>
+    <comment>en:bf62a73a</comment>
   </data>
   <data name="General_GilModeCustom" xml:space="preserve">
-    <value>[Çüßtôm ··]</value>
+    <value>[Eigener Betrag]</value>
+    <comment>en:494ca78f</comment>
   </data>
   <data name="General_GilExtraToDeposit" xml:space="preserve">
-    <value>[Dépôßît ···]</value>
+    <value>[Hinterlegen]</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="General_GilExtraPercentageHelp" xml:space="preserve">
-    <value>[Shâré ôf thé gîl âbôvé Âlwâÿß Kéép thât gôéß în thé çhéßt. ·······················]</value>
+    <value>[Anteil der Gil über »Immer behalten«, der in die Truhe geht.]</value>
+    <comment>en:163865c2</comment>
   </data>
   <data name="General_GilExtraFixedHelp" xml:space="preserve">
-    <value>[Gîl tô dépôßît éâçh tîmé. Névér tâkéß ÿôü bélôw Âlwâÿß Kéép. ························]</value>
+    <value>[Gil, die jedes Mal hinterlegt werden. Nie unter »Immer behalten«.]</value>
+    <comment>en:93492cad</comment>
   </data>
   <data name="General_GilMinimumMove" xml:space="preserve">
-    <value>[Mînîmüm môvé ·····]</value>
+    <value>[Mindestbetrag]</value>
+    <comment>en:f792169c</comment>
   </data>
   <data name="General_GilMinimumMoveHelp" xml:space="preserve">
-    <value>[Skîp thé dépôßît éntîrélÿ îf ît wôüld môvé léßß thân thîß. 0 dîßâbléß ît. ·····························]</value>
+    <value>[Hinterlegt gar nicht, wenn weniger als dieser Betrag hinterlegt würde. 0 schaltet es aus.]</value>
+    <comment>en:803c62c0</comment>
   </data>
   <data name="General_GilAlwaysKeep" xml:space="preserve">
-    <value>[Âlwâÿß Kéép ····]</value>
+    <value>[Immer behalten]</value>
+    <comment>en:b8c1bf1e</comment>
   </data>
   <data name="General_GilAlwaysKeepHelp" xml:space="preserve">
-    <value>[Âlwâÿß rétâîn ât léâßt thîß müçh gîl. Âpplîéß tô évérÿ gîl dépôßît: Âütô Dépôßît, thé Gîl büttôn, /fççh gd ând ôthér plügînß. 0 türnß ît ôff. ························································]</value>
+    <value>[Behält immer mindestens so viel Gil. Gilt für jedes Hinterlegen von Gil: »Automatisch hinterlegen«, den Gil-Button, /fcch gd und andere Plugins. 0 schaltet es aus.]</value>
+    <comment>en:02b991ac</comment>
   </data>
   <data name="General_GilPreviewNotLoggedIn" xml:space="preserve">
-    <value>[Nôt lôggéd în. ······]</value>
+    <value>[Nicht eingeloggt.]</value>
+    <comment>en:e8f6fcd8</comment>
   </data>
   <data name="General_GilPreviewNoGil" xml:space="preserve">
-    <value>[Yôü hâvé nô gîl. Nôthîng môvéß. ············]</value>
+    <value>[Du hast keine Gil. Es wird nichts hinterlegt.]</value>
+    <comment>en:63d78afb</comment>
   </data>
   <data name="General_GilPreviewNoRank" xml:space="preserve">
-    <value>[Yôür FÇ rânk çânnôt dépôßît gîl. Nôthîng môvéß. ···················]</value>
+    <value>[Mit deinem Rang in der Gesellschaft darfst du keine Gil hinterlegen. Es wird nichts hinterlegt.]</value>
+    <comment>en:e4a3ff8b</comment>
   </data>
   <data name="General_GilPreviewKept" xml:space="preserve">
-    <value>[Yôü hâvé {0:N0}. Âlwâÿß Kéép îß {1:N0}. Nôthîng môvéß. ·················]</value>
+    <value>[Du hast {0:N0}. »Immer behalten« steht auf {1:N0}. Es wird nichts hinterlegt.]</value>
+    <comment>en:70988c2f</comment>
   </data>
   <data name="General_GilPreviewBelowMinimum" xml:space="preserve">
-    <value>[Bélôw thé {0:N0} mînîmüm. Nôthîng môvéß. ··············]</value>
+    <value>[Unter dem Mindestbetrag von {0:N0}. Es wird nichts hinterlegt.]</value>
+    <comment>en:dd2c0782</comment>
   </data>
   <data name="General_GilPreviewDeposits" xml:space="preserve">
-    <value>[Dépôßîtß {0:N0}. Yôü kéép {1:N0}. ········]</value>
+    <value>[Es werden {0:N0} Gil hinterlegt. Du behältst {1:N0}.]</value>
+    <comment>en:0b8ea5af</comment>
   </data>
   <data name="General_ManualDepositPreview" xml:space="preserve">
-    <value>[Éâçh léft çlîçk dépôßîtß {0:N0}. Yôü kéép {1:N0}. ···············]</value>
+    <value>[Jeder Linksklick hinterlegt {0:N0}. Du behältst {1:N0}.]</value>
+    <comment>en:5104c9da</comment>
   </data>
   <data name="General_ManualDepositPreviewChoose" xml:space="preserve">
-    <value>[Éâçh léft çlîçk ôpénß â bôx: tÿpé ân âmôünt, ôr pîçk 100%, 50% ôr 25%. ····························]</value>
+    <value>[Jeder Linksklick öffnet ein Feld: Gib einen Betrag ein oder wähle 100%, 50% oder 25%.]</value>
+    <comment>en:ee45742e</comment>
   </data>
   <data name="General_Timing" xml:space="preserve">
-    <value>[Tîmîng ··]</value>
+    <value>[Verzögerung]</value>
+    <comment>en:fc4e8425</comment>
   </data>
   <data name="General_TimingWarning" xml:space="preserve">
-    <value>[Lôw délâÿ mâÿ çâüßé déßÿnç ôn ßlôw çônnéçtîônß. ···················]</value>
+    <value>[Eine kurze Verzögerung kann bei langsamer Verbindung zu Desyncs führen.]</value>
+    <comment>en:3d3486fd</comment>
   </data>
   <data name="General_DepositDelay" xml:space="preserve">
-    <value>[Dépôßît Délâÿ ·····]</value>
+    <value>[Beim Hinterlegen]</value>
+    <comment>en:db865985</comment>
   </data>
   <data name="General_WithdrawDelay" xml:space="preserve">
-    <value>[Wîthdrâw Délâÿ ······]</value>
+    <value>[Beim Entnehmen]</value>
+    <comment>en:35485e87</comment>
   </data>
   <data name="General_Toolbar" xml:space="preserve">
-    <value>[Tôôlbâr ···]</value>
+    <value>[Werkzeugleiste]</value>
+    <comment>en:451aa51a</comment>
   </data>
   <data name="General_LockToolbarPosition" xml:space="preserve">
-    <value>[Lôçk Tôôlbâr Pôßîtîôn ········]</value>
+    <value>[Werkzeugleiste fixieren]</value>
+    <comment>en:a5db69c5</comment>
   </data>
   <data name="General_LockToolbarPositionHelp" xml:space="preserve">
-    <value>[Whén lôçkéd, thé tôôlbâr ßtâÿß ât îtß çürrént pôßîtîôn. Whén ünlôçkéd, ÿôü çân drâg ît fréélÿ. ······································]</value>
+    <value>[Hält die Werkzeugleiste an ihrer Position fest. Ohne Haken kannst du sie frei ziehen.]</value>
+    <comment>en:fc1c03ae</comment>
   </data>
   <data name="General_SnapToChest" xml:space="preserve">
-    <value>[Snâp tô Çhéßt ·····]</value>
+    <value>[An der Truhe andocken]</value>
+    <comment>en:64e636d9</comment>
   </data>
   <data name="General_Snap" xml:space="preserve">
-    <value>[Snâp ··]</value>
+    <value>[Andocken]</value>
+    <comment>en:98df9a59</comment>
   </data>
   <data name="General_ToolbarSnapHelp" xml:space="preserve">
-    <value>[Réßét tôôlbâr pôßîtîôn bâçk tô îtß âttâçhéd ßpôt âbôvé thé Çômpânÿ Çhéßt. ·····························]</value>
+    <value>[Setzt die Werkzeugleiste zurück an ihren Platz über der Gesellschaftstruhe.]</value>
+    <comment>en:0d4e1eff</comment>
   </data>
   <data name="General_SnapToGrid" xml:space="preserve">
-    <value>[Snâp tô Grîd ·····]</value>
+    <value>[Am Raster ausrichten]</value>
+    <comment>en:4be534f1</comment>
   </data>
   <data name="General_SnapToGridHelp" xml:space="preserve">
-    <value>[Whîlé ünlôçkéd, ßnâp tôôlbâr pôßîtîôn tô â 10px grîd whén drâggîng. ···························]</value>
+    <value>[Richtet die Werkzeugleiste beim Ziehen an einem 10-px-Raster aus, solange sie nicht fixiert ist.]</value>
+    <comment>en:fe6333a0</comment>
   </data>
   <data name="General_ToolbarButtons" xml:space="preserve">
-    <value>[Tôôlbâr Büttônß ({0} / {1} ßhôwn) ···········]</value>
+    <value>[Buttons der Werkzeugleiste ({0} / {1} sichtbar)]</value>
+    <comment>en:ca5d9de4</comment>
   </data>
   <data name="General_ToolbarButtonsReset" xml:space="preserve">
-    <value>[Réßét ··]</value>
+    <value>[Zurücksetzen]</value>
+    <comment>en:daee7606</comment>
   </data>
   <data name="General_ToolbarButtonsResetHelp" xml:space="preserve">
-    <value>[Réßtôré thé défâült tôôlbâr büttôn ôrdér ând vîßîbîlîtÿ. ······················]</value>
+    <value>[Stellt Reihenfolge und Sichtbarkeit der Buttons auf Standard zurück.]</value>
+    <comment>en:257c650a</comment>
   </data>
   <data name="General_ToolbarButtonMustShow" xml:space="preserve">
-    <value>[Ât léâßt ôné tôôlbâr büttôn müßt rémâîn vîßîblé. ···················]</value>
+    <value>[Mindestens ein Button muss sichtbar bleiben.]</value>
+    <comment>en:235132ff</comment>
   </data>
   <data name="General_ToolbarButtonShown" xml:space="preserve">
-    <value>[Shôwn ôn tôôlbâr ······]</value>
+    <value>[In der Werkzeugleiste sichtbar]</value>
+    <comment>en:0bded14d</comment>
   </data>
   <data name="General_ToolbarButtonHidden" xml:space="preserve">
-    <value>[Hîddén frôm tôôlbâr ········]</value>
+    <value>[In der Werkzeugleiste verborgen]</value>
+    <comment>en:9eab8bd7</comment>
   </data>
   <data name="General_ToolbarButtonOnOffInGil" xml:space="preserve">
-    <value>[ôn/ôff wîth Gîl Büttôn ·········]</value>
+    <value>[ein/aus unter »Gil-Button«]</value>
+    <comment>en:fd4705e7</comment>
   </data>
   <data name="General_Window" xml:space="preserve">
-    <value>[Wîndôw ··]</value>
+    <value>[Fenster]</value>
+    <comment>en:19734a1b</comment>
   </data>
   <data name="General_LockToChest" xml:space="preserve">
-    <value>[Lôçk tô Çhéßt ·····]</value>
+    <value>[An der Truhe fixieren]</value>
+    <comment>en:f5676ea6</comment>
   </data>
   <data name="General_LockToChestHelp" xml:space="preserve">
-    <value>[Whén lôçkéd, thé Séttîngß wîndôw ßtâÿß âttâçhéd tô thé Çômpânÿ Çhéßt. Whén ünlôçkéd, ÿôü çân drâg ît fréélÿ. ···········································]</value>
+    <value>[Hält das Einstellungsfenster an der Gesellschaftstruhe fest. Ohne Haken kannst du es frei ziehen.]</value>
+    <comment>en:27ebbefc</comment>
   </data>
   <data name="General_WindowSnapHelp" xml:space="preserve">
-    <value>[Ré-âttâçh thé Séttîngß wîndôw tô îtß ßpôt béßîdé thé Çômpânÿ Çhéßt. ···························]</value>
+    <value>[Setzt das Einstellungsfenster zurück an seinen Platz neben der Gesellschaftstruhe.]</value>
+    <comment>en:927ebc18</comment>
   </data>
   <data name="General_ResetToDefaults" xml:space="preserve">
-    <value>[Réßét tô Défâültß ·······]</value>
+    <value>[Auf Standard zurücksetzen]</value>
+    <comment>en:0953e0d5</comment>
   </data>
   <data name="General_ResetToDefaultsHelp" xml:space="preserve">
-    <value>[Réßét âll Générâl ßéttîngß tô théîr défâült vâlüéß. ····················]</value>
+    <value>[Setzt alle Einstellungen unter »Allgemein« auf Standard zurück.]</value>
+    <comment>en:281cac00</comment>
   </data>
   <data name="Toolbar_Settings" xml:space="preserve">
-    <value>[Séttîngß ···]</value>
+    <value>[Einstellungen]</value>
+    <comment>en:74a883a0</comment>
   </data>
   <data name="Toolbar_Deposit" xml:space="preserve">
-    <value>[Dépôßît ···]</value>
+    <value>[Hinterlegen]</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="Toolbar_DepositGil" xml:space="preserve">
-    <value>[Gîl ··]</value>
+    <value>[Gil]</value>
+    <comment>en:1c41c2a1</comment>
   </data>
   <data name="Toolbar_DepositGilHint" xml:space="preserve">
-    <value>[Éx: 15k, 1.5m ·····]</value>
+    <value>[z. B. 15k, 1.5m]</value>
+    <comment>en:0f61f3d5</comment>
   </data>
   <data name="Toolbar_DepositGilAmount" xml:space="preserve">
-    <value>[Gîl
-Léft Çlîçk: Dépôßît {0:N0}
-Rîght Çlîçk: Wîthdrâw ··················]</value>
+    <value>[Gil
+Linksklick: {0:N0} hinterlegen
+Rechtsklick: Entnehmen]</value>
+    <comment>en:e9d17d40</comment>
   </data>
   <data name="Toolbar_GilTooltip" xml:space="preserve">
-    <value>[Gîl
-Léft Çlîçk: Dépôßît
-Rîght Çlîçk: Wîthdrâw ··················]</value>
+    <value>[Gil
+Linksklick: Hinterlegen
+Rechtsklick: Entnehmen]</value>
+    <comment>en:b5d7b6ac</comment>
   </data>
   <data name="Toolbar_DepositCustom" xml:space="preserve">
-    <value>[Dépôßît Çüßtôm Lîßt ········]</value>
+    <value>[Eigene Liste hinterlegen]</value>
+    <comment>en:1f809068</comment>
   </data>
   <data name="Toolbar_DepositDuplicates" xml:space="preserve">
-    <value>[Dépôßît Düplîçâtéß ·······]</value>
+    <value>[Gesammelt hinterlegen]</value>
+    <comment>en:73ef95b5</comment>
   </data>
   <data name="Toolbar_Crystals" xml:space="preserve">
-    <value>[Çrÿßtâlß ···]</value>
+    <value>[Kristalle]</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Toolbar_Withdraw" xml:space="preserve">
-    <value>[Wîthdrâw ···]</value>
+    <value>[Entnehmen]</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Toolbar_WithdrawCustom" xml:space="preserve">
-    <value>[Wîthdrâw Çüßtôm Lîßt ········]</value>
+    <value>[Eigene Liste entnehmen]</value>
+    <comment>en:0b22c25c</comment>
   </data>
   <data name="Toolbar_WithdrawWorkshop" xml:space="preserve">
-    <value>[Wîthdrâw Wôrkßhôp Lîßt ·········]</value>
+    <value>[Werkstättenliste entnehmen]</value>
+    <comment>en:81322706</comment>
   </data>
   <data name="Toolbar_Sort" xml:space="preserve">
-    <value>[Sôrt/Mérgé ····]</value>
+    <value>[Sortieren/Stapeln]</value>
+    <comment>en:95747f66</comment>
   </data>
   <data name="Gil_AmountZero" xml:space="preserve">
-    <value>[Âmôünt müßt bé gréâtér thân 0. ············]</value>
+    <value>[Der Betrag muss größer als 0 sein.]</value>
+    <comment>en:1b3a03cb</comment>
   </data>
   <data name="Gil_BelowAlwaysKeep" xml:space="preserve">
-    <value>[Yôür Gîl ({0:N0}) îß bélôw thé 'Âlwâÿß Kéép' thréßhôld ({1:N0}). Dépôßît blôçkéd. ····························]</value>
+    <value>[Du hast {0:N0} Gil, weniger als »Immer behalten« ({1:N0}). Hinterlegen gesperrt.]</value>
+    <comment>en:8b734ddf</comment>
   </data>
   <data name="Gil_NothingAboveAlwaysKeep" xml:space="preserve">
-    <value>[Nô Gîl âvâîlâblé tô dépôßît âftér 'Âlwâÿß Kéép' thréßhôld. ·······················]</value>
+    <value>[Über »Immer behalten« hinaus bleiben keine Gil zum Hinterlegen.]</value>
+    <comment>en:d6bf746d</comment>
   </data>
   <data name="Gil_ChestFull" xml:space="preserve">
-    <value>[FÇ çhéßt îß ât mâxîmüm Gîl çâpâçîtÿ. ··············]</value>
+    <value>[Die Gesellschaftstruhe hat das Gil-Maximum erreicht.]</value>
+    <comment>en:b6185e1a</comment>
   </data>
   <data name="Gil_ChestNotLoaded" xml:space="preserve">
-    <value>[FÇ Gîl învéntôrÿ îß nôt füllÿ lôâdéd ÿét. Pléâßé trÿ âgâîn. ························]</value>
+    <value>[Der Gil-Bestand der Gesellschaftstruhe ist noch nicht ganz geladen. Versuche es gleich noch einmal.]</value>
+    <comment>en:4aa655fe</comment>
   </data>
   <data name="Gil_ChestEmpty" xml:space="preserve">
-    <value>[FÇ çhéßt hâß nô Gîl tô wîthdrâw. ·············]</value>
+    <value>[In der Gesellschaftstruhe sind keine Gil zum Entnehmen.]</value>
+    <comment>en:5691f6de</comment>
   </data>
   <data name="Gil_InventoryFull" xml:space="preserve">
-    <value>[Yôür învéntôrÿ îß ât mâxîmüm Gîl çâpâçîtÿ. ·················]</value>
+    <value>[Du hast das Gil-Maximum erreicht.]</value>
+    <comment>en:d934a4d3</comment>
   </data>
   <data name="Toolbar_DepositTooltip" xml:space="preserve">
-    <value>[Dépôßît
-Çlîçk fôr tâb ôptîônß ············]</value>
+    <value>[Hinterlegen
+Klicken für Reiter-Optionen]</value>
+    <comment>en:0c284caa</comment>
   </data>
   <data name="Toolbar_WithdrawTooltip" xml:space="preserve">
-    <value>[Wîthdrâw
-Çlîçk fôr tâb ôptîônß ············]</value>
+    <value>[Entnehmen
+Klicken für Reiter-Optionen]</value>
+    <comment>en:4b2c219c</comment>
   </data>
   <data name="Toolbar_CrystalsTooltip" xml:space="preserve">
-    <value>[Çrÿßtâlß
-Léft Çlîçk: Dépôßît
-Rîght Çlîçk: Wîthdrâw ····················]</value>
+    <value>[Kristalle
+Linksklick: Hinterlegen
+Rechtsklick: Entnehmen]</value>
+    <comment>en:fa57eb85</comment>
   </data>
   <data name="Toolbar_SortNoTab" xml:space="preserve">
-    <value>[Öpén ân îtém tâb tô ßôrt ôr mérgé. Üßé thé Örgânîzér tô môvé âçrôßß tâbß. ·····························]</value>
+    <value>[Öffne einen Reiter mit Gegenständen, um zu sortieren oder zu stapeln. Zum Verschieben zwischen Reitern nutze »Ordnen«.]</value>
+    <comment>en:ac2944bc</comment>
   </data>
   <data name="Toolbar_SortTab" xml:space="preserve">
-    <value>[Sôrt ôr mérgé Tâb {0}. Üßé thé Örgânîzér tô môvé âçrôßß tâbß. ·······················]</value>
+    <value>[Reiter {0} sortieren oder stapeln. Zum Verschieben zwischen Reitern nutze »Ordnen«.]</value>
+    <comment>en:df94c037</comment>
   </data>
   <data name="Toolbar_DepositAll" xml:space="preserve">
-    <value>[Dépôßît Âll ····]</value>
+    <value>[Alles hinterlegen]</value>
+    <comment>en:bb839f09</comment>
   </data>
   <data name="Toolbar_DepositTab" xml:space="preserve">
-    <value>[Dépôßît Tâb {0} ·····]</value>
+    <value>[In Reiter {0} hinterlegen]</value>
+    <comment>en:de5619b6</comment>
   </data>
   <data name="Toolbar_WithdrawAll" xml:space="preserve">
-    <value>[Wîthdrâw Âll ·····]</value>
+    <value>[Alles entnehmen]</value>
+    <comment>en:3c4343f1</comment>
   </data>
   <data name="Toolbar_WithdrawTab" xml:space="preserve">
-    <value>[Wîthdrâw Tâb {0} ·····]</value>
+    <value>[Aus Reiter {0} entnehmen]</value>
+    <comment>en:11d71958</comment>
   </data>
   <data name="Toolbar_SortByCategory" xml:space="preserve">
-    <value>[Sôrt bÿ Çâtégôrÿ ······]</value>
+    <value>[Nach Kategorie]</value>
+    <comment>en:b348f0b6</comment>
   </data>
   <data name="Toolbar_SortById" xml:space="preserve">
-    <value>[Sôrt bÿ ÎD ····]</value>
+    <value>[Nach ID]</value>
+    <comment>en:9772cef8</comment>
   </data>
   <data name="Toolbar_SortByName" xml:space="preserve">
-    <value>[Sôrt bÿ Nâmé ·····]</value>
+    <value>[Nach Name]</value>
+    <comment>en:774bd994</comment>
   </data>
   <data name="Toolbar_SortByQuantity" xml:space="preserve">
-    <value>[Sôrt bÿ Qüântîtÿ ······]</value>
+    <value>[Nach Anzahl]</value>
+    <comment>en:95ecdf1b</comment>
   </data>
   <data name="Toolbar_MergeStacks" xml:space="preserve">
-    <value>[Mérgé Stâçkß ·····]</value>
+    <value>[Stapel zusammenführen]</value>
+    <comment>en:76598311</comment>
   </data>
   <data name="Toolbar_ConfirmDepositTitle" xml:space="preserve">
-    <value>[Çônfîrm Dépôßît ······]</value>
+    <value>[Hinterlegen bestätigen]</value>
+    <comment>en:ed829888</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawTitle" xml:space="preserve">
-    <value>[Çônfîrm Wîthdrâw ······]</value>
+    <value>[Entnehmen bestätigen]</value>
+    <comment>en:ef864f48</comment>
   </data>
   <data name="Toolbar_ConfirmDepositCustom" xml:space="preserve">
-    <value>[Dépôßît Çüßtôm lîßt? ········]</value>
+    <value>[Eigene Liste hinterlegen?]</value>
+    <comment>en:be68b610</comment>
   </data>
   <data name="Toolbar_ConfirmDepositDuplicates" xml:space="preserve">
-    <value>[Dépôßît âll düplîçâtéß? ·········]</value>
+    <value>[Alle Gegenstände hinterlegen, die schon in der Truhe liegen?]</value>
+    <comment>en:1bfbefdb</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawCustom" xml:space="preserve">
-    <value>[Wîthdrâw Çüßtôm lîßt? ········]</value>
+    <value>[Eigene Liste entnehmen?]</value>
+    <comment>en:8da29532</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawWorkshop" xml:space="preserve">
-    <value>[Wîthdrâw Wôrkßhôp Lîßt? ·········]</value>
+    <value>[Werkstättenliste entnehmen?]</value>
+    <comment>en:53dc340c</comment>
   </data>
   <data name="Toolbar_ConfirmDepositAll" xml:space="preserve">
-    <value>[Dépôßît ÂLL âllôwéd îtémß? ··········]</value>
+    <value>[ALLE erlaubten Gegenstände hinterlegen?]</value>
+    <comment>en:8031ca5c</comment>
   </data>
   <data name="Toolbar_ConfirmDepositTab" xml:space="preserve">
-    <value>[Dépôßît élîgîblé îtémß tô Tâb {0}? ············]</value>
+    <value>[Passende Gegenstände in Reiter {0} hinterlegen?]</value>
+    <comment>en:bc36ef89</comment>
   </data>
   <data name="Toolbar_ConfirmDepositGil" xml:space="preserve">
-    <value>[Dépôßît {0:N0} gîl? ·····]</value>
+    <value>[{0:N0} Gil hinterlegen?]</value>
+    <comment>en:f765f744</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawAll" xml:space="preserve">
-    <value>[Wîthdrâw ÂLL îtémß? ········]</value>
+    <value>[ALLE Gegenstände entnehmen?]</value>
+    <comment>en:6a279daf</comment>
   </data>
   <data name="Toolbar_ConfirmWithdrawTab" xml:space="preserve">
-    <value>[Wîthdrâw âll îtémß frôm Tâb {0}? ············]</value>
+    <value>[Alle Gegenstände aus Reiter {0} entnehmen?]</value>
+    <comment>en:b8bc0ea9</comment>
   </data>
   <data name="Toolbar_DontShowAgain" xml:space="preserve">
-    <value>[Dôn't ßhôw thîß âgâîn ········]</value>
+    <value>[Nicht mehr anzeigen]</value>
+    <comment>en:497a0f94</comment>
   </data>
   <data name="Common_Yes" xml:space="preserve">
-    <value>[Yéß ··]</value>
+    <value>[Ja]</value>
+    <comment>en:85a39ab3</comment>
   </data>
   <data name="Common_No" xml:space="preserve">
-    <value>[Nô ··]</value>
+    <value>[Nein]</value>
+    <comment>en:1ea442a1</comment>
   </data>
   <data name="Toolbar_Processing" xml:space="preserve">
-    <value>[Prôçéßßîng... ·····]</value>
+    <value>[Läuft...]</value>
+    <comment>en:f40a853e</comment>
   </data>
   <data name="Toolbar_Stop" xml:space="preserve">
-    <value>[Stôp ··]</value>
+    <value>[Stoppen]</value>
+    <comment>en:cae7d57b</comment>
   </data>
   <data name="Gate_Unavailable" xml:space="preserve">
-    <value>[FÇÇH çânnôt ôpérâté: nôt lôggéd în ôr nô Fréé Çômpânÿ. ······················]</value>
+    <value>[FCCH ist nicht verfügbar: nicht eingeloggt oder in keiner Freien Gesellschaft.]</value>
+    <comment>en:c6e23856</comment>
   </data>
   <data name="Gate_WaitingForChest" xml:space="preserve">
-    <value>[FÇÇH îß wâîtîng fôr thé çômpânÿ çhéßt tô fînîßh ôpénîng. ······················]</value>
+    <value>[FCCH wartet, bis die Gesellschaftstruhe ganz geöffnet ist.]</value>
+    <comment>en:9476f95e</comment>
   </data>
   <data name="Gate_OrganizerRunning" xml:space="preserve">
-    <value>[FÇÇH îß rünnîng ân ôrgânîzér jôb. ·············]</value>
+    <value>[FCCH ordnet gerade Gegenstände.]</value>
+    <comment>en:0367066b</comment>
   </data>
   <data name="Gate_Moving" xml:space="preserve">
-    <value>[FÇÇH îß môvîng îtémß. ········]</value>
+    <value>[FCCH verschiebt gerade Gegenstände.]</value>
+    <comment>en:e34b2564</comment>
   </data>
   <data name="Gate_Scanning" xml:space="preserve">
-    <value>[FÇÇH îß ßçânnîng thé çômpânÿ çhéßt. ··············]</value>
+    <value>[FCCH durchsucht gerade die Gesellschaftstruhe.]</value>
+    <comment>en:029cd21e</comment>
   </data>
   <data name="Gate_GilMoving" xml:space="preserve">
-    <value>[FÇÇH îß môvîng gîl. ········]</value>
+    <value>[FCCH überträgt gerade Gil.]</value>
+    <comment>en:eccb5fcc</comment>
   </data>
   <data name="Menu_AddToCustom" xml:space="preserve">
-    <value>[Âdd tô Çüßtôm Lîßt ·······]</value>
+    <value>[Zur eigenen Liste hinzufügen]</value>
+    <comment>en:7efa0f4d</comment>
   </data>
   <data name="Menu_RemoveFromCustom" xml:space="preserve">
-    <value>[Rémôvé frôm Çüßtôm Lîßt ·········]</value>
+    <value>[Aus der eigenen Liste entfernen]</value>
+    <comment>en:f8ab077b</comment>
   </data>
   <data name="Menu_AddToIgnore" xml:space="preserve">
-    <value>[Âdd tô Îgnôré Lîßt ·······]</value>
+    <value>[Zur Ignorierliste hinzufügen]</value>
+    <comment>en:ea9f97d4</comment>
   </data>
   <data name="Menu_RemoveFromIgnore" xml:space="preserve">
-    <value>[Rémôvé frôm Îgnôré Lîßt ·········]</value>
+    <value>[Aus der Ignorierliste entfernen]</value>
+    <comment>en:3b9795db</comment>
   </data>
   <data name="Info_TabChangelog" xml:space="preserve">
-    <value>[Çhângélôg ····]</value>
+    <value>[Changelog]</value>
+    <comment>en:ead07c84</comment>
   </data>
   <data name="Info_TabLogs" xml:space="preserve">
-    <value>[Lôgß ··]</value>
+    <value>[Protokoll]</value>
+    <comment>en:ea2100dc</comment>
   </data>
   <data name="Info_TabCredits" xml:space="preserve">
-    <value>[Çrédîtß ···]</value>
+    <value>[Credits]</value>
+    <comment>en:2a6b24ad</comment>
   </data>
   <data name="Info_Page" xml:space="preserve">
-    <value>[Pâgé {0} ôf {1} ····]</value>
+    <value>[Seite {0} von {1}]</value>
+    <comment>en:da914a2a</comment>
   </data>
   <data name="Credits_Inspiration" xml:space="preserve">
-    <value>[Înßpîrâtîôn ····]</value>
+    <value>[Inspiration]</value>
+    <comment>en:de74ac72</comment>
   </data>
   <data name="Credits_Contributors" xml:space="preserve">
-    <value>[Çôntrîbütôrß ·····]</value>
+    <value>[Mitwirkende]</value>
+    <comment>en:350ad433</comment>
   </data>
   <data name="Common_Cancel" xml:space="preserve">
-    <value>[Çânçél ··]</value>
+    <value>[Abbrechen]</value>
+    <comment>en:19766ed6</comment>
   </data>
   <data name="Common_Save" xml:space="preserve">
-    <value>[Sâvé ··]</value>
+    <value>[Speichern]</value>
+    <comment>en:1509f561</comment>
   </data>
   <data name="List_Count" xml:space="preserve">
-    <value>[Îtémß: {0:N0} ···]</value>
+    <value>[Gegenstände: {0:N0}]</value>
+    <comment>en:a916b2c0</comment>
   </data>
   <data name="List_CountFiltered" xml:space="preserve">
-    <value>[Îtémß: {0:N0} / {1:N0} ····]</value>
+    <value>[Gegenstände: {0:N0} / {1:N0}]</value>
+    <comment>en:fc826396</comment>
   </data>
   <data name="List_InList" xml:space="preserve">
-    <value>[în lîßt ···]</value>
+    <value>[in der Liste]</value>
+    <comment>en:43c5d9b6</comment>
   </data>
   <data name="List_Undo" xml:space="preserve">
-    <value>[Ündô ··]</value>
+    <value>[Rückgängig]</value>
+    <comment>en:a8283ade</comment>
   </data>
   <data name="List_UndoCount" xml:space="preserve">
-    <value>[Ündô ({0}) ···]</value>
+    <value>[Rückgängig ({0})]</value>
+    <comment>en:ed62fd43</comment>
   </data>
   <data name="List_ClearList" xml:space="preserve">
-    <value>[Çléâr Lîßt ····]</value>
+    <value>[Liste leeren]</value>
+    <comment>en:a2a6ef65</comment>
   </data>
   <data name="List_AddAll" xml:space="preserve">
-    <value>[âdd âll {0:N0} ···]</value>
+    <value>[alle {0:N0} hinzufügen]</value>
+    <comment>en:d688172a</comment>
   </data>
   <data name="List_FilterHint" xml:space="preserve">
-    <value>[Fîltér ÿôür lîßt... ········]</value>
+    <value>[Liste filtern...]</value>
+    <comment>en:5e7869bb</comment>
   </data>
   <data name="List_NoResults" xml:space="preserve">
-    <value>[Nô réßültß fôünd ······]</value>
+    <value>[Keine Treffer]</value>
+    <comment>en:7d7e3605</comment>
   </data>
   <data name="List_NoMatch" xml:space="preserve">
-    <value>[Nô îtém în ÿôür lîßt mâtçhéß "{0}". Üßé thé ßéârçh bôx âbôvé tô âdd ît. ···························]</value>
+    <value>[Kein Gegenstand in deiner Liste passt zu »{0}«. Füge ihn über das Suchfeld oben hinzu.]</value>
+    <comment>en:187d324d</comment>
   </data>
   <data name="List_Remove" xml:space="preserve">
-    <value>[Rémôvé ··]</value>
+    <value>[Entfernen]</value>
+    <comment>en:c3812fc4</comment>
   </data>
   <data name="List_HeaderItem" xml:space="preserve">
-    <value>[Îtém ··]</value>
+    <value>[Gegenstand]</value>
+    <comment>en:652bcc3a</comment>
   </data>
   <data name="List_HeaderMode" xml:space="preserve">
-    <value>[Môdé ··]</value>
+    <value>[Modus]</value>
+    <comment>en:5e23ec6a</comment>
   </data>
   <data name="List_LoadPreset" xml:space="preserve">
-    <value>[Lôâd Préßét... ······]</value>
+    <value>[Voreinstellung laden...]</value>
+    <comment>en:4d3878e7</comment>
   </data>
   <data name="List_DeletePreset" xml:space="preserve">
-    <value>[Délété Préßét ·····]</value>
+    <value>[Voreinstellung löschen]</value>
+    <comment>en:7ca52557</comment>
   </data>
   <data name="List_Export" xml:space="preserve">
-    <value>[Éxpôrt ··]</value>
+    <value>[Exportieren]</value>
+    <comment>en:36648955</comment>
   </data>
   <data name="List_ExportHelp" xml:space="preserve">
-    <value>[Éxpôrt tô çlîpbôârd ········]</value>
+    <value>[In die Zwischenablage exportieren]</value>
+    <comment>en:3ca0b570</comment>
   </data>
   <data name="List_Import" xml:space="preserve">
-    <value>[Împôrt ··]</value>
+    <value>[Importieren]</value>
+    <comment>en:2cff9baa</comment>
   </data>
   <data name="List_EnterPresetName" xml:space="preserve">
-    <value>[Éntér Préßét Nâmé: ·······]</value>
+    <value>[Name der Voreinstellung:]</value>
+    <comment>en:5576ed4a</comment>
   </data>
   <data name="List_ConfirmSetAll" xml:space="preserve">
-    <value>[Sét âll {0:N0} ßhôwn îtémß tô {1}? ··········]</value>
+    <value>[Alle {0:N0} angezeigten Gegenstände auf »{1}« setzen?]</value>
+    <comment>en:63529555</comment>
   </data>
   <data name="List_ConfirmSetButton" xml:space="preserve">
-    <value>[Sét {0:N0} ··]</value>
+    <value>[{0:N0} setzen]</value>
+    <comment>en:74c76e73</comment>
   </data>
   <data name="List_UndoClear" xml:space="preserve">
-    <value>[Çléâr lîßt ({0:N0} îtémß) ········]</value>
+    <value>[Liste leeren ({0:N0} Gegenstände)]</value>
+    <comment>en:a6ee1a9b</comment>
   </data>
   <data name="List_UndoPaint" xml:space="preserve">
-    <value>[Pâînt {0:N0} îtémß ·····]</value>
+    <value>[{0:N0} Gegenstände per Ziehen setzen]</value>
+    <comment>en:1e219a1b</comment>
   </data>
   <data name="List_UndoSetMany" xml:space="preserve">
-    <value>[Sét {0:N0} îtémß tô {1} ······]</value>
+    <value>[{0:N0} Gegenstände auf »{1}« setzen]</value>
+    <comment>en:8c373dca</comment>
   </data>
   <data name="List_UndoSetOne" xml:space="preserve">
-    <value>[Sét {0} tô {1} ···]</value>
+    <value>[{0} auf »{1}« setzen]</value>
+    <comment>en:4f1ae846</comment>
   </data>
   <data name="List_UndoRemove" xml:space="preserve">
-    <value>[Rémôvé {0} ···]</value>
+    <value>[{0} entfernen]</value>
+    <comment>en:dfbfd0da</comment>
   </data>
   <data name="Bulk_SetAll" xml:space="preserve">
-    <value>[Sét âll {0:N0} îtémß tô {1} ·······]</value>
+    <value>[Alle {0:N0} Gegenstände auf »{1}« setzen]</value>
+    <comment>en:5355c0d7</comment>
   </data>
   <data name="Bulk_SetAllShown" xml:space="preserve">
-    <value>[Sét âll {0:N0} ßhôwn îtémß tô {1} ··········]</value>
+    <value>[Alle {0:N0} angezeigten Gegenstände auf »{1}« setzen]</value>
+    <comment>en:b3a1baf3</comment>
   </data>
   <data name="Bulk_Mixed" xml:space="preserve">
-    <value>[{0:N0} îtémß, mîxéd. Sét âll tô {1}. ···········]</value>
+    <value>[{0:N0} Gegenstände, gemischt. Alle auf »{1}« setzen.]</value>
+    <comment>en:e152e543</comment>
   </data>
   <data name="Bulk_MixedShown" xml:space="preserve">
-    <value>[{0:N0} ßhôwn îtémß, mîxéd. Sét âll tô {1}. ·············]</value>
+    <value>[{0:N0} angezeigte Gegenstände, gemischt. Alle auf »{1}« setzen.]</value>
+    <comment>en:0f6f0d3e</comment>
   </data>
   <data name="Custom_Empty" xml:space="preserve">
-    <value>[Nô îtémß în çüßtôm lîßt. Üßé thé ßéârçh bôx âbôvé tô âdd îtémß. ·························]</value>
+    <value>[Keine Gegenstände in der eigenen Liste. Füge sie über das Suchfeld oben hinzu.]</value>
+    <comment>en:b22bc953</comment>
   </data>
   <data name="Custom_HeaderQty" xml:space="preserve">
-    <value>[Qtÿ ··]</value>
+    <value>[Anz.]</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Custom_HeaderHave" xml:space="preserve">
-    <value>[Hâvé ··]</value>
+    <value>[Besitz]</value>
+    <comment>en:c6bef7a2</comment>
   </data>
   <data name="Custom_HeaderMax" xml:space="preserve">
-    <value>[Mâx ··]</value>
+    <value>[Max.]</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_QtyMax" xml:space="preserve">
-    <value>[Mâx ··]</value>
+    <value>[Max.]</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_TargetMax" xml:space="preserve">
-    <value>[Mâx ··]</value>
+    <value>[Max.]</value>
+    <comment>en:a1a5936d</comment>
   </data>
   <data name="Custom_TargetSetQuantity" xml:space="preserve">
-    <value>[â ßét qüântîtÿ ······]</value>
+    <value>[Feste Anzahl]</value>
+    <comment>en:e2c55c20</comment>
   </data>
   <data name="Custom_ModeWithdraw" xml:space="preserve">
-    <value>[Wîthdrâw ···]</value>
+    <value>[Entnehmen]</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Custom_ModeDeposit" xml:space="preserve">
-    <value>[Dépôßît ···]</value>
+    <value>[Hinterlegen]</value>
+    <comment>en:0da00b60</comment>
   </data>
   <data name="Custom_ModeBoth" xml:space="preserve">
-    <value>[Bôth ··]</value>
+    <value>[Beides]</value>
+    <comment>en:b6c1d862</comment>
   </data>
   <data name="Custom_ModeTooltipWithdraw" xml:space="preserve">
-    <value>[Wîthdrâw
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ··························]</value>
+    <value>[Entnehmen
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:1349f9c0</comment>
   </data>
   <data name="Custom_ModeTooltipDeposit" xml:space="preserve">
-    <value>[Dépôßît
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ··························]</value>
+    <value>[Hinterlegen
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:e7a782ac</comment>
   </data>
   <data name="Custom_ModeTooltipBoth" xml:space="preserve">
-    <value>[Bôth
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ·························]</value>
+    <value>[Beides
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:16263bab</comment>
   </data>
   <data name="Custom_MaxTooltip" xml:space="preserve">
-    <value>[Âlwâÿß üßé mâx âvâîlâblé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ·························]</value>
+    <value>[Immer das verfügbare Maximum nehmen
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:a239cf0d</comment>
   </data>
   <data name="Custom_HaveSplit" xml:space="preserve">
-    <value>[Çhéßt: {0}
-Învéntôrÿ: {1} ········]</value>
+    <value>[Truhe: {0}
+Inventar: {1}]</value>
+    <comment>en:56a755ea</comment>
   </data>
   <data name="Custom_SearchHint" xml:space="preserve">
-    <value>[Séârçh îtémß ôr çâtégôrîéß... ············]</value>
+    <value>[Gegenstände oder Kategorien suchen...]</value>
+    <comment>en:dd925f35</comment>
   </data>
   <data name="Custom_SavePresetHelp" xml:space="preserve">
-    <value>[Sâvé Çürrént Lîßt âß Préßét ···········]</value>
+    <value>[Aktuelle Liste als Voreinstellung speichern]</value>
+    <comment>en:ebbf8fa0</comment>
   </data>
   <data name="Custom_ImportHelp" xml:space="preserve">
-    <value>[Împôrt FÇÇH ßtrîng, Ârtîßân lîßt, ôr Téâmçrâft téxt lîßt (nôt ÜRL) ··························]</value>
+    <value>[FCCH-Text, Artisan-Liste oder Teamcraft-Textliste importieren (keine URL)]</value>
+    <comment>en:aa43bf36</comment>
   </data>
   <data name="Custom_SavePresetTitle" xml:space="preserve">
-    <value>[Sâvé Çüßtôm Préßét ·······]</value>
+    <value>[Voreinstellung der eigenen Liste speichern]</value>
+    <comment>en:955ce620</comment>
   </data>
   <data name="Custom_ConfirmCategoryTitle" xml:space="preserve">
-    <value>[Âdd çâtégôrÿ ·····]</value>
+    <value>[Kategorie hinzufügen]</value>
+    <comment>en:aafdf428</comment>
   </data>
   <data name="Custom_ConfirmCategory" xml:space="preserve">
-    <value>[Âdd âll {0:N0} îtémß în {1} tô ÿôür çüßtôm lîßt?
+    <value>[Alle {0:N0} Gegenstände der Kategorie »{1}« zur eigenen Liste hinzufügen?
 
-Théÿ wîll bé ßét tô Wîthdrâw, qüântîtÿ 1. ·································]</value>
+Sie werden auf »Entnehmen« gesetzt, Anzahl 1.]</value>
+    <comment>en:634e5c18</comment>
   </data>
   <data name="Custom_ConfirmCategoryButton" xml:space="preserve">
-    <value>[Âdd {0:N0} ··]</value>
+    <value>[{0:N0} hinzufügen]</value>
+    <comment>en:01eb1c78</comment>
   </data>
   <data name="Custom_ConfirmModeTitle" xml:space="preserve">
-    <value>[Sét môdé ···]</value>
+    <value>[Modus setzen]</value>
+    <comment>en:d0585562</comment>
   </data>
   <data name="Custom_ConfirmMaxTitle" xml:space="preserve">
-    <value>[Sét mâx ···]</value>
+    <value>[Maximum setzen]</value>
+    <comment>en:1be9490c</comment>
   </data>
   <data name="Custom_ConfirmClearTitle" xml:space="preserve">
-    <value>[Çléâr Çüßtôm Lîßt ·······]</value>
+    <value>[Eigene Liste leeren]</value>
+    <comment>en:56515f80</comment>
   </data>
   <data name="Custom_ConfirmClear" xml:space="preserve">
-    <value>[Rémôvé âll {0} îtémß frôm thé çüßtôm lîßt? ················]</value>
+    <value>[Alle {0} Gegenstände aus der eigenen Liste entfernen?]</value>
+    <comment>en:991ad4cf</comment>
   </data>
   <data name="Custom_UndoAddCategory" xml:space="preserve">
-    <value>[Âdd {0:N0} îtémß frôm {1} ······]</value>
+    <value>[{0:N0} Gegenstände aus »{1}« hinzufügen]</value>
+    <comment>en:65b1d6a5</comment>
   </data>
   <data name="Custom_UndoSetQuantity" xml:space="preserve">
-    <value>[Sét {0} tô {1:N0} ···]</value>
+    <value>[{0} auf {1:N0} setzen]</value>
+    <comment>en:0e62a1ee</comment>
   </data>
   <data name="Custom_UndoImport" xml:space="preserve">
-    <value>[Împôrt {0:N0} îtémß ·····]</value>
+    <value>[{0:N0} Gegenstände importieren]</value>
+    <comment>en:fbd65711</comment>
   </data>
   <data name="Ignore_Empty" xml:space="preserve">
-    <value>[Nô îtémß în îgnôré lîßt. Üßé thé ßéârçh bôx âbôvé tô âdd îtémß. ·························]</value>
+    <value>[Keine Gegenstände in der Ignorierliste. Füge sie über das Suchfeld oben hinzu.]</value>
+    <comment>en:16bbb35e</comment>
   </data>
   <data name="Ignore_ModeBoth" xml:space="preserve">
-    <value>[Skîp Dépôßît ând Wîthdrâw ··········]</value>
+    <value>[Beides überspringen]</value>
+    <comment>en:1122f896</comment>
   </data>
   <data name="Ignore_ModeDeposit" xml:space="preserve">
-    <value>[Skîp Dépôßît ·····]</value>
+    <value>[Hinterlegen überspringen]</value>
+    <comment>en:8cd7ab52</comment>
   </data>
   <data name="Ignore_ModeWithdraw" xml:space="preserve">
-    <value>[Skîp Wîthdrâw ·····]</value>
+    <value>[Entnehmen überspringen]</value>
+    <comment>en:9179a8df</comment>
   </data>
   <data name="Ignore_ModeNone" xml:space="preserve">
-    <value>[Nôt Îgnôréd ····]</value>
+    <value>[Nicht ignoriert]</value>
+    <comment>en:87524e45</comment>
   </data>
   <data name="Ignore_ModeTooltipBoth" xml:space="preserve">
-    <value>[Skîp Dépôßît ând Wîthdrâw
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ·································]</value>
+    <value>[Beides überspringen (Hinterlegen und Entnehmen)
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:12549ba9</comment>
   </data>
   <data name="Ignore_ModeTooltipDeposit" xml:space="preserve">
-    <value>[Skîp Dépôßît
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ····························]</value>
+    <value>[Hinterlegen überspringen
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:c71006f6</comment>
   </data>
   <data name="Ignore_ModeTooltipWithdraw" xml:space="preserve">
-    <value>[Skîp Wîthdrâw
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ····························]</value>
+    <value>[Entnehmen überspringen
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:c2eae512</comment>
   </data>
   <data name="Ignore_ModeTooltipNone" xml:space="preserve">
-    <value>[Nôt Îgnôréd
-Çlîçk tô çÿçlé môdé
-Drâg üp ôr dôwn tô âpplÿ tô môré rôwß ····························]</value>
+    <value>[Nicht ignoriert
+Klicken, um den Modus zu wechseln
+Nach oben oder unten ziehen, um weitere Zeilen zu setzen]</value>
+    <comment>en:83a4bff6</comment>
   </data>
   <data name="Ignore_ConfirmModeBoth" xml:space="preserve">
-    <value>[Sét âll {0:N0} ßhôwn îtémß tô Skîp Dépôßît ând Wîthdrâw?
+    <value>[Alle {0:N0} angezeigten Gegenstände auf »Beides überspringen« setzen?
 
-Dépôßît ând wîthdrâw wîll ßkîp évérÿ ôné ôf thém. ········································]</value>
+Hinterlegen und Entnehmen lassen dann jeden davon aus.]</value>
+    <comment>en:b6c8c7b8</comment>
   </data>
   <data name="Ignore_ConfirmModeDeposit" xml:space="preserve">
-    <value>[Sét âll {0:N0} ßhôwn îtémß tô Skîp Dépôßît?
+    <value>[Alle {0:N0} angezeigten Gegenstände auf »Hinterlegen überspringen« setzen?
 
-Dépôßît wîll ßkîp évérÿ ôné ôf thém. ······························]</value>
+Hinterlegen lässt dann jeden davon aus.]</value>
+    <comment>en:4319cf64</comment>
   </data>
   <data name="Ignore_ConfirmModeWithdraw" xml:space="preserve">
-    <value>[Sét âll {0:N0} ßhôwn îtémß tô Skîp Wîthdrâw?
+    <value>[Alle {0:N0} angezeigten Gegenstände auf »Entnehmen überspringen« setzen?
 
-Wîthdrâw wîll ßkîp évérÿ ôné ôf thém. ·······························]</value>
+Entnehmen lässt dann jeden davon aus.]</value>
+    <comment>en:c7acbbbf</comment>
   </data>
   <data name="Ignore_SearchHint" xml:space="preserve">
-    <value>[Séârçh îtémß ôr çâtégôrîéß tô îgnôré... ················]</value>
+    <value>[Gegenstände oder Kategorien zum Ignorieren suchen...]</value>
+    <comment>en:0d0eaf0b</comment>
   </data>
   <data name="Ignore_SavePresetHelp" xml:space="preserve">
-    <value>[Sâvé Çürrént Îgnôré Lîßt âß Préßét ··············]</value>
+    <value>[Aktuelle Ignorierliste als Voreinstellung speichern]</value>
+    <comment>en:bb433f35</comment>
   </data>
   <data name="Ignore_SavePresetTitle" xml:space="preserve">
-    <value>[Sâvé Îgnôré Préßét ·······]</value>
+    <value>[Voreinstellung der Ignorierliste speichern]</value>
+    <comment>en:d694bc3a</comment>
   </data>
   <data name="Ignore_ConfirmCategoryTitle" xml:space="preserve">
-    <value>[Îgnôré çâtégôrÿ ······]</value>
+    <value>[Kategorie ignorieren]</value>
+    <comment>en:e2b6d3a0</comment>
   </data>
   <data name="Ignore_ConfirmCategory" xml:space="preserve">
-    <value>[Îgnôré âll {0:N0} îtémß în {1}?
+    <value>[Alle {0:N0} Gegenstände der Kategorie »{1}« ignorieren?
 
-Dépôßît ând wîthdrâw wîll ßkîp évérÿ ôné ôf thém üntîl ÿôü rémôvé thém frôm thîß lîßt. ············································]</value>
+Hinterlegen und Entnehmen lassen sie aus, bis du sie aus dieser Liste entfernst.]</value>
+    <comment>en:178bd8ea</comment>
   </data>
   <data name="Ignore_ConfirmCategoryButton" xml:space="preserve">
-    <value>[Îgnôré {0:N0} ···]</value>
+    <value>[{0:N0} ignorieren]</value>
+    <comment>en:2045383a</comment>
   </data>
   <data name="Ignore_ConfirmModeTitle" xml:space="preserve">
-    <value>[Sét îgnôré môdé ······]</value>
+    <value>[Ignoriermodus setzen]</value>
+    <comment>en:d5b6b0ea</comment>
   </data>
   <data name="Ignore_ConfirmClearTitle" xml:space="preserve">
-    <value>[Çléâr Îgnôré Lîßt ·······]</value>
+    <value>[Ignorierliste leeren]</value>
+    <comment>en:eba6128b</comment>
   </data>
   <data name="Ignore_ConfirmClear" xml:space="preserve">
-    <value>[Rémôvé âll {0} îtémß frôm thé îgnôré lîßt? ················]</value>
+    <value>[Alle {0} Gegenstände aus der Ignorierliste entfernen?]</value>
+    <comment>en:e2a85867</comment>
   </data>
   <data name="Ignore_UndoAddCategory" xml:space="preserve">
-    <value>[Îgnôré {0:N0} îtémß frôm {1} ········]</value>
+    <value>[{0:N0} Gegenstände aus »{1}« ignorieren]</value>
+    <comment>en:47770251</comment>
   </data>
   <data name="Crystals_IncludeInDeposits" xml:space="preserve">
-    <value>[Înçlüdé în Dépôßîtß ········]</value>
+    <value>[Beim Hinterlegen einbeziehen]</value>
+    <comment>en:0cdc86be</comment>
   </data>
   <data name="Crystals_IncludeInWithdrawals" xml:space="preserve">
-    <value>[Înçlüdé în Wîthdrâwâlß ·········]</value>
+    <value>[Beim Entnehmen einbeziehen]</value>
+    <comment>en:a54736ee</comment>
   </data>
   <data name="Crystals_GlobalKeep" xml:space="preserve">
-    <value>[Glôbâl Kéép Âmôünt: ········]</value>
+    <value>[Mindestmenge (alle Kristalle):]</value>
+    <comment>en:79fa79b8</comment>
   </data>
   <data name="Crystals_ResetToGlobal" xml:space="preserve">
-    <value>[Réßét tô Glôbâl ······]</value>
+    <value>[Wert für alle nutzen]</value>
+    <comment>en:0623ae6a</comment>
   </data>
   <data name="Crystals_ResetToGlobalHelp" xml:space="preserve">
-    <value>[Réßét âll çrÿßtâlß tô Glôbâl Kéép Âmôünt ················]</value>
+    <value>[Setzt alle Kristalle auf den Wert unter »Mindestmenge (alle Kristalle)« zurück.]</value>
+    <comment>en:cb07ce87</comment>
   </data>
   <data name="Crystals_All" xml:space="preserve">
-    <value>[ÂLL ··]</value>
+    <value>[ALLE]</value>
+    <comment>en:b5c7aed7</comment>
   </data>
   <data name="Crystals_Shards" xml:space="preserve">
-    <value>[Shârdß ··]</value>
+    <value>[Scherben]</value>
+    <comment>en:6fa80e72</comment>
   </data>
   <data name="Crystals_Crystals" xml:space="preserve">
-    <value>[Çrÿßtâlß ···]</value>
+    <value>[Kristalle]</value>
+    <comment>en:b502b407</comment>
   </data>
   <data name="Crystals_Clusters" xml:space="preserve">
-    <value>[Çlüßtérß ···]</value>
+    <value>[Polykristalle]</value>
+    <comment>en:92d5e4c5</comment>
   </data>
   <data name="Crystals_Fire" xml:space="preserve">
-    <value>[Fîré ··]</value>
+    <value>[Feuer]</value>
+    <comment>en:c141faa8</comment>
   </data>
   <data name="Crystals_Ice" xml:space="preserve">
-    <value>[Îçé ··]</value>
+    <value>[Eis]</value>
+    <comment>en:2a1a6355</comment>
   </data>
   <data name="Crystals_Wind" xml:space="preserve">
-    <value>[Wînd ··]</value>
+    <value>[Wind]</value>
+    <comment>en:d151346f</comment>
   </data>
   <data name="Crystals_Earth" xml:space="preserve">
-    <value>[Éârth ··]</value>
+    <value>[Erde]</value>
+    <comment>en:b7c9b5cc</comment>
   </data>
   <data name="Crystals_Lightning" xml:space="preserve">
-    <value>[Lîghtnîng ····]</value>
+    <value>[Blitz]</value>
+    <comment>en:41e68f2c</comment>
   </data>
   <data name="Crystals_Water" xml:space="preserve">
-    <value>[Wâtér ··]</value>
+    <value>[Wasser]</value>
+    <comment>en:7ca7dea9</comment>
   </data>
   <data name="Crystals_Legend" xml:space="preserve">
-    <value>[Léft-çlîçk: tôgglé  |  Rîght-çlîçk: ßét kéép (= glôbâl çléârß)  |  * = ôvérrîdé ································]</value>
+    <value>[Linksklick: umschalten  |  Rechtsklick: Mindestmenge setzen (der Wert für alle hebt den eigenen auf)  |  * = eigener Wert]</value>
+    <comment>en:6da6a66e</comment>
   </data>
   <data name="Crystals_Deposit" xml:space="preserve">
-    <value>[Dépôßît Çrÿßtâlß ······]</value>
+    <value>[Kristalle hinterlegen]</value>
+    <comment>en:adfef678</comment>
   </data>
   <data name="Crystals_Withdraw" xml:space="preserve">
-    <value>[Wîthdrâw Çrÿßtâlß ·······]</value>
+    <value>[Kristalle entnehmen]</value>
+    <comment>en:6d48b912</comment>
   </data>
   <data name="List_ImportHelp" xml:space="preserve">
-    <value>[Împôrt frôm çlîpbôârd ········]</value>
+    <value>[Aus der Zwischenablage importieren]</value>
+    <comment>en:d4f151cd</comment>
   </data>
   <data name="Org_Move" xml:space="preserve">
-    <value>[Môvé ··]</value>
+    <value>[Verschieben]</value>
+    <comment>en:6ecc3df6</comment>
   </data>
   <data name="Org_Sort" xml:space="preserve">
-    <value>[Sôrt ··]</value>
+    <value>[Sortieren]</value>
+    <comment>en:bec69036</comment>
   </data>
   <data name="Org_InProgress" xml:space="preserve">
-    <value>[Öpérâtîôn în prôgréßß ········]</value>
+    <value>[Vorgang läuft]</value>
+    <comment>en:e48fedcd</comment>
   </data>
   <data name="Org_MoveHelp" xml:space="preserve">
-    <value>[Trânßfér îtémß bétwéén tâbß ···········]</value>
+    <value>[Gegenstände zwischen Reitern verschieben]</value>
+    <comment>en:9f8326be</comment>
   </data>
   <data name="Org_SortHelp" xml:space="preserve">
-    <value>[Réôrdér îtémß wîthîn â tâb ··········]</value>
+    <value>[Gegenstände innerhalb eines Reiters neu ordnen]</value>
+    <comment>en:3e2fa488</comment>
   </data>
   <data name="Org_TransferSettings" xml:space="preserve">
-    <value>[Trânßfér Séttîngß ·······]</value>
+    <value>[Einstellungen zum Verschieben]</value>
+    <comment>en:dc84f4f4</comment>
   </data>
   <data name="Org_TabLabel" xml:space="preserve">
-    <value>[Tâb: ··]</value>
+    <value>[Reiter:]</value>
+    <comment>en:e76128b8</comment>
   </data>
   <data name="Org_From" xml:space="preserve">
-    <value>[Frôm: ··]</value>
+    <value>[Von:]</value>
+    <comment>en:dc45d36f</comment>
   </data>
   <data name="Org_To" xml:space="preserve">
-    <value>[Tô: ··]</value>
+    <value>[Nach:]</value>
+    <comment>en:2b5fc5c9</comment>
   </data>
   <data name="Org_TabHelp" xml:space="preserve">
-    <value>[Tâb tô ßôrt îtémß în ········]</value>
+    <value>[Reiter, in dem die Gegenstände sortiert werden]</value>
+    <comment>en:ee9a4a66</comment>
   </data>
   <data name="Org_FromHelp" xml:space="preserve">
-    <value>[Sôürçé tâb tô tâké îtémß frôm ············]</value>
+    <value>[Reiter, aus dem die Gegenstände kommen]</value>
+    <comment>en:3ab3ca27</comment>
   </data>
   <data name="Org_ToHelp" xml:space="preserve">
-    <value>[Déßtînâtîôn tâb tô plâçé îtémß ············]</value>
+    <value>[Reiter, in den die Gegenstände kommen]</value>
+    <comment>en:811a29d0</comment>
   </data>
   <data name="Org_Filter" xml:space="preserve">
-    <value>[Fîltér ··]</value>
+    <value>[Filter]</value>
+    <comment>en:638e249f</comment>
   </data>
   <data name="Org_Include" xml:space="preserve">
-    <value>[Înçlüdé {0} ···]</value>
+    <value>[{0} einbeziehen]</value>
+    <comment>en:81769250</comment>
   </data>
   <data name="Org_SortOrder" xml:space="preserve">
-    <value>[Sôrt Ördér ····]</value>
+    <value>[Reihenfolge]</value>
+    <comment>en:e604fe94</comment>
   </data>
   <data name="Org_SortCategory" xml:space="preserve">
-    <value>[Çâtégôrÿ ···]</value>
+    <value>[Kategorie]</value>
+    <comment>en:292c06f0</comment>
   </data>
   <data name="Org_SortId" xml:space="preserve">
-    <value>[ÎD ··]</value>
+    <value>[ID]</value>
+    <comment>en:3843971d</comment>
   </data>
   <data name="Org_SortName" xml:space="preserve">
-    <value>[Nâmé ··]</value>
+    <value>[Name]</value>
+    <comment>en:dcd1d522</comment>
   </data>
   <data name="Org_SortQty" xml:space="preserve">
-    <value>[Qtÿ ··]</value>
+    <value>[Anz.]</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Org_SortOrderHelp" xml:space="preserve">
-    <value>[Hôw tô ôrdér îtémß ·······]</value>
+    <value>[Wie die Gegenstände geordnet werden]</value>
+    <comment>en:17cbc83f</comment>
   </data>
   <data name="Org_Reverse" xml:space="preserve">
-    <value>[Révérßé ···]</value>
+    <value>[Umkehren]</value>
+    <comment>en:fae1c6f1</comment>
   </data>
   <data name="Org_ReverseHelp" xml:space="preserve">
-    <value>[Révérßé thé ßôrt ôrdér ·········]</value>
+    <value>[Reihenfolge umkehren]</value>
+    <comment>en:5e93e56e</comment>
   </data>
   <data name="Org_Preview" xml:space="preserve">
-    <value>[Prévîéw ({0} îtémß) ······]</value>
+    <value>[Vorschau ({0} Gegenstände)]</value>
+    <comment>en:5660ee6b</comment>
   </data>
   <data name="Org_HeaderItemName" xml:space="preserve">
-    <value>[Îtém Nâmé ····]</value>
+    <value>[Gegenstand]</value>
+    <comment>en:06d4918f</comment>
   </data>
   <data name="Org_HeaderQty" xml:space="preserve">
-    <value>[Qtÿ ··]</value>
+    <value>[Anz.]</value>
+    <comment>en:a9be9c3e</comment>
   </data>
   <data name="Org_HeaderCategory" xml:space="preserve">
-    <value>[Çâtégôrÿ ···]</value>
+    <value>[Kategorie]</value>
+    <comment>en:292c06f0</comment>
   </data>
   <data name="Org_WillMerge" xml:space="preserve">
-    <value>[Wîll mérgé wîth éxîßtîng ßtâçk ············]</value>
+    <value>[Wird mit einem vorhandenen Stapel zusammengeführt]</value>
+    <comment>en:bf5b119d</comment>
   </data>
   <data name="Org_ClickCheck" xml:space="preserve">
-    <value>[Çlîçk 'Çhéçk' tô prévîéw... ···········]</value>
+    <value>[Klicke auf »Prüfen« für eine Vorschau...]</value>
+    <comment>en:0a78f7e8</comment>
   </data>
   <data name="Org_StatusSorting" xml:space="preserve">
-    <value>[Stâtüß: Sôrtîng... ·······]</value>
+    <value>[Status: Wird sortiert...]</value>
+    <comment>en:e74c5978</comment>
   </data>
   <data name="Org_StatusRunning" xml:space="preserve">
-    <value>[Stâtüß: Rünnîng ({0}/{1}) ········]</value>
+    <value>[Status: Läuft ({0}/{1})]</value>
+    <comment>en:f086c859</comment>
   </data>
   <data name="Org_StatusCompleted" xml:space="preserve">
-    <value>[Stâtüß: Çômplétéd! ·······]</value>
+    <value>[Status: Fertig!]</value>
+    <comment>en:238a0a2a</comment>
   </data>
   <data name="Org_Status" xml:space="preserve">
-    <value>[Stâtüß: {0} ···]</value>
+    <value>[Status: {0}]</value>
+    <comment>en:390591ea</comment>
   </data>
   <data name="Org_StatusReady" xml:space="preserve">
-    <value>[Stâtüß: Réâdÿ ({0} îtémß) ·········]</value>
+    <value>[Status: Bereit ({0} Gegenstände)]</value>
+    <comment>en:e329f32b</comment>
   </data>
   <data name="Org_PlayerSlots" xml:space="preserve">
-    <value>[| Plâÿér: {0} ····]</value>
+    <value>[| Inventar: {0}]</value>
+    <comment>en:ee2fd82d</comment>
   </data>
   <data name="Org_PlayerSlotsHelp" xml:space="preserve">
-    <value>[Fréé ßlôtß în plâÿér învéntôrÿ ············]</value>
+    <value>[Freie Plätze im Inventar]</value>
+    <comment>en:df644e13</comment>
   </data>
   <data name="Org_DestSlots" xml:space="preserve">
-    <value>[| Déßt: {0} ···]</value>
+    <value>[| Ziel: {0}]</value>
+    <comment>en:ff0bc93a</comment>
   </data>
   <data name="Org_DestSlotsHelp" xml:space="preserve">
-    <value>[Fréé ßlôtß în déßtînâtîôn ··········]</value>
+    <value>[Freie Plätze im Ziel]</value>
+    <comment>en:05201e57</comment>
   </data>
   <data name="Org_StatusNotChecked" xml:space="preserve">
-    <value>[Stâtüß: Nôt çhéçkéd ········]</value>
+    <value>[Status: Nicht geprüft]</value>
+    <comment>en:26c1f045</comment>
   </data>
   <data name="Org_Cancel" xml:space="preserve">
-    <value>[Çânçél ··]</value>
+    <value>[Abbrechen]</value>
+    <comment>en:19766ed6</comment>
   </data>
   <data name="Org_Check" xml:space="preserve">
-    <value>[Çhéçk ··]</value>
+    <value>[Prüfen]</value>
+    <comment>en:9d60841e</comment>
   </data>
   <data name="Org_MoveItems" xml:space="preserve">
-    <value>[Môvé Îtémß ····]</value>
+    <value>[Gegenstände verschieben]</value>
+    <comment>en:536bc547</comment>
   </data>
   <data name="Org_SortItems" xml:space="preserve">
-    <value>[Sôrt Îtémß ····]</value>
+    <value>[Gegenstände sortieren]</value>
+    <comment>en:41e38107</comment>
   </data>
   <data name="Org_SameTabHelp" xml:space="preserve">
-    <value>[Sôürçé ând Déßtînâtîôn çânnôt bé thé ßâmé ················]</value>
+    <value>[Quelle und Ziel dürfen nicht gleich sein]</value>
+    <comment>en:4bf4a8b4</comment>
   </data>
   <data name="Org_CancelHelp" xml:space="preserve">
-    <value>[Çânçél thé çürrént ôpérâtîôn ···········]</value>
+    <value>[Laufenden Vorgang abbrechen]</value>
+    <comment>en:898afd0d</comment>
   </data>
   <data name="Org_ExecuteHelp" xml:space="preserve">
-    <value>[Éxéçüté thé ôpérâtîôn ········]</value>
+    <value>[Vorgang ausführen]</value>
+    <comment>en:2d795329</comment>
   </data>
   <data name="Org_CheckHelp" xml:space="preserve">
-    <value>[Çhéçk îf ôpérâtîôn îß vâlîd ···········]</value>
+    <value>[Prüfen, ob der Vorgang möglich ist]</value>
+    <comment>en:b415a098</comment>
   </data>
   <data name="Org_FilterAllItems" xml:space="preserve">
-    <value>[Âll Îtémß ····]</value>
+    <value>[Alle Gegenstände]</value>
+    <comment>en:477730fc</comment>
   </data>
   <data name="Org_FilterMedMeals" xml:space="preserve">
-    <value>[Méd/Méâlß ····]</value>
+    <value>[Arzneien/Gerichte]</value>
+    <comment>en:df6f4b8e</comment>
   </data>
   <data name="Org_CategoryEquipment" xml:space="preserve">
-    <value>[Éqüîpmént ····]</value>
+    <value>[Ausrüstung]</value>
+    <comment>en:7f2465ac</comment>
   </data>
   <data name="Org_CategoryMedicineMeals" xml:space="preserve">
-    <value>[Médîçîné/Méâlß ······]</value>
+    <value>[Arzneien/Gerichte]</value>
+    <comment>en:fb645f58</comment>
   </data>
   <data name="Org_CategoryMaterials" xml:space="preserve">
-    <value>[Mâtérîâlß ····]</value>
+    <value>[Material]</value>
+    <comment>en:fd10a146</comment>
   </data>
   <data name="Org_CategoryMateria" xml:space="preserve">
-    <value>[Mâtérîâ ···]</value>
+    <value>[Materia]</value>
+    <comment>en:b237127a</comment>
   </data>
   <data name="Org_CategoryRegistrable" xml:space="preserve">
-    <value>[Régîßtrâblé ····]</value>
+    <value>[Registrierbares]</value>
+    <comment>en:c10768e2</comment>
   </data>
   <data name="Org_CategoryDye" xml:space="preserve">
-    <value>[Dÿé ··]</value>
+    <value>[Farbstoffe]</value>
+    <comment>en:5930c048</comment>
   </data>
   <data name="Org_CategoryHousing" xml:space="preserve">
-    <value>[Hôüßîng ···]</value>
+    <value>[Mobiliar]</value>
+    <comment>en:76f5ad67</comment>
   </data>
   <data name="Org_CategoryGardening" xml:space="preserve">
-    <value>[Gârdénîng ····]</value>
+    <value>[Gartenbau]</value>
+    <comment>en:0fe4b0b9</comment>
   </data>
   <data name="Org_CategoryMisc" xml:space="preserve">
-    <value>[Mîßç ··]</value>
+    <value>[Sonstiges]</value>
+    <comment>en:048cb0a3</comment>
   </data>
   <data name="Org_CategoryUnknown" xml:space="preserve">
-    <value>[Ünknôwn ···]</value>
+    <value>[Unbekannt]</value>
+    <comment>en:b764cdc0</comment>
   </data>
   <data name="Org_PlayerInventory" xml:space="preserve">
-    <value>[Plâÿér Învéntôrÿ ······]</value>
+    <value>[Inventar]</value>
+    <comment>en:76e5b833</comment>
   </data>
   <data name="Org_Tab" xml:space="preserve">
-    <value>[Tâb {0} ··]</value>
+    <value>[Reiter {0}]</value>
+    <comment>en:675919b9</comment>
   </data>
   <data name="Org_NoModifyAccess" xml:space="preserve">
-    <value>[Nô môdîfÿ âççéßß ôn thât tâb. ············]</value>
+    <value>[Keine Änderungsrechte für diesen Reiter.]</value>
+    <comment>en:2c33ed66</comment>
   </data>
   <data name="Org_SortItemTabsOnly" xml:space="preserve">
-    <value>[Sôrt îß ônlÿ fôr îtém tâbß. ···········]</value>
+    <value>[Sortieren ist nur in Reitern mit Gegenständen möglich.]</value>
+    <comment>en:2570124a</comment>
   </data>
   <data name="Org_NoMatch" xml:space="preserve">
-    <value>[Nô îtémß mâtçh thé çürrént fîltér. ··············]</value>
+    <value>[Kein Gegenstand passt zum aktuellen Filter.]</value>
+    <comment>en:c6fe484d</comment>
   </data>
   <data name="Org_SortSameTab" xml:space="preserve">
-    <value>[Sôrt môdé réqüîréß ßôürçé ând déßtînâtîôn tô bé thé ßâmé tâb. ························]</value>
+    <value>[Zum Sortieren müssen Quelle und Ziel derselbe Reiter sein.]</value>
+    <comment>en:3fce45b0</comment>
   </data>
   <data name="Org_MoveSameTab" xml:space="preserve">
-    <value>[Sôürçé ând déßtînâtîôn çânnôt bé thé ßâmé fôr Môvé ôpérâtîônß. ·························]</value>
+    <value>[Beim Verschieben dürfen Quelle und Ziel nicht gleich sein.]</value>
+    <comment>en:704172b3</comment>
   </data>
   <data name="Org_NeedPlayerSlots" xml:space="preserve">
-    <value>[Nééd {0} plâÿér ßlôtß, hâvé {1} ··········]</value>
+    <value>[{0} Plätze im Inventar nötig, {1} frei]</value>
+    <comment>en:32fb5bd2</comment>
   </data>
   <data name="Org_NeedDestSlots" xml:space="preserve">
-    <value>[Nééd {0} déßt ßlôtß, hâvé {1} ·········]</value>
+    <value>[{0} Plätze im Ziel nötig, {1} frei]</value>
+    <comment>en:ee5b5949</comment>
   </data>
   <data name="Org_ChestClosed" xml:space="preserve">
-    <value>[FÇ Çhéßt çlôßéd ünéxpéçtédlÿ. ············]</value>
+    <value>[Die Gesellschaftstruhe wurde unerwartet geschlossen.]</value>
+    <comment>en:b431edae</comment>
   </data>
   <data name="Org_VerifyFailed" xml:space="preserve">
-    <value>[Vérîfîçâtîôn fâîléd: Îtém#{0}: éxpéçtéd {1}, fôünd {2} ··················]</value>
+    <value>[Prüfung fehlgeschlagen: Gegenstand #{0}: erwartet {1}, gefunden {2}]</value>
+    <comment>en:c5f8ee47</comment>
   </data>
   <data name="Org_JobRunning" xml:space="preserve">
-    <value>[Â jôb îß âlréâdÿ rünnîng. ··········]</value>
+    <value>[Es läuft bereits ein Vorgang.]</value>
+    <comment>en:959a58b0</comment>
   </data>
   <data name="Org_CheckInvalid" xml:space="preserve">
-    <value>[Çhéçk învâlîd: {0} ······]</value>
+    <value>[Prüfung ungültig: {0}]</value>
+    <comment>en:ec98adc5</comment>
   </data>
   <data name="Workshop_Header" xml:space="preserve">
-    <value>[Prôjéçtß ({0}) | Mâtérîâlß: {1}, {2} mîßßîng ··············]</value>
+    <value>[Projekte ({0}) | Material: {1}, {2} fehlen]</value>
+    <comment>en:5da004c6</comment>
   </data>
   <data name="Workshop_NoProjects" xml:space="preserve">
-    <value>[Nô wôrkßhôp prôjéçtß. ········]</value>
+    <value>[Keine Gesellschaftsprojekte.]</value>
+    <comment>en:a5fdd1c2</comment>
   </data>
   <data name="Workshop_UseSearch" xml:space="preserve">
-    <value>[Üßé ßéârçh bélôw tô âdd. ··········]</value>
+    <value>[Füge sie über die Suche unten hinzu.]</value>
+    <comment>en:a9aee307</comment>
   </data>
   <data name="Workshop_TotalMaterials" xml:space="preserve">
-    <value>[Tôtâl Mâtérîâlß Néédéd ({0}) ··········]</value>
+    <value>[Benötigtes Material ({0})]</value>
+    <comment>en:996c8720</comment>
   </data>
   <data name="Workshop_NoMaterials" xml:space="preserve">
-    <value>[Nô mâtérîâlß néédéd. ········]</value>
+    <value>[Kein Material nötig.]</value>
+    <comment>en:f7c85720</comment>
   </data>
   <data name="Workshop_HeaderMaterial" xml:space="preserve">
-    <value>[Mâtérîâl ···]</value>
+    <value>[Material]</value>
+    <comment>en:616cb218</comment>
   </data>
   <data name="Workshop_HeaderNeed" xml:space="preserve">
-    <value>[Nééd ··]</value>
+    <value>[Bedarf]</value>
+    <comment>en:4c2bc9a0</comment>
   </data>
   <data name="Workshop_HeaderHave" xml:space="preserve">
-    <value>[Hâvé ··]</value>
+    <value>[Besitz]</value>
+    <comment>en:c6bef7a2</comment>
   </data>
   <data name="Workshop_HeaderDiff" xml:space="preserve">
-    <value>[Dîff ··]</value>
+    <value>[Differenz]</value>
+    <comment>en:7ecf4628</comment>
   </data>
   <data name="Workshop_Withdraw" xml:space="preserve">
-    <value>[Wîthdrâw ···]</value>
+    <value>[Entnehmen]</value>
+    <comment>en:164546a9</comment>
   </data>
   <data name="Workshop_WithdrawHelp" xml:space="preserve">
-    <value>[Wîthdrâw âll mâtérîâlß fôr théßé prôjéçtß ················]</value>
+    <value>[Alles Material für diese Projekte entnehmen]</value>
+    <comment>en:62b3a5ab</comment>
   </data>
   <data name="Workshop_Clear" xml:space="preserve">
-    <value>[Çléâr ··]</value>
+    <value>[Leeren]</value>
+    <comment>en:83b12c22</comment>
   </data>
   <data name="Workshop_ClearHelp" xml:space="preserve">
-    <value>[Çléâr thé prôjéçt lîßt ·········]</value>
+    <value>[Projektliste leeren]</value>
+    <comment>en:d6f3429c</comment>
   </data>
   <data name="Workshop_WsQueue" xml:space="preserve">
-    <value>[WS Qüéüé ···]</value>
+    <value>[WS einreihen]</value>
+    <comment>en:141e2ce2</comment>
   </data>
   <data name="Workshop_WsQueueHelp" xml:space="preserve">
-    <value>[Qüéüé prôjéçtß în Wôrkßhôppâ ···········]</value>
+    <value>[Projekte in Workshoppa einreihen]</value>
+    <comment>en:1debc551</comment>
   </data>
   <data name="Workshop_WsClear" xml:space="preserve">
-    <value>[WS Çléâr ···]</value>
+    <value>[WS leeren]</value>
+    <comment>en:b18645a9</comment>
   </data>
   <data name="Workshop_WsClearHelp" xml:space="preserve">
-    <value>[Çléâr Wôrkßhôppâ'ß qüéüé ··········]</value>
+    <value>[Warteschlange von Workshoppa leeren]</value>
+    <comment>en:b5971a81</comment>
   </data>
   <data name="Workshop_SearchHint" xml:space="preserve">
-    <value>[Séârçh wôrkßhôp prôjéçtß... ···········]</value>
+    <value>[Gesellschaftsprojekte suchen...]</value>
+    <comment>en:353b756a</comment>
   </data>
   <data name="Workshop_NoProjectsFound" xml:space="preserve">
-    <value>[Nô prôjéçtß fôünd ·······]</value>
+    <value>[Keine Projekte gefunden]</value>
+    <comment>en:960acc93</comment>
   </data>
   <data name="Workshop_Refresh" xml:space="preserve">
-    <value>[Réfréßh ···]</value>
+    <value>[Aktualisieren]</value>
+    <comment>en:0e916101</comment>
   </data>
   <data name="Workshop_RefreshHelp" xml:space="preserve">
-    <value>[Réfréßh Çhéßt Dâtâ ·······]</value>
+    <value>[Truhendaten aktualisieren]</value>
+    <comment>en:abb5dcc4</comment>
   </data>
   <data name="Workshop_RefreshHelpClosed" xml:space="preserve">
-    <value>[Réfréßh Çhéßt Dâtâ
-Öpén thé Çômpânÿ Çhéßt tô üpdâté. ·····················]</value>
+    <value>[Truhendaten aktualisieren
+Öffne die Gesellschaftstruhe, um sie zu aktualisieren.]</value>
+    <comment>en:bc0f4f6d</comment>
   </data>
   <data name="Workshop_Ready" xml:space="preserve">
-    <value>[ÖK ··]</value>
+    <value>[Ok]</value>
+    <comment>en:565339bc</comment>
   </data>
   <data name="Workshop_MaxCraftable" xml:space="preserve">
-    <value>[Mâx çrâftâblé ·····]</value>
+    <value>[Max. herstellbar]</value>
+    <comment>en:a56001e9</comment>
   </data>
   <data name="Workshop_SavePresetHelp" xml:space="preserve">
-    <value>[Sâvé Çürrént Prôjéçtß âß Préßét ············]</value>
+    <value>[Aktuelle Projekte als Voreinstellung speichern]</value>
+    <comment>en:9d7f704e</comment>
   </data>
   <data name="Workshop_SavePresetTitle" xml:space="preserve">
-    <value>[Sâvé Wôrkßhôp Préßét ········]</value>
+    <value>[Voreinstellung der Werkstätte speichern]</value>
+    <comment>en:a5b063a9</comment>
   </data>
   <data name="Org_MergeItemTabsOnly" xml:space="preserve">
-    <value>[Mérgé îß ônlÿ fôr îtém tâbß. ···········]</value>
+    <value>[Stapeln ist nur in Reitern mit Gegenständen möglich.]</value>
+    <comment>en:52432b72</comment>
   </data>
   <data name="Chat_TabRange" xml:space="preserve">
-    <value>[Tâb müßt bé 1-5. ······]</value>
+    <value>[Der Reiter muss zwischen 1 und 5 liegen.]</value>
+    <comment>en:4529e0df</comment>
   </data>
   <data name="Chat_TabLocked" xml:space="preserve">
-    <value>[Tâb {0} nôt ünlôçkéd ÿét. ·········]</value>
+    <value>[Reiter {0} ist noch nicht freigeschaltet.]</value>
+    <comment>en:77e6df11</comment>
   </data>
   <data name="Chat_TabNoWithdrawPermission" xml:space="preserve">
-    <value>[Tâb {0}: nô wîthdrâw pérmîßßîôn. ············]</value>
+    <value>[Reiter {0}: kein Recht zum Entnehmen.]</value>
+    <comment>en:796d2080</comment>
   </data>
   <data name="Chat_TabNoDepositPermission" xml:space="preserve">
-    <value>[Tâb {0}: nô dépôßît pérmîßßîôn. ···········]</value>
+    <value>[Reiter {0}: kein Recht zum Hinterlegen.]</value>
+    <comment>en:418b64ff</comment>
   </data>
   <data name="Chat_TabNoWithdrawAccess" xml:space="preserve">
-    <value>[Tâb {0}: nô wîthdrâw âççéßß. ··········]</value>
+    <value>[Reiter {0}: kein Zugriff zum Entnehmen.]</value>
+    <comment>en:4b466371</comment>
   </data>
   <data name="Chat_TabNotDepositable" xml:space="preserve">
-    <value>[Tâb {0}: nôt dépôßîtâblé (pérmîßßîôn / ünâvâîlâblé). ····················]</value>
+    <value>[Reiter {0}: Hinterlegen nicht möglich (Rechte / nicht verfügbar).]</value>
+    <comment>en:67c04751</comment>
   </data>
   <data name="Chat_NothingToDeposit" xml:space="preserve">
-    <value>[Nôthîng tô dépôßît. ········]</value>
+    <value>[Nichts zu hinterlegen.]</value>
+    <comment>en:8cc21f35</comment>
   </data>
   <data name="Chat_NothingToWithdraw" xml:space="preserve">
-    <value>[Nôthîng tô wîthdrâw. ········]</value>
+    <value>[Nichts zu entnehmen.]</value>
+    <comment>en:b6e953ed</comment>
   </data>
   <data name="Chat_NothingToDepositTab" xml:space="preserve">
-    <value>[Nôthîng tô dépôßît tô Tâb {0}. ···········]</value>
+    <value>[Nichts für Reiter {0} zu hinterlegen.]</value>
+    <comment>en:a6152627</comment>
   </data>
   <data name="Chat_NoItemsToDeposit" xml:space="preserve">
-    <value>[Nô îtémß tô dépôßît. ········]</value>
+    <value>[Keine Gegenstände zum Hinterlegen.]</value>
+    <comment>en:1f608520</comment>
   </data>
   <data name="Chat_NoItemsToWithdraw" xml:space="preserve">
-    <value>[Nô îtémß tô wîthdrâw. ········]</value>
+    <value>[Keine Gegenstände zum Entnehmen.]</value>
+    <comment>en:0a56f258</comment>
   </data>
   <data name="Chat_NoItemsToDepositTab" xml:space="preserve">
-    <value>[Nô îtémß tô dépôßît tô Tâb {0}. ···········]</value>
+    <value>[Keine Gegenstände zum Hinterlegen in Reiter {0}.]</value>
+    <comment>en:c8edf108</comment>
   </data>
   <data name="Chat_NoItemsToWithdrawTab" xml:space="preserve">
-    <value>[Nô îtémß tô wîthdrâw frôm Tâb {0}. ············]</value>
+    <value>[Keine Gegenstände zum Entnehmen aus Reiter {0}.]</value>
+    <comment>en:b6c421cd</comment>
   </data>
   <data name="Chat_NoDuplicates" xml:space="preserve">
-    <value>[Nô düplîçâtéß tô dépôßît. ··········]</value>
+    <value>[Keine Gegenstände zum Hinterlegen, die schon in der Truhe liegen.]</value>
+    <comment>en:2a281ef6</comment>
   </data>
   <data name="Chat_NoMaterials" xml:space="preserve">
-    <value>[Nô mâtérîâlß fôünd tô wîthdrâw. ············]</value>
+    <value>[Kein Material zum Entnehmen gefunden.]</value>
+    <comment>en:1cdd44cb</comment>
   </data>
   <data name="Chat_NoRequestedItems" xml:space="preserve">
-    <value>[Nô réqüéßtéd îtémß tô dépôßît. ············]</value>
+    <value>[Keine angeforderten Gegenstände zum Hinterlegen.]</value>
+    <comment>en:24767812</comment>
   </data>
   <data name="Chat_NoCustomToDeposit" xml:space="preserve">
-    <value>[Nô çüßtôm îtémß tô dépôßît. ···········]</value>
+    <value>[Keine Gegenstände der eigenen Liste zum Hinterlegen.]</value>
+    <comment>en:a13a96f6</comment>
   </data>
   <data name="Chat_NoCustomToWithdraw" xml:space="preserve">
-    <value>[Nô çüßtôm îtémß tô wîthdrâw. ···········]</value>
+    <value>[Keine Gegenstände der eigenen Liste zum Entnehmen.]</value>
+    <comment>en:7e39c44c</comment>
   </data>
   <data name="Chat_CustomDepositEmpty" xml:space="preserve">
-    <value>[Çüßtôm dépôßît lîßt îß émptÿ. ············]</value>
+    <value>[Die eigene Liste hat nichts zum Hinterlegen.]</value>
+    <comment>en:f894628f</comment>
   </data>
   <data name="Chat_CustomWithdrawEmpty" xml:space="preserve">
-    <value>[Çüßtôm wîthdrâwâl lîßt îß émptÿ. ·············]</value>
+    <value>[Die eigene Liste hat nichts zum Entnehmen.]</value>
+    <comment>en:27c6009d</comment>
   </data>
   <data name="Chat_WorkshopEmpty" xml:space="preserve">
-    <value>[Wôrkßhôp lîßt îß émptÿ. ·········]</value>
+    <value>[Die Werkstättenliste ist leer.]</value>
+    <comment>en:23365cff</comment>
   </data>
   <data name="Chat_Stopped" xml:space="preserve">
-    <value>[Stôppéd. ···]</value>
+    <value>[Gestoppt.]</value>
+    <comment>en:f8ec77e7</comment>
   </data>
   <data name="Chat_StoppedChestClosed" xml:space="preserve">
-    <value>[Stôppéd · FÇ çhéßt çlôßéd. ··········]</value>
+    <value>[Gestoppt · Gesellschaftstruhe geschlossen.]</value>
+    <comment>en:6163bbc9</comment>
   </data>
   <data name="Chat_StoppedStuck" xml:space="preserve">
-    <value>[Stôppéd · thé gâmé dîd nôt çônfîrm thé lâßt çhéßt môvé. ······················]</value>
+    <value>[Gestoppt · Das Spiel hat die letzte Verschiebung in der Truhe nicht bestätigt.]</value>
+    <comment>en:47cb6c13</comment>
   </data>
   <data name="Chat_StoppedRefusals" xml:space="preserve">
-    <value>[Stôppéd {0} âftér {1} réfüßâlß (pérmîßßîôn / füll / ßtâçk çâp). ·······················]</value>
+    <value>[{0}: gestoppt nach {1} Ablehnungen (Rechte / voll / Stapelgrenze).]</value>
+    <comment>en:f5ba103f</comment>
   </data>
   <data name="Chat_ChestTimeout" xml:space="preserve">
-    <value>[FÇÇH: çhéßt dîd nôt ôpén în tîmé, çômmând çânçélléd. ·····················]</value>
+    <value>[FCCH: Die Truhe hat sich nicht rechtzeitig geöffnet, Befehl abgebrochen.]</value>
+    <comment>en:1fd5086c</comment>
   </data>
   <data name="Chat_NoChestNearby" xml:space="preserve">
-    <value>[Çôüld nôt fînd 'Çômpânÿ Çhéßt' néârbÿ. ···············]</value>
+    <value>[Keine »Gesellschaftstruhe« in der Nähe gefunden.]</value>
+    <comment>en:ad8e7dd9</comment>
   </data>
   <data name="Chat_IndexTimeout" xml:space="preserve">
-    <value>[Îndéxîng tîméd ôüt, trÿ âgâîn. ············]</value>
+    <value>[Das Einlesen hat zu lange gedauert. Versuche es erneut.]</value>
+    <comment>en:1d1bb71c</comment>
   </data>
   <data name="Chat_FastMoveNoTab" xml:space="preserve">
-    <value>[Fâßt Môvé: ôpén â tâb, ôr hôld 1-5 tô pîçk thé tâb. ····················]</value>
+    <value>[Schnell verschieben: Öffne einen Reiter oder halte 1 bis 5, um einen zu wählen.]</value>
+    <comment>en:c8f6f1ec</comment>
   </data>
   <data name="Chat_AddedToCustom" xml:space="preserve">
-    <value>[Âddéd {0} tô Çüßtôm. ·······]</value>
+    <value>[{0} zur eigenen Liste hinzugefügt.]</value>
+    <comment>en:c37bc5d3</comment>
   </data>
   <data name="Chat_AddedToIgnore" xml:space="preserve">
-    <value>[Âddéd {0} tô Îgnôré. ·······]</value>
+    <value>[{0} zur Ignorierliste hinzugefügt.]</value>
+    <comment>en:675e4193</comment>
   </data>
   <data name="Chat_RemovedFromCustom" xml:space="preserve">
-    <value>[Rémôvéd {0} frôm Çüßtôm. ········]</value>
+    <value>[{0} aus der eigenen Liste entfernt.]</value>
+    <comment>en:b52fa8f8</comment>
   </data>
   <data name="Chat_RemovedFromIgnore" xml:space="preserve">
-    <value>[Rémôvéd {0} frôm Îgnôré. ········]</value>
+    <value>[{0} aus der Ignorierliste entfernt.]</value>
+    <comment>en:14c8da51</comment>
   </data>
   <data name="Chat_CrystalsOnly" xml:space="preserve">
-    <value>[Tâb 6: çrÿßtâlß ônlÿ. ········]</value>
+    <value>[Reiter 6: nur Kristalle.]</value>
+    <comment>en:a8d6aa35</comment>
   </data>
   <data name="Chat_NotCrystal" xml:space="preserve">
-    <value>[Nôt â çrÿßtâl. ······]</value>
+    <value>[Kein Kristall.]</value>
+    <comment>en:7453bd82</comment>
   </data>
   <data name="Chat_NoCrystalDeposit" xml:space="preserve">
-    <value>[Nô dépôßît âççéßß ôn thé çrÿßtâl tâb. ···············]</value>
+    <value>[Kein Zugriff zum Hinterlegen im Kristallreiter.]</value>
+    <comment>en:f627a565</comment>
   </data>
   <data name="Chat_NoCrystalWithdraw" xml:space="preserve">
-    <value>[Nô wîthdrâw âççéßß ôn thé çrÿßtâl tâb. ···············]</value>
+    <value>[Kein Zugriff zum Entnehmen im Kristallreiter.]</value>
+    <comment>en:e4b89d21</comment>
   </data>
   <data name="Chat_CrystalNothingToDeposit" xml:space="preserve">
-    <value>[Nôthîng tô dépôßît (ât kéép / nôné / füll). ·················]</value>
+    <value>[Nichts zu hinterlegen (Mindestmenge erreicht / keine / voll).]</value>
+    <comment>en:70e057ed</comment>
   </data>
   <data name="Chat_CrystalNothingToWithdraw" xml:space="preserve">
-    <value>[Nôthîng tô wîthdrâw (ât 9999 / émptÿ). ···············]</value>
+    <value>[Nichts zu entnehmen (bei 9999 / leer).]</value>
+    <comment>en:68d5bf52</comment>
   </data>
   <data name="Chat_SkippedDc" xml:space="preserve">
-    <value>[Skîppéd dç (çrÿßtâlß). ·········]</value>
+    <value>[dc übersprungen (Kristalle).]</value>
+    <comment>en:af169630</comment>
   </data>
   <data name="Chat_SkippedWc" xml:space="preserve">
-    <value>[Skîppéd wç (çrÿßtâlß). ·········]</value>
+    <value>[wc übersprungen (Kristalle).]</value>
+    <comment>en:00fcbbec</comment>
   </data>
   <data name="Chat_SkippedGd" xml:space="preserve">
-    <value>[Skîppéd gd (gîl). ·······]</value>
+    <value>[gd übersprungen (Gil).]</value>
+    <comment>en:48127d99</comment>
   </data>
   <data name="Chat_SkippedGw" xml:space="preserve">
-    <value>[Skîppéd gw (gîl). ·······]</value>
+    <value>[gw übersprungen (Gil).]</value>
+    <comment>en:4231b458</comment>
   </data>
   <data name="Chat_GilWithdrawNoRank" xml:space="preserve">
-    <value>[Yôür FÇ rânk çânnôt wîthdrâw gîl. ·············]</value>
+    <value>[Mit deinem Rang in der Gesellschaft darfst du keine Gil entnehmen.]</value>
+    <comment>en:6d1a07ce</comment>
   </data>
   <data name="Chat_OpenChestForGilDeposit" xml:space="preserve">
-    <value>[Öpén thé FÇ çhéßt tô dépôßît gîl. ·············]</value>
+    <value>[Öffne die Gesellschaftstruhe, um Gil zu hinterlegen.]</value>
+    <comment>en:f35029ff</comment>
   </data>
   <data name="Chat_OpenChestForGilWithdraw" xml:space="preserve">
-    <value>[Öpén thé FÇ çhéßt tô wîthdrâw gîl. ··············]</value>
+    <value>[Öffne die Gesellschaftstruhe, um Gil zu entnehmen.]</value>
+    <comment>en:4e8ec419</comment>
   </data>
   <data name="Chat_NoGilToDeposit" xml:space="preserve">
-    <value>[Nô gîl tô dépôßît (çônßtrâîntß). ·············]</value>
+    <value>[Keine Gil zum Hinterlegen (Grenzwerte).]</value>
+    <comment>en:4bd91b3b</comment>
   </data>
   <data name="Chat_NoGilToWithdraw" xml:space="preserve">
-    <value>[Nô gîl tô wîthdrâw (çônßtrâîntß). ·············]</value>
+    <value>[Keine Gil zum Entnehmen (Grenzwerte).]</value>
+    <comment>en:44fb2800</comment>
   </data>
   <data name="Chat_GilDeposited" xml:space="preserve">
-    <value>[Dépôßîtéd {0:N0} gîl. ······]</value>
+    <value>[{0:N0} Gil hinterlegt.]</value>
+    <comment>en:b8936f84</comment>
   </data>
   <data name="Chat_GilDepositedClamped" xml:space="preserve">
-    <value>[Dépôßîtéd {0:N0} gîl (çlâmpéd frôm {1:N0}). ············]</value>
+    <value>[{0:N0} Gil hinterlegt (gekürzt von {1:N0}).]</value>
+    <comment>en:991e64cd</comment>
   </data>
   <data name="Chat_GilWithdrew" xml:space="preserve">
-    <value>[Wîthdréw {0:N0} gîl. ······]</value>
+    <value>[{0:N0} Gil entnommen.]</value>
+    <comment>en:715019c8</comment>
   </data>
   <data name="Chat_GilWithdrewClamped" xml:space="preserve">
-    <value>[Wîthdréw {0:N0} gîl (çlâmpéd frôm {1:N0}). ············]</value>
+    <value>[{0:N0} Gil entnommen (gekürzt von {1:N0}).]</value>
+    <comment>en:4fdd3de2</comment>
   </data>
   <data name="Chat_GilTimeout" xml:space="preserve">
-    <value>[Nôthîng môvéd · Gîl trânßfér tîméd ôüt. ················]</value>
+    <value>[Nichts übertragen · Die Gil-Übertragung hat zu lange gedauert.]</value>
+    <comment>en:5649ce24</comment>
   </data>
   <data name="Chat_GdUsage" xml:space="preserve">
-    <value>[Üßâgé: /fççh gd &lt;âmôünt&gt; · 15k, 5m, 50%, âll ··················]</value>
+    <value>[Nutzung: /fcch gd &lt;Betrag&gt; · 15k, 5m, 50%, all]</value>
+    <comment>en:446f1cba</comment>
   </data>
   <data name="Chat_GwUsage" xml:space="preserve">
-    <value>[Üßâgé: /fççh gw &lt;âmôünt&gt; · 15k, 5m, 50%, âll ··················]</value>
+    <value>[Nutzung: /fcch gw &lt;Betrag&gt; · 15k, 5m, 50%, all]</value>
+    <comment>en:282934c0</comment>
   </data>
   <data name="Chat_GilAmountRequired" xml:space="preserve">
-    <value>[Âmôünt îß réqüîréd. ········]</value>
+    <value>[Gib einen Betrag an.]</value>
+    <comment>en:e0e10c4d</comment>
   </data>
   <data name="Chat_GilAtAlwaysKeep" xml:space="preserve">
-    <value>[Yôür Gîl ({0:N0}) îß ât ôr bélôw 'Âlwâÿß Kéép' ({1:N0}). ··················]</value>
+    <value>[Du hast {0:N0} Gil, nicht mehr als »Immer behalten« ({1:N0}).]</value>
+    <comment>en:135075f7</comment>
   </data>
   <data name="Chat_GilInvalidFormat" xml:space="preserve">
-    <value>[Învâlîd fôrmât. Üßé: 15000, 15k, 15.1k, 15m, 50%, ôr 'âll'. ························]</value>
+    <value>[Ungültiges Format. Nutze: 15000, 15k, 15.1k, 15m, 50% oder »all«. Der Punkt trennt die Dezimalstellen.]</value>
+    <comment>en:231b949b</comment>
   </data>
   <data name="Chat_GilParseFailed" xml:space="preserve">
-    <value>[Çôüld nôt pârßé nümérîç vâlüé. ············]</value>
+    <value>[Die Zahl konnte nicht gelesen werden.]</value>
+    <comment>en:85336712</comment>
   </data>
   <data name="Chat_GilPercentRange" xml:space="preserve">
-    <value>[Pérçéntâgé müßt bé bétwéén 1 ând 100. ···············]</value>
+    <value>[Der Prozentsatz muss zwischen 1 und 100 liegen.]</value>
+    <comment>en:a470dc36</comment>
   </data>
   <data name="Chat_GilPercentRoundsToZero" xml:space="preserve">
-    <value>[{0:N0}% ôf {1:N0} Gîl rôündß dôwn tô nôthîng. ·············]</value>
+    <value>[{0:N0}% von {1:N0} Gil ergibt abgerundet nichts.]</value>
+    <comment>en:d52a6f55</comment>
   </data>
   <data name="Chat_GilNotWhole" xml:space="preserve">
-    <value>[Réßült {0:N2} îß nôt â whôlé nümbér. Fôr éxâçt âmôüntß lîké {1:N0}, üßé thé ßpéçîfîç vâlüé. ································]</value>
+    <value>[Das Ergebnis {0:N2} ist keine ganze Zahl. Für genaue Beträge wie {1:N0} gib den Wert direkt ein.]</value>
+    <comment>en:69ac4d05</comment>
   </data>
   <data name="Chat_GilAmountRange" xml:space="preserve">
-    <value>[Âmôünt müßt bé bétwéén 1 ând {0:N0}. ············]</value>
+    <value>[Der Betrag muss zwischen 1 und {0:N0} liegen.]</value>
+    <comment>en:27dbd7b2</comment>
   </data>
   <data name="Chat_TabSorted" xml:space="preserve">
-    <value>[Tâb âlréâdÿ ßôrtéd. ········]</value>
+    <value>[Der Reiter ist schon sortiert.]</value>
+    <comment>en:676e7f42</comment>
   </data>
   <data name="Chat_SortAborted" xml:space="preserve">
-    <value>[Âbôrtéd · Sôrt néédß {0} môvéß (çâp {1}). ··············]</value>
+    <value>[Abgebrochen · Sortieren bräuchte {0} Schritte (Grenze {1}).]</value>
+    <comment>en:04d0e7ac</comment>
   </data>
   <data name="Chat_SortIncomplete" xml:space="preserve">
-    <value>[Çôüldn't füllÿ ßôrt (çônténtîôn ôr pérmîßßîônß). ···················]</value>
+    <value>[Sortieren nicht ganz möglich (Konflikt oder Rechte).]</value>
+    <comment>en:ffd96711</comment>
   </data>
   <data name="Chat_Sorted" xml:space="preserve">
-    <value>[Sôrtéd {0} · {1} môvéß. ·······]</value>
+    <value>[{0} sortiert · {1} Schritte.]</value>
+    <comment>en:1660362f</comment>
   </data>
   <data name="Chat_StacksMerged" xml:space="preserve">
-    <value>[Stâçkß âlréâdÿ mérgéd. ·········]</value>
+    <value>[Die Stapel sind schon zusammengeführt.]</value>
+    <comment>en:c4e5295e</comment>
   </data>
   <data name="Chat_MergeAborted" xml:space="preserve">
-    <value>[Âbôrtéd · Mérgé néédß {0} môvéß (çâp {1}). ··············]</value>
+    <value>[Abgebrochen · Stapeln bräuchte {0} Schritte (Grenze {1}).]</value>
+    <comment>en:20577a3f</comment>
   </data>
   <data name="Chat_MergeIncomplete" xml:space="preserve">
-    <value>[Çôüldn't füllÿ mérgé (çônténtîôn ôr pérmîßßîônß). ····················]</value>
+    <value>[Stapeln nicht ganz möglich (Konflikt oder Rechte).]</value>
+    <comment>en:76be5e47</comment>
   </data>
   <data name="Chat_Merged" xml:space="preserve">
-    <value>[Mérgéd {0} · {1} môvéß. ·······]</value>
+    <value>[{0} gestapelt · {1} Schritte.]</value>
+    <comment>en:8b68a8f7</comment>
   </data>
   <data name="Chat_OrgMoved" xml:space="preserve">
-    <value>[Môvéd {0} îtémß tô {1}. ·······]</value>
+    <value>[{0} Gegenstände verschoben, Ziel: {1}.]</value>
+    <comment>en:52db000a</comment>
   </data>
   <data name="Chat_OrgCompleted" xml:space="preserve">
-    <value>[Örgânîzér jôb çômplétéd. ··········]</value>
+    <value>[Ordnen abgeschlossen.]</value>
+    <comment>en:593dd432</comment>
   </data>
   <data name="Move_NothingMoved" xml:space="preserve">
-    <value>[Nôthîng môvéd ·····]</value>
+    <value>[Nichts verschoben]</value>
+    <comment>en:3401fb63</comment>
   </data>
   <data name="Move_Moved" xml:space="preserve">
-    <value>[Môvéd {0}/{1} ···]</value>
+    <value>[{0}/{1} verschoben]</value>
+    <comment>en:6819e905</comment>
   </data>
   <data name="Move_Refused" xml:space="preserve">
-    <value>[{0} réfüßéd ···]</value>
+    <value>[{0} abgelehnt]</value>
+    <comment>en:99959f9d</comment>
   </data>
   <data name="Move_Blocked" xml:space="preserve">
-    <value>[{0} ßkîppéd (blôçkéd) ·······]</value>
+    <value>[{0} übersprungen (blockiert)]</value>
+    <comment>en:f99394e2</comment>
   </data>
   <data name="Move_NotMoved" xml:space="preserve">
-    <value>[{0} nôt môvéd ····]</value>
+    <value>[{0} nicht verschoben]</value>
+    <comment>en:2b13a449</comment>
   </data>
   <data name="Move_DidNotFit" xml:space="preserve">
-    <value>[{0} dîdn't fît ({1}) ······]</value>
+    <value>[kein Platz für {0} ({1})]</value>
+    <comment>en:62ee31ac</comment>
   </data>
   <data name="Move_StacksFull" xml:space="preserve">
-    <value>[ßtâçkß füll ····]</value>
+    <value>[Stapel voll]</value>
+    <comment>en:1b334486</comment>
   </data>
   <data name="Move_InventoryFull" xml:space="preserve">
-    <value>[învéntôrÿ füll ······]</value>
+    <value>[Inventar voll]</value>
+    <comment>en:52819356</comment>
   </data>
   <data name="Move_NamesTwo" xml:space="preserve">
-    <value>[{0} &amp; {1} ··]</value>
+    <value>[{0} und {1}]</value>
+    <comment>en:cc245b68</comment>
   </data>
   <data name="Move_NamesMore" xml:space="preserve">
-    <value>[{0}, {1} +{2} ··]</value>
+    <value>[{0}, {1} +{2}]</value>
+    <comment>en:c7ebbae7</comment>
   </data>
   <data name="Move_Separator" xml:space="preserve">
-    <value>[ ·  ··]</value>
+    <value>[ · ]</value>
+    <comment>en:588da410</comment>
   </data>
   <data name="Move_End" xml:space="preserve">
-    <value>[. ··]</value>
+    <value>[.]</value>
+    <comment>en:cdb4ee2a</comment>
   </data>
   <data name="Import_EmptyClipboard" xml:space="preserve">
-    <value>[Çlîpbôârd îß émptÿ. ········]</value>
+    <value>[Die Zwischenablage ist leer.]</value>
+    <comment>en:c295a530</comment>
   </data>
   <data name="Import_WrongTab" xml:space="preserve">
-    <value>[Çlîpbôârd çôntâînß dâtâ fôr â dîfférént tâb (nôt {0}). ····················]</value>
+    <value>[Die Zwischenablage enthält Daten für eine andere Liste, nicht für »{0}«.]</value>
+    <comment>en:a1941b18</comment>
   </data>
   <data name="Import_InvalidFormat" xml:space="preserve">
-    <value>[Çlîpbôârd dôéß nôt çôntâîn vâlîd FÇÇH éxpôrt dâtâ. ····················]</value>
+    <value>[Die Zwischenablage enthält keine gültigen FCCH-Exportdaten.]</value>
+    <comment>en:031b3e3f</comment>
   </data>
   <data name="Import_ParseError" xml:space="preserve">
-    <value>[Fâîléd tô pârßé éxpôrt dâtâ. Ît mâÿ bé çôrrüptéd. ····················]</value>
+    <value>[Die Exportdaten konnten nicht gelesen werden. Sie sind vielleicht beschädigt.]</value>
+    <comment>en:86d42cb7</comment>
   </data>
   <data name="Import_MalformedTeamcraft" xml:space="preserve">
-    <value>[Çlîpbôârd lôôkß lîké â Téâmçrâft lîßt büt çôüld nôt bé réâd. ························]</value>
+    <value>[Die Zwischenablage sieht nach einer Teamcraft-Liste aus, ließ sich aber nicht lesen.]</value>
+    <comment>en:3f69295b</comment>
   </data>
   <data name="Import_TeamcraftUrl" xml:space="preserve">
-    <value>[Pâßté thé Téâmçrâft téxt lîßt, nôt thé ÜRL. ·················]</value>
+    <value>[Füge die Teamcraft-Textliste ein, nicht die URL.]</value>
+    <comment>en:62cf6d77</comment>
   </data>
   <data name="Import_EmptyArtisan" xml:space="preserve">
-    <value>[Çlîpbôârd îß ân Ârtîßân lîßt büt hôldß nô çrâftâblé îtém. ·······················]</value>
+    <value>[Die Zwischenablage enthält eine Artisan-Liste ohne herstellbaren Gegenstand.]</value>
+    <comment>en:966690a8</comment>
   </data>
   <data name="Import_Unknown" xml:space="preserve">
-    <value>[Ünknôwn érrôr. ······]</value>
+    <value>[Unbekannter Fehler.]</value>
+    <comment>en:8cc08731</comment>
   </data>
   <data name="Chat_CategoryAlreadyInList" xml:space="preserve">
-    <value>[Âll {0:N0} frôm {1} âlréâdÿ în lîßt. ···········]</value>
+    <value>[Alle {0:N0} aus »{1}« sind schon in der Liste.]</value>
+    <comment>en:0ea5a7a0</comment>
   </data>
   <data name="Chat_CategoryAddedDupes" xml:space="preserve">
-    <value>[Âddéd +{0:N0} frôm {1} ({2:N0} düpéß). ·········]</value>
+    <value>[+{0:N0} aus »{1}« hinzugefügt ({2:N0} doppelt).]</value>
+    <comment>en:617e3b4f</comment>
   </data>
   <data name="Chat_CategoryAdded" xml:space="preserve">
-    <value>[Âddéd +{0:N0} frôm {1}. ······]</value>
+    <value>[+{0:N0} aus »{1}« hinzugefügt.]</value>
+    <comment>en:de9f2ca8</comment>
   </data>
   <data name="Chat_CategoryAlreadyIgnored" xml:space="preserve">
-    <value>[Âll {0:N0} frôm {1} âlréâdÿ îgnôréd. ···········]</value>
+    <value>[Alle {0:N0} aus »{1}« werden schon ignoriert.]</value>
+    <comment>en:75bac2fb</comment>
   </data>
   <data name="Chat_CategoryIgnoringDupes" xml:space="preserve">
-    <value>[Îgnôrîng +{0:N0} frôm {1} ({2:N0} düpéß). ··········]</value>
+    <value>[+{0:N0} aus »{1}« ignoriert ({2:N0} doppelt).]</value>
+    <comment>en:82a9f852</comment>
   </data>
   <data name="Chat_CategoryIgnoring" xml:space="preserve">
-    <value>[Îgnôrîng +{0:N0} frôm {1}. ·······]</value>
+    <value>[+{0:N0} aus »{1}« ignoriert.]</value>
+    <comment>en:f8ed76a8</comment>
   </data>
   <data name="Chat_CustomCopied" xml:space="preserve">
-    <value>[Çôpîéd Çüßtôm lîßt tô çlîpbôârd. ·············]</value>
+    <value>[Eigene Liste in die Zwischenablage kopiert.]</value>
+    <comment>en:2178645c</comment>
   </data>
   <data name="Chat_CustomExportFailed" xml:space="preserve">
-    <value>[Fâîléd tô éxpôrt Çüßtôm lîßt. ············]</value>
+    <value>[Die eigene Liste konnte nicht exportiert werden.]</value>
+    <comment>en:57aa1220</comment>
   </data>
   <data name="Chat_ImportNothing" xml:space="preserve">
-    <value>[Nôthîng tô împôrt. Évérÿ îtém wâß ßkîppéd. ·················]</value>
+    <value>[Nichts zu importieren. Jeder Gegenstand wurde übersprungen.]</value>
+    <comment>en:7869b430</comment>
   </data>
   <data name="Chat_Imported" xml:space="preserve">
-    <value>[Împôrtéd {0:N0} ····]</value>
+    <value>[{0:N0} importiert]</value>
+    <comment>en:cce7a64e</comment>
   </data>
   <data name="Chat_ImportSkipped" xml:space="preserve">
-    <value>[{0:N0} ßkîppéd (nôt çhéßt-ßtôrâblé) ············]</value>
+    <value>[{0:N0} übersprungen (nicht in der Truhe lagerbar)]</value>
+    <comment>en:19cc82a2</comment>
   </data>
   <data name="Chat_ImportNotFound" xml:space="preserve">
-    <value>[nôt fôünd: {0} ····]</value>
+    <value>[nicht gefunden: {0}]</value>
+    <comment>en:9ccf63df</comment>
   </data>
   <data name="Chat_NamesTwo" xml:space="preserve">
-    <value>[{0} ând {1} ··]</value>
+    <value>[{0} und {1}]</value>
+    <comment>en:8bfee721</comment>
   </data>
   <data name="Chat_NamesThree" xml:space="preserve">
-    <value>[{0}, {1} ând {2} ···]</value>
+    <value>[{0}, {1} und {2}]</value>
+    <comment>en:d528eb4c</comment>
   </data>
   <data name="Chat_NamesMore" xml:space="preserve">
-    <value>[{0}, {1} ând {2:N0} môré ·····]</value>
+    <value>[{0}, {1} und {2:N0} weitere]</value>
+    <comment>en:58053229</comment>
   </data>
   <data name="Chat_IgnoreCopied" xml:space="preserve">
-    <value>[Çôpîéd Îgnôré lîßt tô çlîpbôârd. ·············]</value>
+    <value>[Ignorierliste in die Zwischenablage kopiert.]</value>
+    <comment>en:287ecaeb</comment>
   </data>
   <data name="Chat_IgnoreExportFailed" xml:space="preserve">
-    <value>[Fâîléd tô éxpôrt Îgnôré lîßt. ············]</value>
+    <value>[Die Ignorierliste konnte nicht exportiert werden.]</value>
+    <comment>en:db2c048d</comment>
   </data>
   <data name="Chat_IgnoreImported" xml:space="preserve">
-    <value>[Împôrtéd {0} îtémß tô Îgnôré lîßt. ············]</value>
+    <value>[{0} Gegenstände in die Ignorierliste importiert.]</value>
+    <comment>en:146fb91f</comment>
   </data>
   <data name="Chat_IgnoreImportSkipped" xml:space="preserve">
-    <value>[Skîppéd {0} thât çânnôt bé ßtôréd în ân FÇ çhéßt. ··················]</value>
+    <value>[{0} übersprungen (nicht in der Gesellschaftstruhe lagerbar).]</value>
+    <comment>en:2eb02e75</comment>
   </data>
   <data name="Chat_WsQueued" xml:space="preserve">
-    <value>[Qüéüéd {0} prôjéçtß tô Wôrkßhôppâ. ············]</value>
+    <value>[{0} Projekte an Workshoppa übergeben.]</value>
+    <comment>en:254c9920</comment>
   </data>
   <data name="Chat_WsQueueFailed" xml:space="preserve">
-    <value>[Çôüldn't qüéüé, îß Wôrkßhôppâ büßÿ? ··············]</value>
+    <value>[Einreihen fehlgeschlagen. Ist Workshoppa beschäftigt?]</value>
+    <comment>en:a510382b</comment>
   </data>
   <data name="Chat_WsCleared" xml:space="preserve">
-    <value>[Wôrkßhôppâ qüéüé çléâréd. ··········]</value>
+    <value>[Warteschlange von Workshoppa geleert.]</value>
+    <comment>en:4cb71557</comment>
   </data>
   <data name="Chat_WsClearFailed" xml:space="preserve">
-    <value>[Çôüldn't çléâr, îß Wôrkßhôppâ büßÿ? ··············]</value>
+    <value>[Leeren fehlgeschlagen. Ist Workshoppa beschäftigt?]</value>
+    <comment>en:e1aabda7</comment>
   </data>
   <data name="Chat_WorkshopCopied" xml:space="preserve">
-    <value>[Çôpîéd {0} wôrkßhôp prôjéçtß tô çlîpbôârd. ················]</value>
+    <value>[{0} Gesellschaftsprojekte in die Zwischenablage kopiert.]</value>
+    <comment>en:c0badc83</comment>
   </data>
   <data name="Chat_WorkshopExportFailed" xml:space="preserve">
-    <value>[Fâîléd tô éxpôrt Wôrkßhôp prôjéçtß. ··············]</value>
+    <value>[Die Gesellschaftsprojekte konnten nicht exportiert werden.]</value>
+    <comment>en:eec14b36</comment>
   </data>
   <data name="Chat_WorkshopImported" xml:space="preserve">
-    <value>[Împôrtéd {0} wôrkßhôp prôjéçtß. ···········]</value>
+    <value>[{0} Gesellschaftsprojekte importiert.]</value>
+    <comment>en:5a733467</comment>
   </data>
   <data name="Command_Help" xml:space="preserve">
-    <value>[Öpénß ßéttîngß.
-- Dépôßît: dâ (Âll) | dâ1-dâ5 (Tâbß) | dß (Çüßtôm) | dd (Düpéß) | dç (Çrÿßtâlß)
-- Wîthdrâw: wâ (Âll) | wâ1-wâ5 (Tâbß) | wß (Çüßtôm) | wp (Wôrkßhôp) | wç (Çrÿßtâlß)
-- Gîl: gd (Dépôßît) | gw (Wîthdrâw) - é.g. 5k, 1m, 50%, âll ································································································]</value>
+    <value>[Öffnet die Einstellungen.
+- Hinterlegen: da (alles) | da1-da5 (Reiter) | ds (eigene Liste) | dd (gesammelt) | dc (Kristalle)
+- Entnehmen: wa (alles) | wa1-wa5 (Reiter) | ws (eigene Liste) | wp (Werkstätte) | wc (Kristalle)
+- Gil: gd (hinterlegen) | gw (entnehmen), z. B. 5k, 1m, 50%, all]</value>
+    <comment>en:ebe13e56</comment>
   </data>
   <data name="Command_Unknown" xml:space="preserve">
-    <value>[Ünknôwn çômmând: {0}. Trÿ /fççh hélp. ··············]</value>
-  </data>
-  <data name="General_GlyphNote" xml:space="preserve">
-    <value>[Dâlâmüd'ß fônt îß mîßßîng théßé çhârâçtérß. Sét Dâlâmüd'ß lângüâgé tô {0} în /xlßéttîngß, thén Sâvé. ·······································]</value>
+    <value>[Unbekannter Befehl: {0}. Siehe /fcch help.]</value>
+    <comment>en:15bfbee0</comment>
   </data>
 </root>

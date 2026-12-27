@@ -188,7 +188,7 @@ namespace FCCH.UI
                 ImGui.PopStyleColor();
                 if (!hasProjects || !gate.CanRun) ImGui.EndDisabled();
                 if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                    ImGui.SetTooltip(!gate.CanRun ? gate.Reason : Strings.Workshop_WithdrawHelp);
+                    TextFit.ShowTooltip(!gate.CanRun ? gate.Reason : Strings.Workshop_WithdrawHelp);
 
                 ImGui.TableNextColumn();
                 if (!hasProjects) ImGui.BeginDisabled();
@@ -200,7 +200,7 @@ namespace FCCH.UI
                 }
                 ImGui.PopStyleColor();
                 if (!hasProjects) ImGui.EndDisabled();
-                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Strings.Workshop_ClearHelp);
+                if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(Strings.Workshop_ClearHelp);
 
                 ImGui.TableNextColumn();
 
@@ -224,7 +224,7 @@ namespace FCCH.UI
                     }
                     ImGui.PopStyleColor();
                     if (!hasProjects) ImGui.EndDisabled();
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Strings.Workshop_WsQueueHelp);
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(Strings.Workshop_WsQueueHelp);
 
                     ImGui.TableNextColumn();
                     ImGui.PushStyleColor(ImGuiCol.ButtonHovered, ImGui.GetStyle().Colors[(int)ImGuiCol.TabHovered]);
@@ -236,7 +236,7 @@ namespace FCCH.UI
                             Chat.Warn(Loc.GameText(nameof(Strings.Chat_WsClearFailed)));
                     }
                     ImGui.PopStyleColor();
-                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) ImGui.SetTooltip(Strings.Workshop_WsClearHelp);
+                    if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled)) TextFit.ShowTooltip(Strings.Workshop_WsClearHelp);
                 }
                 ImGui.EndTable();
             }
@@ -293,7 +293,7 @@ namespace FCCH.UI
             if (!gate.CanRun) ImGui.EndDisabled();
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                ImGui.SetTooltip(!gate.CanRun
+                TextFit.ShowTooltip(!gate.CanRun
                     ? gate.Reason
                     : IsChestAddonVisible()
                     ? Strings.Workshop_RefreshHelp
@@ -541,7 +541,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Workshop_SavePresetHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Workshop_SavePresetHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -558,7 +558,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_DeletePreset);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_DeletePreset);
 
             ImGui.SameLine(0, 15);
 
@@ -581,7 +581,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ExportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_ExportHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -608,7 +608,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ImportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_ImportHelp);
         }
 
         private void LoadPreset(string name)

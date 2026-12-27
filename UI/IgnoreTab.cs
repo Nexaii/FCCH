@@ -237,7 +237,7 @@ namespace FCCH.UI
             if (ImGui.IsItemHovered())
             {
                 var next = NextHeaderMode();
-                ImGui.SetTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, GetModeLabel(next.Entrust, next.Withdraw), _headerMixed));
+                TextFit.ShowTooltip(BulkHeader.Tooltip(_visible.Count, _viewCount, GetModeLabel(next.Entrust, next.Withdraw), _headerMixed));
             }
 
             ImGui.TableSetColumnIndex(2);
@@ -601,7 +601,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.Ignore_SavePresetHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.Ignore_SavePresetHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -618,7 +618,7 @@ namespace FCCH.UI
             }
             ImGui.PopFont();
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_DeletePreset);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_DeletePreset);
 
             ImGui.SameLine(0, 15);
 
@@ -635,7 +635,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ExportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_ExportHelp);
 
             ImGui.SameLine(0, 5);
 
@@ -658,7 +658,7 @@ namespace FCCH.UI
                 }
             }
             ImGui.PopStyleColor();
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.List_ImportHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.List_ImportHelp);
         }
 
         private void LoadPreset(string name)

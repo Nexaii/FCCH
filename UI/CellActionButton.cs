@@ -51,7 +51,7 @@ namespace FCCH.UI
                 onClick();
 
             if (hovered)
-                ImGui.SetTooltip(tooltip);
+                TextFit.ShowTooltip(tooltip);
 
             return clicked;
         }

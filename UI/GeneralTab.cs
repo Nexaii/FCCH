@@ -252,7 +252,7 @@ namespace FCCH.UI
                     Loc.Apply();
                 }
                 ImGui.PopStyleColor();
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.General_ResetToDefaultsHelp);
+                if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.General_ResetToDefaultsHelp);
 
             }
             ImGui.EndChild();
@@ -304,7 +304,7 @@ namespace FCCH.UI
                     _configuration.ToolbarPosY = -1f;
                     _configuration.Save();
                 }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.General_ToolbarSnapHelp);
+                if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.General_ToolbarSnapHelp);
             });
 
             DrawSettingRow(Strings.General_SnapToGrid, () =>
@@ -341,7 +341,7 @@ namespace FCCH.UI
                     _configuration.SettingsPosY = -1f;
                     _configuration.Save();
                 }
-                if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.General_WindowSnapHelp);
+                if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.General_WindowSnapHelp);
             });
         }
 
@@ -752,7 +752,7 @@ namespace FCCH.UI
         {
             ImGui.SameLine();
             ImGui.TextDisabled("(?)");
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(tooltip);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(tooltip);
         }
 
         private readonly struct Toggle
@@ -865,7 +865,7 @@ namespace FCCH.UI
                 _configuration.ResetToolbarButtons();
                 _configuration.Save();
             }
-            if (ImGui.IsItemHovered()) ImGui.SetTooltip(Strings.General_ToolbarButtonsResetHelp);
+            if (ImGui.IsItemHovered()) TextFit.ShowTooltip(Strings.General_ToolbarButtonsResetHelp);
         }
 
         private float CalculateToolbarButtonTableWidth()
@@ -906,7 +906,7 @@ namespace FCCH.UI
 
             if (locked) ImGui.EndDisabled();
             if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
-                ImGui.SetTooltip(mustKeepVisible ? Strings.General_ToolbarButtonMustShow : visible ? Strings.General_ToolbarButtonShown : Strings.General_ToolbarButtonHidden);
+                TextFit.ShowTooltip(mustKeepVisible ? Strings.General_ToolbarButtonMustShow : visible ? Strings.General_ToolbarButtonShown : Strings.General_ToolbarButtonHidden);
         }
 
         private int CountVisibleToolbarButtons(bool includeCoin)
